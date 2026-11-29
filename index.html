@@ -13,7 +13,7 @@
   --today:#fff0bd; --today-line:#d99a00; --today-fg:#5c3f00;
   --done:#1d7a4d; --done-soft:#d9f1e3;
   --wait:#8a5a00; --wait-soft:#f7e9c9;
-  --inbound:#1b6a82; --inbound-soft:#d9edf4;
+  --inbound:#1b6a82; --inbound-soft:#d9edf4; --ext:#9a4d1a; --ext-soft:#f6e3d6;
   --internal:#2b5fb8; --internal-soft:#dfe9f9;
   --review:#b3205f; --review-soft:#fbe1ed;
   --dup:#6a4bb3; --dup-soft:#ebe5fa;
@@ -26,7 +26,7 @@
   --accent:#4fc2a5; --accent-fg:#05201a; --accent-soft:#17342d;
   --today:#3a3010; --today-line:#e5b422; --today-fg:#ffdc78;
   --done:#58cf90; --done-soft:#173326; --wait:#f0c26a; --wait-soft:#3a2d12;
-  --inbound:#78c5e0; --inbound-soft:#14313b; --internal:#7fa9f0; --internal-soft:#1b2a45;
+  --inbound:#78c5e0; --inbound-soft:#14313b; --ext:#e6a878; --ext-soft:#3a2517; --internal:#7fa9f0; --internal-soft:#1b2a45;
   --review:#ff7aae; --review-soft:#3d1527; --dup:#b6a0f2; --dup-soft:#2a2145;
   --cancel:#8a9791; --cancel-soft:#212b27; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -34,7 +34,7 @@
   --accent:#4fc2a5; --accent-fg:#05201a; --accent-soft:#17342d;
   --today:#3a3010; --today-line:#e5b422; --today-fg:#ffdc78;
   --done:#58cf90; --done-soft:#173326; --wait:#f0c26a; --wait-soft:#3a2d12;
-  --inbound:#78c5e0; --inbound-soft:#14313b; --internal:#7fa9f0; --internal-soft:#1b2a45;
+  --inbound:#78c5e0; --inbound-soft:#14313b; --ext:#e6a878; --ext-soft:#3a2517; --internal:#7fa9f0; --internal-soft:#1b2a45;
   --review:#ff7aae; --review-soft:#3d1527; --dup:#b6a0f2; --dup-soft:#2a2145;
   --cancel:#8a9791; --cancel-soft:#212b27; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
@@ -70,6 +70,7 @@ h1{font-size:1.5rem;line-height:1.2;margin:0;font-weight:700}
 .sw.done{background:var(--done);border-radius:50%}
 .sw.wait{background:var(--wait);border-radius:50% 0 0 50%}
 .sw.inbound{background:var(--inbound);border-radius:2px 50% 50% 2px}
+.sw.xt{background:var(--ext);border-radius:3px;transform:rotate(45deg) scale(.82)}
 .sw.internal{background:var(--internal);transform:rotate(45deg)}
 .sw.review{background:var(--review);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .sw.dup{background:var(--dup);border-radius:2px}
@@ -102,6 +103,7 @@ h1{font-size:1.5rem;line-height:1.2;margin:0;font-weight:700}
 .tag.done{background:var(--done-soft);color:var(--done)}
 .tag.wait{background:var(--wait-soft);color:var(--wait)}
 .tag.inbound{background:var(--inbound-soft);color:var(--inbound)}
+.tag.xt{background:var(--ext-soft);color:var(--ext)}
 .tag.internal{background:var(--internal-soft);color:var(--internal);border-radius:4px}
 .tag.dup{background:var(--dup-soft);color:var(--dup);border-radius:4px}
 .tag.cancel{background:var(--cancel-soft);color:var(--cancel)}
@@ -294,7 +296,7 @@ body.dens-wide .rbox,body.dens-wide .box{margin-block:14px}
 .tag-combo{display:inline-flex;border-radius:999px;overflow:hidden;font-size:.74rem;font-weight:700;white-space:nowrap}
 .tag-combo span{padding:1px 9px}
 .tag-combo .a{background:var(--internal-soft);color:var(--internal)}
-.tag-combo .b.done{background:var(--done-soft);color:var(--done)} .tag-combo .b.wait{background:var(--wait-soft);color:var(--wait)} .tag-combo .b.inbound{background:var(--inbound-soft);color:var(--inbound)} .tag-combo .b.dup{background:var(--dup-soft);color:var(--dup)} .tag-combo .b.cancel{background:var(--cancel-soft);color:var(--cancel)}
+.tag-combo .b.done{background:var(--done-soft);color:var(--done)} .tag-combo .b.wait{background:var(--wait-soft);color:var(--wait)} .tag-combo .b.inbound{background:var(--inbound-soft);color:var(--inbound)} .tag-combo .b.xt{background:var(--ext-soft);color:var(--ext)} .tag-combo .b.dup{background:var(--dup-soft);color:var(--dup)} .tag-combo .b.cancel{background:var(--cancel-soft);color:var(--cancel)}
 .tag.stage-a{background:var(--surface2);color:var(--muted)} .tag.stage-l{background:var(--wait-soft);color:var(--wait)} .tag.stage-u{background:var(--inbound-soft);color:var(--inbound)} .tag.stage-h{background:#E0EAF9;color:#2B5FB8} .tag.stage-x{background:#ECE6FA;color:#6A4BB3}
 .tag.late{background:var(--review-soft);color:var(--review)}
 .ago{font-size:.78rem;color:var(--muted)} .ago.warn{color:var(--wait);font-weight:700} .ago.bad{color:var(--review);font-weight:700}
@@ -384,6 +386,11 @@ body.dens-wide .rbox,body.dens-wide .box{margin-block:14px}
 .kvg small{display:block;color:var(--muted);font-size:.74rem}
 .kvg b{font-size:1.1rem}
 .lkres{margin-top:10px;display:grid;gap:8px}
+.lockscr{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lockscr[hidden]{display:none}
+.lockbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;max-width:420px;width:100%;padding:24px;display:grid;gap:12px;text-align:center}
+.lockbox h2{margin:0}.lockbox p{margin:0;color:var(--muted)}.lockbox .fld{text-align:right}.lk-ic svg{width:40px;height:40px;stroke:var(--accent)}
+.tokln{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all;background:var(--surface2,var(--bg));padding:8px 10px;border-radius:8px;border:1px dashed var(--line);direction:ltr;text-align:left}
 
 .asec{display:flex;flex-direction:column;gap:14px;min-width:0}
 .asec h2{margin:0;font-size:1.2rem}
@@ -1849,6 +1856,8 @@ body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
 .list .trip.open{background:var(--accent-soft);box-shadow:inset -3px 0 0 var(--accent)}
 .list .trip>.more{display:none}
 .list .trip.open>.more{display:flex;flex-direction:column;gap:0;position:fixed;inset-block:0;inset-inline-end:0;inset-inline-start:auto;width:min(440px,100vw);margin:0;padding:0 0 28px;border:0;border-inline-start:1px solid var(--line);background:var(--surface);box-shadow:var(--pop);overflow:auto;z-index:90;cursor:default;border-radius:0;grid-column:auto}
+/* النوافذ المنبثقة (تعديل/تصدير…) فوق درج تفاصيل الرحلة (z 90) وإلا غطّى الدرج زر «حفظ وتطبيق» */
+.ov{z-index:120}
 .more>div{padding:11px 22px;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.7}
 .more>div>b{display:block;font-size:.74rem;font-weight:600;color:var(--muted);margin-bottom:1px}
 .more .dr-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -2017,20 +2026,82 @@ body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
   .side .tab .cnt{position:absolute;top:2px;inset-inline-end:calc(50% - 24px);min-width:17px;height:17px;padding:0 4px;font-size:.62rem;line-height:17px;border:2px solid var(--surface)}
   #cTrips,.side .tab .cnt[data-z]{display:none}
 }
+/* v7 — هيكل التنقل: مجموعتان · أسماء قصيرة · «المزيد» للموبايل · قائمة إدارة مجمّعة وقابلة للطي · شريط حفظ هادئ */
+.side .tg-h{font-size:.7rem;font-weight:700;letter-spacing:.03em;color:var(--muted);padding:16px 12px 4px;opacity:.9}
+.side .tg-h:first-child{padding-top:4px}
+.side .more-b{display:none}
+.anav .ngrp{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;border-radius:8px;user-select:none;padding:12px 12px 6px;text-transform:none;letter-spacing:.01em;opacity:1}
+.anav .ngrp:hover{background:var(--surface2)}
+.anav .ngrp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.anav .ngrp .ic{width:14px;height:14px;transition:transform .15s;opacity:.7}
+.anav .ngrp[aria-expanded="false"] .ic{transform:rotate(90deg)}
+.anav .ngi{display:flex;flex-direction:column;gap:4px}
+@media (min-width:1001px){.anav .ngi[data-col="1"]{display:none}}
+@media (min-width:1001px) and (max-width:1180px){
+  .side .tg-h{height:1px;padding:0;margin:10px 14px;background:var(--line);font-size:0;overflow:hidden;opacity:1}
+}
+@media (max-width:1000px){
+  .anav .ngi{display:contents}
+  .side .tg-h{display:none}
+  .side .tab.sec{display:none}
+  .side .more-b{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.anav .ngrp .ic{transition:none}}
+/* ورقة «المزيد» (موبايل) */
+.msh{position:fixed;inset:0;z-index:60;display:none}
+.msh.open{display:block}
+.msh-s{position:absolute;inset:0;background:rgba(10,20,16,.4)}
+.msh-b{position:absolute;inset-inline:12px;bottom:86px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 24px 54px -14px rgba(8,20,16,.5);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.msh-i{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);cursor:pointer;text-align:start}
+.msh-i:hover{background:var(--surface2)}
+.msh-i[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.msh-i .ic{width:20px;height:20px;flex:none}
+/* شريط الحفظ: هادئ لما مفيش تعديلات */
+.savebar:not(.dirty) .abtn[disabled]{display:none}
+.savebar:not(.dirty){padding:6px 10px;box-shadow:none;background:var(--surface2);border-color:var(--line)}
+.savebar:not(.dirty) .grow{font-size:.8rem;font-weight:500;color:var(--muted)}
+.savebar [data-a="reset"]{background:transparent;border-color:transparent;color:var(--muted)}
+.savebar [data-a="reset"]:hover{background:var(--surface);color:var(--fg)}
+/* v7b — فلاتر مجمّعة + شريط أدوات الإيميل */
+.chips{align-items:center}
+.chip-sep{width:1px;height:22px;background:var(--line2);margin-inline:4px;flex:none}
+.chip-lb{font-size:.72rem;font-weight:700;color:var(--muted);margin-inline-end:-2px}
+.chip.hot b{background:color-mix(in srgb,var(--wait) 16%,var(--surface));color:var(--wait);border-radius:99px;padding:0 8px}
+@media (max-width:700px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap;min-height:40px}
+}
+.em-flt{align-items:flex-end}
+.em-more{flex:0 0 auto;align-self:flex-end}
+.em-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.em-more>summary::-webkit-details-marker{display:none}
+.em-more[open]>summary{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.em-more .em-n{background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:0 7px;font-size:.72rem}
+.em-more-b{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;position:absolute;inset-inline:14px;margin-top:8px;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 16px 36px -14px rgba(8,20,16,.35)}
+.em-bar{position:relative}
+.em-tools{padding-top:10px;border-top:1px solid var(--line)}
+/* v7c — شرائح أضغط */
+.chips{gap:6px}
+.chip{padding:5px 11px;font-size:.84rem}
+@media (min-width:701px){.chips .chip b{font-size:.8rem}}
 </style>
 
 <div class="wrap app" dir="rtl" lang="ar">
   <aside class="side" id="side">
     <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15h4.2a7.5 7.5 0 000-15z"/><circle cx="11.6" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></span><div class="bn"><b>DALTEX</b><small>إدارة النقل</small></div></div>
     <nav class="tabs" role="tablist" aria-label="أقسام النظام">
-      <button class="tab" role="tab" aria-selected="false" data-tab="home" data-title="نظرة عامة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tl">نظرة عامة</span><span class="ts">الرئيسية</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="trips" data-title="الرحلات المكتملة الوزن"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="tl">الرحلات المكتملة</span><span class="ts">الرحلات</span><span class="cnt" id="cTrips">0</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="live"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h13v11H1z"/><path d="M14 8h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span class="tl">الرحلات الجارية</span><span class="ts">الجارية</span><span class="cnt" id="cLive">0</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="map"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="tl">الخريطة</span><span class="ts">الخريطة</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="tl">لوحة التحكم</span><span class="ts">التحكم</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="email"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="tl">طلبات الإيميل</span><span class="ts">الإيميل</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="tl">حالة النظام</span><span class="ts">الحالة</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="rules"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="tl">قواعد المعالجة</span><span class="ts">القواعد</span></button>
+      <div class="tg-h" role="presentation">التشغيل</div>
+      <button class="tab" role="tab" aria-selected="false" data-tab="home" data-title="نظرة عامة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tl">الرئيسية</span><span class="ts">الرئيسية</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="trips" data-title="الرحلات المكتملة الوزن"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="tl">الرحلات</span><span class="ts">الرحلات</span><span class="cnt" id="cTrips">0</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="live" data-title="الرحلات الجارية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h13v11H1z"/><path d="M14 8h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span class="tl">الجارية</span><span class="ts">الجارية</span><span class="cnt" id="cLive">0</span></button>
+      <button class="tab sec" role="tab" aria-selected="false" data-tab="map" data-title="خريطة الرحلات"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="tl">الخريطة</span><span class="ts">الخريطة</span></button>
+      <div class="tg-h" role="presentation">الإدارة والنظام</div>
+      <button class="tab" role="tab" aria-selected="false" data-tab="admin" data-title="لوحة الإدارة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="tl">الإدارة</span><span class="ts">الإدارة</span></button>
+      <button class="tab sec" role="tab" aria-selected="false" data-tab="email" data-title="طلبات الإيميل"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="tl">الإيميل</span><span class="ts">الإيميل</span></button>
+      <button class="tab sec" role="tab" aria-selected="false" data-tab="rules" data-title="قواعد المعالجة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="tl">القواعد</span><span class="ts">القواعد</span></button>
+      <button class="tab sec" role="tab" aria-selected="false" data-tab="status" data-title="حالة النظام"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="tl">الحالة</span><span class="ts">الحالة</span></button>
+      <button class="tab more-b" type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span class="tl">المزيد</span><span class="ts">المزيد</span></button>
       </nav>
   </aside>
   <div class="main">
@@ -2071,6 +2142,7 @@ body.dr-open .dr-scrim{opacity:1;pointer-events:auto}
       <span><i class="sw done"></i>كاملة: تحميل وتفريغ من الميزان</span>
       <span><i class="sw wait"></i>تحميل فقط</span>
       <span><i class="sw inbound"></i>وارد فقط</span>
+      <span><i class="sw xt"></i>من ملف خارجي: رحلة غير موجودة في JDE جاءت من ملف (ثلاجة/مكان بلا ميزان)</span>
       <span><i class="sw internal"></i>نقلة داخلية (مدموجة)</span>
       <span><i class="sw dup"></i>كارتة مكررة في إطار واحد</span>
       <span><i class="sw review"></i>مكان التحميل يحتاج مراجعة</span>
@@ -2698,14 +2770,32 @@ function ecApplyPatch(q, patch, S) {
     try{ if(id) localStorage.setItem('daltexApi',id); else id=localStorage.getItem('daltexApi')||''; }catch(e){}
     return /^[\w-]{20,}$/.test(id) ? 'https://script.google.com/macros/s/'+id+'/exec' : '';
   }
+  /* كود المشاهدة: من الرابط (#...&v=كود) ويُتذكَّر في المتصفح. يُرسل مع كل طلب، والخادم يرفض بدونه لو الحماية مفعّلة */
+  function viewToken(){
+    var hs=String(location.hash||''), m=/[#&]v=([\w-]{20,80})/.exec(hs), t='';
+    try{ if(m){ t=m[1]; localStorage.setItem('daltexVt',t); } else t=localStorage.getItem('daltexVt')||''; }catch(e){ if(m) t=m[1]; }
+    return t;
+  }
+  function showLock(msg){
+    var el=document.getElementById('lockScr');
+    if(!el){ el=document.createElement('div'); el.id='lockScr'; el.className='lockscr'; document.body.appendChild(el); }
+    el.innerHTML='<div class="lockbox"><div class="lk-ic">'+ico('shield')+'</div><h2>الصفحة محمية</h2><p>'+esc(msg||'افتح رابطك الخاص الذي أرسله لك المسؤول.')+'</p><label class="fld">كود الدخول (أو الصق الرابط كاملًا)<input id="lockIn" dir="ltr" autocomplete="off" placeholder="abc123-…"></label><button class="abtn pri" id="lockGo">دخول</button><p class="sub" id="lockErr"></p></div>';
+    el.hidden=false;
+    document.getElementById('lockGo').onclick=function(){
+      var v=(document.getElementById('lockIn').value||'').trim(), m=/v=([\w-]{20,80})/.exec(v); if(m) v=m[1];
+      if(!/^[\w-]{20,80}$/.test(v)){ document.getElementById('lockErr').textContent='الكود غير مكتوب بشكل صحيح.'; return; }
+      try{ localStorage.setItem('daltexVt',v); }catch(e){}
+      location.hash=location.hash.replace(/[#&]v=[\w-]*/,'').replace(/^#?&?/,'#')+(location.hash.indexOf('k=')>=0?'&':'')+'v='+v; location.reload();
+    };
+  }
   var API = GAS_NATIVE ? '' : apiBase();
   var IN_GAS = GAS_NATIVE || !!API;   /* «النظام الفعلي» بدل العرض التجريبي */
   function callServer(name,args,ok,fail){
     if(GAS_NATIVE){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){fail((e&&e.message)||String(e))}); r[name].apply(r,args||[]); return; }
-    var get=(name==='api_getBootstrap');
-    fetch(API+(get?'?action='+name+'&_='+Date.now():''), get?{}:{method:'POST',body:JSON.stringify({action:name,args:args||[]})})
+    var get=(name==='api_getBootstrap'), vt=viewToken();
+    fetch(API+(get?'?action='+name+'&_='+Date.now()+(vt?'&vt='+encodeURIComponent(vt):''):''), get?{}:{method:'POST',body:JSON.stringify({action:name,args:args||[],vt:vt})})
       .then(function(r){return r.text()})
-      .then(function(t){ var j; try{j=JSON.parse(t)}catch(e){throw new Error('رد غير مفهوم من الخادم — تأكد من رابط النشر ومن أن الوصول «Anyone»')} if(!j.ok) throw new Error(j.error||'خطأ غير معروف'); ok(j.data); })
+      .then(function(t){ var j; try{j=JSON.parse(t)}catch(e){throw new Error('رد غير مفهوم من الخادم — تأكد من رابط النشر ومن أن الوصول «Anyone»')} if(!j.ok){ if(j.locked){ showLock(j.error); throw new Error(j.error); } throw new Error(j.error||'خطأ غير معروف'); } ok(j.data); })
       .catch(function(e){ fail((e&&e.message)||String(e)); });
   }
   var D = {trips:[], live:[], emails:[], status:{}}, TODAY = '', NOW = 0; Object.defineProperty(window,"__D",{get:function(){return D;}});
@@ -2772,7 +2862,8 @@ function ecApplyPatch(q, patch, S) {
     copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
     pie:'<path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.500A9 9 0 0120.500 9H15z"/>',
     leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',
-    dot:'<circle cx="12" cy="12" r="3"/>'
+    dot:'<circle cx="12" cy="12" r="3"/>',
+    chev:'<path d="M6 9l6 6 6-6"/>'
   };
   function ico(n,cls){ return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICP[n]||ICP.dot)+'</svg>'; }
   var GL={'⚠':'warn','✎':'edit','✍':'edit','📍':'pin','⛔':'stop','🚛':'truck','🚚':'truck','⬇':'download','⬆':'upload','➕':'plus','📎':'clip','🖨':'print','🗺':'map','🔗':'link','✉':'mail','📧':'mail','📨':'send','🤖':'bot','🏢':'building','👤':'user','🆕':'spark','✅':'checkc','♻':'refresh','🔄':'refresh','📋':'clipboard','📊':'chart','🔎':'search','🔍':'search','📂':'folder','📡':'locate','🛰':'locate','⚙':'gear','🧠':'spark','💬':'chat','⏱':'clock','💰':'coins','🎯':'target','💤':'moon','⚖':'scale','🎤':'mic','🔊':'volume','📷':'camera','👁':'eye','🏷':'tag','📏':'ruler','⌨':'keyboard','🔝':'upload','🔥':'flame','ℹ':'info','⏹':'stopsq','▶':'play','⛶':'expand','🔀':'shuffle','↩':'undo','🔴':'d-red','🟠':'d-amber','🟡':'d-amber','🟢':'d-green','🔵':'d-blue'};
@@ -3083,8 +3174,8 @@ function ecApplyPatch(q, patch, S) {
     return t;
   }
   function isToday(t){ return t.lastDate===TODAY; }
-  function kindClass(k){ return {'كاملة':'done','تحميل فقط':'wait','وارد فقط':'inbound','تعارض':'dup','ملغاة':'cancel'}[k]||''; }
-  function kindIcon(k){ return {'كاملة':'✓ ','تحميل فقط':'◐ ','وارد فقط':'◑ ','تعارض':'◼ ','ملغاة':'✕ '}[k]||''; }
+  function kindClass(k){ return {'كاملة':'done','تحميل فقط':'wait','وارد فقط':'inbound','تعارض':'dup','ملغاة':'cancel','من ملف خارجي':'xt'}[k]||''; }
+  function kindIcon(k){ return {'كاملة':'✓ ','تحميل فقط':'◐ ','وارد فقط':'◑ ','تعارض':'◼ ','ملغاة':'✕ ','من ملف خارجي':'◈ '}[k]||''; }
   function matchesTrip(t){
     if(contractor && t.contractor!==contractor) return false;
     if(range>0 && t.lastDate && diffDays(TODAY,t.lastDate)>=range && !searchActive()) return false;
@@ -3092,6 +3183,7 @@ function ecApplyPatch(q, patch, S) {
     if(filter==='complete' && t.kind!=='كاملة') return false;
     if(filter==='load' && t.kind!=='تحميل فقط') return false;
     if(filter==='inbound' && t.kind!=='وارد فقط') return false;
+    if(filter==='ext' && t.kind!=='من ملف خارجي') return false;
     if(filter==='daily' && t.cls!==DAILY) return false;
     if(filter==='dup' && !t.block) return false;
     if(filter==='review' && t.loadPlace!==REVIEW) return false;
@@ -3186,8 +3278,9 @@ function ecApplyPatch(q, patch, S) {
       '</div></div>';
   }
 
-  function chipsHtml(defs,cur,attr){
-    return defs.map(function(c){return '<button class="chip" '+attr+'="'+c[0]+'" aria-pressed="'+(cur===c[0])+'">'+(c[2]?'<i class="sw '+c[2]+'"></i>':'')+c[1]+' <b>'+c[3]+'</b></button>'}).join('');
+  function chipsHtml(defs,cur,attr,seps,warn){
+    seps=seps||{}; warn=warn||[];
+    return defs.map(function(c,i){return (seps[i]!==undefined?'<span class="chip-sep" aria-hidden="true"></span>'+(seps[i]?'<span class="chip-lb">'+seps[i]+'</span>':''):'')+'<button class="chip'+(warn.indexOf(c[0])>=0&&c[3]>0?' hot':'')+'" '+attr+'="'+c[0]+'" aria-pressed="'+(cur===c[0])+'">'+(c[2]?'<i class="sw '+c[2]+'"></i>':'')+c[1]+' <b>'+c[3]+'</b></button>'}).join('');
   }
 
   function renderTrips(){
@@ -3204,10 +3297,14 @@ function ecApplyPatch(q, patch, S) {
       '<div class="kpi"><small>مكان تحميل يحتاج مراجعة</small><b>'+D.trips.filter(function(t){return t.loadPlace===REVIEW&&(range===0||diffDays(TODAY,t.lastDate)<range)}).length+'</b></div>';
     var base=D.trips.filter(function(t){ var f=filter; filter='all'; var ok=matchesTrip(t); filter=f; return ok; });
     var C=function(fn){return base.filter(fn).length};
-    document.getElementById('chips').innerHTML=chipsHtml([['all','الكل','',base.length],['today','اليوم','today',C(isToday)],['complete','كاملة','done',C(function(t){return t.kind==='كاملة'})],
+    var chipDefs=[['all','الكل','',base.length],['today','اليوم','today',C(isToday)],['complete','كاملة','done',C(function(t){return t.kind==='كاملة'})],
       ['load','تحميل فقط','wait',C(function(t){return t.kind==='تحميل فقط'})],['inbound','وارد فقط','inbound',C(function(t){return t.kind==='وارد فقط'})],
-      ['daily','نقلة داخلية','internal',C(function(t){return t.cls===DAILY})],['dup','كارتة مكررة','dup',C(function(t){return !!t.block})],
-      ['review','تحتاج مراجعة','review',C(function(t){return t.loadPlace===REVIEW})]].concat(pricingOn()?[['noprice','بدون سعر','cancel',C(function(t){return t.kind!=='ملغاة'&&!isNum(t.price)})]]:[]),filter,'data-f');
+      ['daily','داخلية','internal',C(function(t){return t.cls===DAILY})],['dup','مكررة','dup',C(function(t){return !!t.block})],
+      ['review','مراجعة','review',C(function(t){return t.loadPlace===REVIEW})]].concat(pricingOn()?[['noprice','بدون سعر','cancel',C(function(t){return t.kind!=='ملغاة'&&!isNum(t.price)})]]:[]);
+    var nExt=C(function(t){return t.kind==='من ملف خارجي'}), sepAt={2:''};
+    if(nExt||filter==='ext') chipDefs.splice(5,0,['ext','من ملف خارجي','xt',nExt]);   // رحلات الملفات الخارجية (تظهر فقط لو موجودة)
+    sepAt[(nExt||filter==='ext')?7:6]='تنبيهات';
+    document.getElementById('chips').innerHTML=chipsHtml(chipDefs,filter,'data-f',sepAt,['dup','review','noprice']);
     var out='', n=0, i=0, lastDay=null, dayRows='', dayCount=0, dayMoney=0;
     function closeDay(){ if(lastDay===null) return; out+='<div class="day"><div class="day-head'+(lastDay===TODAY?' is-today':'')+'">'+(lastDay===TODAY?'<span class="badge">اليوم</span>':'')+'<span>'+esc(dayLabel(lastDay))+'</span><span class="n">'+dayCount+' رحلة</span>'+(pricingOn()&&dayMoney>0?'<span class="tot" title="مجموع أسعار رحلات اليوم">'+money(dayMoney)+' ج.م</span>':'')+'</div><div class="list">'+lhead(false)+dayRows+'</div></div>'; dayRows=''; dayCount=0; dayMoney=0; }
     while(i<list.length && n<shown){
@@ -3242,7 +3339,7 @@ function ecApplyPatch(q, patch, S) {
     var base=D.live.filter(function(t){ var f=lfilter; lfilter='all'; var ok=matchesLive(t); lfilter=f; return ok; });
     var C=function(fn){return base.filter(fn).length};
     document.getElementById('lchips').innerHTML=chipsHtml([['all','الكل','',base.length],['loading','تحت التحميل','wait',C(function(t){return t.stageNo===1})],['headScale','متجهة · ميزان','internal',C(function(t){return t.stageNo===3})],['headExt','متجهة · خارجي','dup',C(function(t){return t.stageNo===4})],['unloading','تحت التفريغ','inbound',C(function(t){return t.stageNo===2})],
-      ['arrived','وصلت · لم توزن','cancel',C(function(t){return t.stageNo===0})],['late','متأخرة','review',C(function(t){return t.ageH!=null&&t.ageH>=12})]],lfilter,'data-lf');
+      ['arrived','وصلت · لم توزن','cancel',C(function(t){return t.stageNo===0})],['late','متأخرة','review',C(function(t){return t.ageH!=null&&t.ageH>=12})]],lfilter,'data-lf',{1:'',6:''},['late']);
     var groups=[[0,'وصلت · لم توزن بعد (لم تدخل التحميل)'],[1,'وزنة أولى · تحت التحميل'],[3,'حُمّلت · متجهة للتفريغ (جهة بميزان تفريغ)'],[4,'حُمّلت · متجهة للتفريغ (جهة خارجية بلا ميزان)'],[2,'وزنة أولى · تحت التفريغ']], out='';
     groups.forEach(function(g){
       var rows=list.filter(function(t){return t.stageNo===g[0]}).sort(function(a,b){return (b.ageH||0)-(a.ageH||0)});
@@ -3352,8 +3449,16 @@ function ecApplyPatch(q, patch, S) {
 
   /* ================= لوحة التحكم ================= */
   var A={S:null,sec:'ladder',dirty:false,busy:false,msg:'',f:{co:'',pl:'',rej:'',rv:''},res:{},focus:null,sandbox:'',rv:{},rvMode:'review',pv:null,pvBusy:false,sch:null,schMsg:'',learn:true};
-  var SECGROUPS=[['الخطة والطلبات',[['reqs','طلبات النقل'],['plan','خطة التوزيع'],['accts','الحسابات والروابط'],['cxin','بيانات المقاولين'],['cxup','استيراد ملفات خارجية']]],['نظرة عامة',[['ask','اسأل البيانات'],['alerts','مركز المتابعة'],['dq','جودة البيانات'],['lanes','مقارنة المسارات'],['wait','الانتظار والازدحام'],['insights','الرؤى والتنبيهات'],['ladder','سلم القواعد'],['rcenter','مركز القواعد'],['test','اختبار فوري'],['settle','مستخلص المقاول'],['invoice','مطابقة فاتورة المقاول'],['docs','قراءة صور المستندات'],['expenses','مصروفات وغرامات']]],['١ · البيانات والربط',[['extlink','ملفات الربط الخارجية'],['extset','إعدادات محرك الربط']]],['٢–٣ · الرفض والمقاولون',[['layers','طبقات الرفض'],['contractors','المقاولون']]],['٤ · الأماكن والتحميل',[['places','الأماكن'],['loading','قواعد مكان التحميل']]],['٦ · المراجعة اليدوية',[['review','مراجعة وتعديل يدوي']]],['٨–٩ · الجارية والأسعار',[['live','الرحلات الجارية'],['pricing','الأسعار'],['contract','قواعد العقد'],['book','دفتر الأسعار']]],['التشغيل',[['schedule','الجدولة'],['drivebk','نسخ احتياطي وأمان'],['general','السائق والعام']]],['الإيميل',[['emview','العرض والحسابات'],['emmsg','الرسالة المولدة'],['emreply','الردود الجاهزة'],['emact','الإجراءات'],['eminfer','الاستنتاج والاقتراح']]],['شخصي',[['ui','المظهر واللغة']]]];
-  var NAVI={reqs:'clipboard',plan:'map',accts:'user',cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
+  var SECGROUPS=[
+    ['الطلبات والخطة',[['reqs','طلبات النقل'],['plan','خطة التوزيع'],['review','مراجعة يدوية'],['accts','الحسابات والروابط']]],
+    ['المقاولون والمالية',[['cxin','بيانات المقاولين'],['cxup','استيراد ملفات'],['contractors','قائمة المقاولين'],['settle','مستخلص المقاول'],['invoice','مطابقة الفاتورة'],['expenses','مصروفات وغرامات'],['pricing','الأسعار'],['contract','قواعد العقد'],['book','دفتر الأسعار']]],
+    ['التحليل والمتابعة',[['ask','اسأل البيانات'],['alerts','مركز المتابعة'],['insights','الرؤى والتنبيهات'],['lanes','مقارنة المسارات'],['wait','الانتظار والازدحام'],['dq','جودة البيانات'],['docs','قراءة المستندات']]],
+    ['قواعد المعالجة',[['rcenter','مركز القواعد'],['ladder','سلم القواعد'],['test','اختبار فوري'],['layers','طبقات الرفض'],['places','الأماكن'],['loading','مكان التحميل'],['live','الرحلات الجارية']]],
+    ['الربط الخارجي',[['extlink','ملفات الربط'],['extset','محرك الربط']]],
+    ['الإيميل',[['emview','العرض والحسابات'],['emmsg','الرسالة'],['emreply','الردود الجاهزة'],['emact','الإجراءات'],['eminfer','الاستنتاج والاقتراح']]],
+    ['النظام',[['schedule','الجدولة'],['drivebk','النسخ والأمان'],['access','الوصول والأمان'],['general','السائق والعام'],['ui','المظهر واللغة']]]
+  ];
+  var NAVI={reqs:'clipboard',plan:'map',accts:'user',cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',access:'user',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
   var SECS=[]; SECGROUPS.forEach(function(g){ g[1].forEach(function(x){ SECS.push(x); }); });
   var LAYER_LABEL={cancelled:'ملغاة',blockedContractor:'مقاول خارج التشغيل',container:'حاوية/كونتينر'};
   function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -3423,17 +3528,106 @@ function ecApplyPatch(q, patch, S) {
   function srcOrderUi(){
     var O=A.S.loading.sourceOrder||(A.S.loading.sourceOrder=[{k:'notes',on:true},{k:'scaleNotes',on:true},{k:'supplier',on:true},{k:'outLoc',on:true},{k:'rule',on:true},{k:'weak',on:true},{k:'sourceLoc',on:true},{k:'sourceName',on:false}]), n=O.length;
     return '<div class="sub" style="margin:12px 0 6px">رتّب مصادر مكان التحميل (من الأعلى للأسفل: أول مصدر يعطي مكانًا يحسم) ويمكنك تعطيل أي مصدر:</div>'+O.map(function(x,i){
-      var d=SRCLBL[x.k]||[x.k,'']; return '<div class="rbox'+(x.on===false?' off':'')+'" style="display:flex;gap:10px;align-items:center;padding:6px 10px"><b style="min-width:22px">'+(i+1)+'</b><span style="flex:1"><b>'+d[0]+'</b><div class="sub" style="margin:0">'+d[1]+'</div></span>'+
+      var d=SRCLBL[x.k]||(x.k.indexOf('c:')===0?csLabel(x.k):[x.k,'']); return '<div class="rbox'+(x.on===false?' off':'')+'" style="display:flex;gap:10px;align-items:center;padding:6px 10px"><b style="min-width:22px">'+(i+1)+'</b><span style="flex:1"><b>'+d[0]+'</b><div class="sub" style="margin:0">'+d[1]+'</div></span>'+
         '<label class="sw2"><input type="checkbox" data-a="set" data-t="b" data-p="loading.sourceOrder.'+i+'.on"'+(x.on!==false?' checked':'')+'><i></i><span>مفعّل</span></label>'+
         '<span class="dnd-grip" data-dnd-grip="list" data-p="loading.sourceOrder" title="اسحب لتغيير الترتيب" aria-label="اسحب لتغيير الترتيب">⠿</span><button class="abtn sm" data-a="list-mv" data-p="loading.sourceOrder" data-i="'+i+'" data-d="-1"'+(i===0?' disabled':'')+' aria-label="أعلى">↑</button><button class="abtn sm" data-a="list-mv" data-p="loading.sourceOrder" data-i="'+i+'" data-d="1"'+(i===n-1?' disabled':'')+' aria-label="أسفل">↓</button></div>'; }).join('')+
       '<div class="sub" style="margin-top:6px">أي عمود قيمته «لا مكان» (دالتكس للتطوير الزراعي، خارج الشركة، عميل خارجي/داخلي، none، فاضي، رموز) يُتخطى للعمود التالي؛ ولو لم يتحقق أي مصدر ← «تحتاج مراجعة». الافتراضي: ملاحظات ← مورد ← موقع الصادر ← قاعدة الميزان ← استنتاج ضعيف ← موقع المصدر.</div>';
   }
+  /* ===== مصادر مكان التحميل من أي عمود + المصدر الزراعي + معاينة السلم ===== */
+  var CSMODE={smart:['ذكي (موصى به)','القاموس ← «ثلاجة/محطة/مزرعة + اسم» ← تنظيف نصي من الكلام والأرقام'],dict:['قاموس وأنماط فقط','لا يقبل إلا اسمًا معروفًا أو «ثلاجة/محطة/مزرعة + اسم»'],raw:['نص منظّف حرفيًا','يأخذ القيمة كما هي بعد القص وحذف الكلمات والأرقام']};
+  var CSSEG={auto:'تلقائي (الجزء الذي فيه مكان)',first:'أول جزء',last:'آخر جزء',whole:'القيمة كاملة بلا تقسيم'};
+  A.lt={vals:{},un:'',busy:false,res:null,err:'',msg:''};
+  function colName(f){ var lc=D.loadCols||{stored:[],extra:[]}, r=(lc.stored||[]).filter(function(c){return c[0]===f})[0]; return r?r[1]:String(f||'').replace(/^x:/,''); }
+  function csLabel(k){ var c=((A.S.loading||{}).colSources||[]).filter(function(c){return 'c:'+c.id===k})[0]; return c?['عمود «'+(c.label||colName(c.field))+'»','مصدر من عمود اخترته · '+CSMODE[c.mode||'smart'][0]+' · يُعدَّل من صندوق «مصادر من أي عمود» بالأسفل']:[k,'']; }
+  function colOpts(sel){
+    var lc=D.loadCols||{stored:[],extra:[]}, seen=false;
+    var h='<optgroup label="أعمدة معروفة للنظام">'+(lc.stored||[]).map(function(c){ if(c[0]===sel) seen=true; return '<option value="'+attr(c[0])+'"'+(c[0]===sel?' selected':'')+'>'+esc(c[1])+'</option>'; }).join('')+'</optgroup>'+
+      '<optgroup label="باقي أعمدة ملف JDE (تُلتقط عند الاستيراد)">'+(lc.extra||[]).map(function(x){ if('x:'+x===sel) seen=true; return '<option value="'+attr('x:'+x)+'"'+('x:'+x===sel?' selected':'')+'>'+esc(x)+'</option>'; }).join('')+'</optgroup>';
+    if(sel&&!seen) h+='<option value="'+attr(sel)+'" selected>'+esc(colName(sel))+'</option>';
+    return h;
+  }
+  function opts(map,sel){ return Object.keys(map).map(function(k){ var v=map[k]; return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(Array.isArray(v)?v[0]:v)+'</option>'; }).join(''); }
+  function colSourcesUi(){
+    var L=A.S.loading, cs=L.colSources=L.colSources||[];
+    var h='<div class="box"><h3>مصادر من أي عمود (تحكم ذكي) <span class="cnt-pill'+(cs.length?'':' zero')+'">'+cs.length+'</span></h3><p class="sub">اختر أي عمود من أعمدة ملف JDE (حتى التي لا يحفظها النظام عادةً) واجعله مصدرًا لمكان التحميل. يُنظَّف تلقائيًا من الكلام والأرقام الزائدة، ويظهر في «ترتيب المصادر» بالأعلى فتحرّكه لأي موضع. المصدر الجديد يوضع في <b>أول السلم</b>.</p>';
+    if(!cs.length) h+='<div class="sub">لا توجد مصادر أعمدة بعد. اضغط «إضافة مصدر من عمود».</div>';
+    var hasExtra=false;
+    cs.forEach(function(c,i){
+      var p='loading.colSources.'+i, ex=String(c.field||'').indexOf('x:')===0; if(ex&&c.on!==false) hasExtra=true;
+      h+='<div class="rbox'+(c.on===false?' off':'')+'" style="padding:10px 12px;margin:8px 0"><div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap">'+
+        '<label class="sw2"><input type="checkbox" data-a="lc-on" data-i="'+i+'"'+(c.on!==false?' checked':'')+'><i></i><span>مفعّل</span></label>'+
+        '<label class="fld" style="min-width:200px;flex:1">اسم المصدر<input data-a="txt2" data-p="'+p+'.label" value="'+attr(c.label||'')+'" placeholder="'+attr(colName(c.field))+'"></label>'+
+        '<label class="fld" style="min-width:220px;flex:1">العمود<select data-a="set" data-re="1" data-p="'+p+'.field">'+colOpts(c.field)+'</select></label>'+
+        '<button class="abtn sm bad" data-a="lc-del" data-i="'+i+'" aria-label="حذف المصدر">حذف</button></div>'+
+        '<div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:8px">'+
+        '<label class="fld" style="min-width:200px">طريقة التنظيف<select data-a="set" data-re="1" data-p="'+p+'.mode">'+opts(CSMODE,c.mode||'smart')+'</select></label>'+
+        '<label class="fld" style="min-width:170px">الأرقام<select data-a="set" data-re="1" data-p="'+p+'.digits"><option value="strip"'+(c.digits!=='keep'?' selected':'')+'>احذف الأرقام</option><option value="keep"'+(c.digits==='keep'?' selected':'')+'>أبقِ الأرقام</option></select></label>'+
+        '<label class="fld" style="min-width:200px">لو في القيمة عدة أجزاء (// أو - أو /)<select data-a="set" data-re="1" data-p="'+p+'.segment">'+opts(CSSEG,c.segment||'auto')+'</select></label></div>'+
+        '<div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:8px">'+
+        '<label class="fld" style="min-width:200px">خذ ما بعد كلمة (اختياري)<input data-a="txt2" data-p="'+p+'.afterWord" value="'+attr(c.afterWord||'')+'" placeholder="مثل: من"></label>'+
+        '<label class="fld" style="min-width:200px">خذ ما قبل كلمة (اختياري)<input data-a="txt2" data-p="'+p+'.beforeWord" value="'+attr(c.beforeWord||'')+'" placeholder="مثل: تم"></label></div>'+
+        '<div class="fld" style="margin-top:8px">كلمات تُحذف من القيمة'+tagEd(p+'.strip','أضف كلمة تُحذف واضغط Enter')+'</div>'+
+        '<div class="sub" style="margin-top:6px">'+esc((CSMODE[c.mode||'smart']||CSMODE.smart)[1])+(c.afterWord?' · لو الكلمة «'+esc(c.afterWord)+'» غير موجودة لا يُؤخذ شيء':'')+(ex?' · عمود إضافي: يُلتقط من ملفات JDE عند الاستيراد':'')+'</div></div>';
+    });
+    h+='<div class="row" style="margin-top:6px"><button class="abtn pri" data-a="lc-add">+ إضافة مصدر من عمود</button></div>';
+    if(hasExtra) h+='<div class="pv" style="margin-top:10px"><b>أعمدة إضافية:</b> النظام يحفظ عادةً 38 عمودًا فقط من الـ82. الملفات الجديدة تلتقط العمود تلقائيًا بعد الحفظ، أما الملفات القديمة فتحتاج «إعادة قراءة ملفات JDE» مرة واحدة.<div class="row" style="margin-top:8px"><button class="abtn" data-a="lc-reimport"'+(A.lt.busy||A.dirty?' disabled':'')+'>إعادة قراءة ملفات JDE الآن</button>'+(A.dirty?'<span class="sub">احفظ الإعدادات أولًا</span>':'')+'</div></div>';
+    if(A.lt.msg) h+='<div class="pv"><b>'+esc(A.lt.msg)+'</b></div>';
+    return h+'</div>';
+  }
+  function originUi(){
+    var L=A.S.loading, m=L.originMode||'demote';
+    var rd=function(v,t,sub){ return '<label class="sw2"><input type="radio" name="om" data-a="radio" data-p="loading.originMode" value="'+v+'"'+(m===v?' checked':'')+'><i style="border-radius:50%;width:22px"></i><span>'+t+'</span></label><div class="sub" style="margin:0 34px 6px 0">'+sub+'</div>'; };
+    return '<div class="box'+(m==='off'?' off':'')+'"><h3>المصادر الزراعية (ليست مكان تحميل)</h3><p class="sub">أحيانًا تذكر ملاحظات المحطة <b>مصدر الزراعة</b> (مثل «قطاع 15») بينما مكان التحميل الحقيقي هو ثلاجة في عمود العميل المورد. أي اسم هنا (أو «قطاع/زون/بيفوت + رقم» تلقائيًا) لا يُعدّ مكان تحميل لو وُجد مكان حقيقي، ويُحفظ في عمود «المصدر».</p>'+
+      '<div class="row" style="flex-direction:column;align-items:flex-start;gap:4px">'+
+      rd('demote','يُؤخَّر (موصى به)','يُستخدم مكان التحميل الحقيقي (مورد/موقع صادر/…)، ولو لم يوجد غيره يبقى المصدر الزراعي مع تنبيه في ملاحظات المعالجة.')+
+      rd('skip','لا يُستخدم أبدًا','لو لم يوجد مكان حقيقي تصبح الرحلة «تحتاج مراجعة».')+
+      rd('off','معطّل','السلوك القديم: أول مصدر في الترتيب يحسم حتى لو كان قطاعًا.')+'</div>'+
+      '<div class="fld" style="margin-top:10px">أسماء المصادر الزراعية'+tagEd('loading.originNames','أضف اسم مصدر واضغط Enter')+'</div></div>';
+  }
+  function ltFields(){
+    var f=[['notes','ملاحظات المحطة'],['supplier','العميل المورد'],['outLoc','موقع الصادر(وارد)'],['scaleNotes','ملاحظات الميزان'],['sourceLoc','موقع المصدر'],['sourceName','اسم المصدر']], seen={}; f.forEach(function(x){seen[x[0]]=1});
+    ((A.S.loading||{}).colSources||[]).forEach(function(c){ if(c.on!==false&&c.field&&!seen[c.field]){ seen[c.field]=1; f.push([c.field,colName(c.field)]); } });
+    return f;
+  }
+  function loadTesterUi(){
+    var T=A.lt, h='<div class="box"><h3>جرّب على صف حقيقي (يشرح السلم خطوة بخطوة)</h3><p class="sub">اكتب قيم الأعمدة كما تظهر في ملف JDE، وسترى ماذا أعطى كل مصدر، وأيها حسم، ولماذا. يستخدم الإعدادات المفتوحة الآن حتى قبل الحفظ، ولا يغيّر أي بيانات.</p><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">';
+    ltFields().forEach(function(x){ h+='<label class="fld" style="min-width:210px;flex:1">'+esc(x[1])+'<input data-a="lt-in" data-k="'+attr(x[0])+'" value="'+attr(T.vals[x[0]]||'')+'"></label>'; });
+    h+='<label class="fld" style="min-width:180px">مكان التفريغ (اختياري)<input data-a="lt-un" value="'+attr(T.un||'')+'"></label><button class="abtn pri" data-a="lc-test"'+(T.busy?' disabled':'')+'>'+(T.busy?'جارٍ التجربة…':'جرّب')+'</button></div>';
+    if(T.err) h+='<div class="pv"><b>'+esc(T.err)+'</b></div>';
+    var r=T.res;
+    if(r){
+      h+='<div class="pv" style="margin-top:10px"><b>مكان التحميل: '+esc(r.final)+'</b> <span class="sub">('+esc(r.src)+')</span>'+(r.review?' <span class="chip2 bad">تحتاج مراجعة</span>':'')+(r.origin?'<div class="sub" style="margin:4px 0 0">«'+esc(r.origin)+'» مصدر زراعي (من '+esc(r.originSrc)+') — سُجّل في عمود «المصدر» ولم يُستخدم مكان تحميل.</div>':'')+(r.originOnly?'<div class="sub" style="margin:4px 0 0">لا يوجد مكان تحميل غير المصدر الزراعي، فبقي كحل أخير مع تنبيه.</div>':'')+'</div>';
+      h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>ما استخرجه</th><th>الحالة</th></tr></thead><tbody>'+(r.trace||[]).map(function(s,i){
+        var st=!s.on?'<span class="sub">معطّل</span>':s.picked?'<span class="chip2 info">✓ المختار</span>':s.origin?'<span class="chip2 bad" style="background:#d9961a22">مصدر زراعي — مؤجَّل</span>':s.place?'<span class="sub">متاح (لم يُختر)</span>':'<span class="sub">لا شيء</span>';
+        return '<tr class="'+(s.picked?'hl':'')+'"><td>'+(i+1)+'</td><td>'+esc(s.label)+'</td><td>'+(s.place?'<b>'+esc(s.place)+'</b>'+(s.level?' <span class="sub">('+esc(s.level)+')</span>':''):'—')+'</td><td>'+st+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    }
+    return h+'</div>';
+  }
+  function lcClick(t,a){
+    var S=A.S, L=S.loading;
+    if(a==='lc-add'){ var c=csNew(); (L.colSources=L.colSources||[]).push(c); (L.sourceOrder=L.sourceOrder||[]).unshift({k:'c:'+c.id,on:true}); touch(); aRender(); return true; }
+    if(a==='lc-del'){ var i=+t.dataset.i, cd=(L.colSources||[])[i]; if(!cd) return true; if(!confirm('حذف المصدر «'+(cd.label||colName(cd.field))+'»؟')) return true; L.colSources.splice(i,1); L.sourceOrder=(L.sourceOrder||[]).filter(function(x){return x.k!=='c:'+cd.id}); touch(); aRender(); return true; }
+    if(a==='lc-test'){
+      if(needPin(function(m){ A.lt.err=m; aRender(); })) return true;
+      A.lt.busy=true; A.lt.err=''; aRender();
+      srv('api_testLoading',[clone(A.lt.vals),A.lt.un,pinVal(),clone(A.S)],function(r){ A.lt.busy=false; A.lt.res=r; aRender(); },function(m){ A.lt.busy=false; A.lt.res=null; A.lt.err='تعذرت التجربة: '+m; aRender(); });
+      return true; }
+    if(a==='lc-reimport'){
+      if(needPin(function(m){ A.lt.msg=m; aRender(); })) return true;
+      A.lt.busy=true; A.lt.msg='جارٍ إعادة قراءة ملفات JDE… (قد تأخذ دقيقة)'; aRender();
+      srv('api_runNow',['jde-force',pinVal()],function(r){ A.lt.busy=false; var j=(r&&r.jde)||{}; A.lt.msg=j.error?'تعذرت إعادة القراءة: '+j.error:'✓ أُعيدت قراءة '+(j.files||0)+' ملف'; aRender(); reload(); },function(m){ A.lt.busy=false; A.lt.msg='تعذرت إعادة القراءة: '+m; aRender(); });
+      return true; }
+    return false;
+  }
+  function csNew(){ var ids={}; ((A.S.loading||{}).colSources||[]).forEach(function(c){ids[c.id]=1}); var n=1; while(ids['c'+n]) n++; return {id:'c'+n,field:'supplier',label:'',on:true,mode:'smart',digits:'strip',afterWord:'',beforeWord:'',segment:'auto',strip:[]}; }
+
   function rLoading(){
     var L=A.S.loading, h='<h2>قواعد مكان التحميل</h2><p class="lead">كيف يُحدَّد مكان التحميل عندما لا توجد حركة تحميل على الميزان (رحلات «وارد فقط»). في الرحلات التي لها ميزان تحميل يكون الميزان هو المكان، إلا لو ساوى مكان التفريغ فتُستخدم الملاحظات إن وُجد بديل.</p>';
     h+='<div class="box"><h3>أولوية ملاحظات المحطة</h3><div class="row" style="flex-direction:column;align-items:flex-start;gap:8px">'+
       '<label class="sw2"><input type="radio" name="nm" data-a="radio" data-p="loading.notesMode" value="prefer"'+(L.notesMode==='prefer'?' checked':'')+'><i style="border-radius:50%;width:22px"></i><span>ملاحظات المحطة أولًا (موصى به)</span></label>'+
       '<label class="sw2"><input type="radio" name="nm" data-a="radio" data-p="loading.notesMode" value="fallback"'+(L.notesMode==='fallback'?' checked':'')+'><i style="border-radius:50%;width:22px"></i><span>السلم القديم: العميل المورد ثم موقع الصادر ثم الملاحظات</span></label></div>'+
       (L.notesMode==='prefer'?srcOrderUi():'<ol class="ladder" style="margin-top:12px"><li>اسم العميل المورد إن كان حقيقيًا.</li><li>عميل عام ← موقع الصادر ثم الملاحظات.</li><li>مورد غير مفيد ← الملاحظات ثم موقع الصادر.</li><li>لم يتحقق شيء ← «تحتاج مراجعة».</li></ol>')+'</div>';
+    h+=colSourcesUi()+originUi()+loadTesterUi();
     h+='<div class="box"><h3>عدم المساواة مع مكان التفريغ</h3><div class="row">'+swt('loading.avoidSameAsUnload','لا يساوي مكان التحميل مكان التفريغ إلا إن لم يوجد بديل','عند التساوي يُجرَّب بديل من الملاحظات أو بقية المصادر، وإلا يبقى المكان مع تنبيه في «ملاحظات المعالجة».')+'</div></div>';
     h+='<div class="box"><h3>قوائم السلم</h3><div class="fld">عملاء عامون (نقرأ موقع الصادر بدلهم)'+tagEd('loading.genericSuppliers')+'</div><div class="fld" style="margin-top:10px">موردون غير مفيدون (نقرأ الملاحظات)'+tagEd('loading.notesSuppliers')+'</div><div class="fld" style="margin-top:10px">مواقع صادر عامة لا تحدد مكانًا'+tagEd('loading.genericOutLocs')+'</div><div class="fld" style="margin-top:10px">قيم تعني «لا يوجد مكان» — لا تظهر أبدًا كاسم مكان، والسلم ينتقل للمصدر التالي'+tagEd('loading.noPlaceValues')+'<div class="sub">مدمجة دائمًا (حتى لو حذفتها من هنا): دالتكس للتطوير الزراعي · خارج الشركة · عميل خارجي · عميل داخلي · none · null · فراغ · أي رموز فقط مثل _ - \\ /</div></div></div>';
     var OR=L.outLocRule, DS=A.S.destination;
@@ -3473,6 +3667,56 @@ function ecApplyPatch(q, patch, S) {
     var ov=''; if(sh.overlap){ Object.keys(sh.overlap).forEach(function(rl){ var x=sh.overlap[rl], best=Math.max(x.outCard||0,x.paper||0,x.card||0); ov+='<div class="sub" style="margin:0"><b>'+best+'</b> من '+x.rows+' ('+esc(EXTR[rl]||rl)+') تطابق JDE</div>'; }); }
     return '<tr><td><span class="cdot '+dot+'"></span><b>'+esc(sh.name)+'</b><div class="sub" style="margin:2px 0 0">'+(sh.status==='ok'?(sh.rows||0)+' صف · العناوين في الصف '+((sh.headerRow||0)+1):esc(sh.reason||'مستبعد'))+'</div></td><td>'+(roles||'<span class="sub">—</span>')+'</td><td>'+ov+'</td></tr>';
   }
+  /* ===== الوصول والأمان ===== */
+  A.acc={st:null,busy:false,msg:'',loaded:false,tok:null};
+  function accLoad(force){
+    if(A.acc.busy||(A.acc.loaded&&!force)) return;
+    if(needPin(function(m){ A.acc.msg=m; })) return;
+    A.acc.busy=true;
+    srv('api_accessStatus',[pinVal()],function(r){ A.acc.st=r; A.acc.busy=false; A.acc.loaded=true; if(A.sec==='access') aRender(); },
+      function(m){ A.acc.busy=false; A.acc.loaded=true; A.acc.msg=m; if(A.sec==='access') aRender(); });
+  }
+  function accCall(name,args,okMsg){
+    if(needPin(function(m){ A.acc.msg=m; aRender(); })) return;
+    A.acc.busy=true; A.acc.msg=''; aRender();
+    srv(name,args,function(r){ A.acc.busy=false; A.acc.f=null; if(r&&r.tokens){ if(!A.acc.st) A.acc.st={}; A.acc.st.tokens=r.tokens; } if(r&&r.mode&&A.acc.st) A.acc.st.mode=r.mode; if(r&&r.users) A.acc.st=r;
+      if(r&&r.mode) D.access={mode:r.mode}; A.acc.msg=typeof okMsg==='function'?okMsg(r):okMsg; aRender(); },
+      function(m){ A.acc.busy=false; A.acc.msg='تعذر التنفيذ: '+m; aRender(); });
+  }
+  function accLink(token){
+    var id=''; try{ id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||''; }catch(e){}
+    return String(location.href).split('#')[0]+'#k='+id+'&v='+token;
+  }
+  function rAccess(){
+    var X=A.acc, st=X.st; accLoad(false);
+    var h='<h2>الوصول والأمان</h2><p class="lead">النظام يفتح لأي شخص معه الرابط. هنا تقفله على «روابط مشاهدة» باسم كل شخص وتلغي أي رابط وقت ما تحب، وتضيف مستخدمين لكل واحد رقمه السري عشان يتسجّل اسمه في تعديلاته.</p>';
+    if(X.msg) h+='<div class="pv"><b>'+esc(X.msg)+'</b></div>';
+    if(!IN_GAS) return h+'<div class="box"><div class="sub">هذه الميزة تعمل داخل النظام الفعلي فقط.</div></div>';
+    if(!st) return h+'<div class="box"><div class="sub">'+(X.busy?'جارٍ التحميل…':'اكتب الرقم السري للإدارة في أعلى الصفحة ثم اضغط «تحديث».')+'</div><button class="abtn" data-a="acc-refresh">تحديث</button></div>';
+    var on=st.mode==='key', act=(st.tokens||[]).filter(function(t){return !t.revoked});
+    h+='<div class="box"><h3>حالة الحماية: <span class="chip2 '+(on?'good':'bad')+'">'+(on?'شغّالة — لا يُفتح إلا بكود':'غير مفعّلة — أي شخص معه الرابط يرى كل شيء')+'</span></h3>'+
+      '<p class="sub">'+(on?'كل طلب للنظام يتطلب كود مشاهدة صالح. الأكواد الملغاة تتوقف فورًا.':'أصدر كودًا لنفسك أولًا، افتح به الرابط وتأكد إنه يفتح، ثم فعّل الحماية. (لو لم يوجد كود فعّال لا يسمح لك النظام بالتشغيل عشان ما تتقفلش.)')+'</p>'+
+      '<div class="row"><button class="abtn '+(on?'':'pri')+'" data-a="acc-mode" data-m="'+(on?'open':'key')+'"'+(X.busy||(!on&&!act.length)?' disabled':'')+'>'+(on?'إيقاف الحماية':'تشغيل الحماية')+'</button></div></div>';
+    if(st.weakAdmin||st.weakEditor) h+='<div class="box"><span class="chip2 bad">رقم سري ضعيف</span> <span class="sub">'+(st.weakAdmin?'رقم الإدارة (ADMIN_PIN) ':'')+(st.weakEditor?'رقم المحرّر (EDITOR_PIN) ':'')+'ضعيف أو قصير. اجعله '+st.minPin+' أرقام فأكثر بدون تكرار أو تسلسل، من إعدادات Script Properties.</span></div>';
+    h+='<div class="box"><h3>روابط المشاهدة <span class="cnt-pill zero">'+act.length+'</span></h3>'+
+      '<div class="row" style="align-items:flex-end"><label class="fld" style="min-width:240px;flex:1">اسم صاحب الرابط<input id="accLb" placeholder="مثال: أحمد — الحسابات" maxlength="40" value="'+attr((X.f||{}).lb||'')+'"></label><button class="abtn pri" data-a="acc-new"'+(X.busy?' disabled':'')+'>إصدار رابط جديد</button></div>';
+    if(X.tok) h+='<div class="pv"><b>انسخ الرابط الآن (لن يظهر مرة أخرى):</b><div class="tokln">'+esc(accLink(X.tok.token))+'</div><div class="row" style="margin-top:6px"><button class="abtn sm" data-a="acc-copy" data-v="'+attr(accLink(X.tok.token))+'">نسخ الرابط</button><button class="abtn sm" data-a="acc-copy" data-v="'+attr(X.tok.token)+'">نسخ الكود فقط</button></div></div>';
+    h+=(st.tokens||[]).length?'<div class="tblwrap"><table class="ftbl"><thead><tr><th>الاسم</th><th>أُصدر</th><th>آخر استخدام</th><th>الحالة</th><th></th></tr></thead><tbody>'+(st.tokens||[]).map(function(t){ return '<tr><td><b>'+esc(t.label)+'</b></td><td>'+esc(t.created)+'</td><td>'+esc(t.lastUsed||'—')+'</td><td>'+(t.revoked?'<span class="chip2 bad">ملغى</span>':'<span class="chip2 good">فعّال</span>')+'</td><td>'+(t.revoked?'':'<button class="abtn sm bad" data-a="acc-rev" data-id="'+attr(t.id)+'" data-n="'+attr(t.label)+'">إلغاء</button>')+'</td></tr>'; }).join('')+'</tbody></table></div>':'<p class="sub">لا توجد روابط بعد.</p>';
+    h+='</div>';
+    h+='<div class="box"><h3>مستخدمون بأسمائهم <span class="cnt-pill zero">'+(st.users||[]).length+'</span></h3><p class="sub">كل مستخدم له رقم سري خاص (يُحفظ مشفّرًا). عند التعديل اليدوي يُسجَّل اسمه من الخادم لا مما يُكتب في الصفحة. «محرّر» = تصحيح الرحلات فقط، «مدير» = كل الإعدادات.</p>'+
+      '<div class="row" style="align-items:flex-end;flex-wrap:wrap"><label class="fld">الاسم<input id="usN" maxlength="30" value="'+attr((X.f||{}).un||'')+'"></label><label class="fld">الصلاحية<select id="usR" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)"><option value="editor">محرّر</option><option value="admin"'+(((X.f||{}).ur==='admin')?' selected':'')+'>مدير</option></select></label><label class="fld">الرقم السري ('+st.minPin+' فأكثر)<input id="usP" type="password" autocomplete="new-password" inputmode="numeric"></label><button class="abtn pri" data-a="acc-user"'+(X.busy?' disabled':'')+'>حفظ المستخدم</button></div>'+
+      ((st.users||[]).length?'<div class="tblwrap"><table class="ftbl"><thead><tr><th>الاسم</th><th>الصلاحية</th><th>أُنشئ</th><th></th></tr></thead><tbody>'+(st.users||[]).map(function(u){ return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+(u.role==='admin'?'مدير':'محرّر')+'</td><td>'+esc(u.created||'')+'</td><td><button class="abtn sm bad" data-a="acc-udel" data-n="'+attr(u.name)+'">حذف</button></td></tr>'; }).join('')+'</tbody></table></div>':'')+'</div>';
+    h+='<div class="box"><h3>حدود هذه الحماية</h3><ul class="lst"><li>قفل الرقم السري (5 محاولات خطأ ← 15 دقيقة) عام لكل النظام وليس لكل جهاز؛ مجرد شخص يخمّن يقفل الجميع مؤقتًا.</li><li>كل من معه كود مشاهدة يرى كل البيانات؛ لا صلاحيات على مستوى الصف أو العميل.</li><li>الأمان الكامل (صلاحيات لكل مستخدم على مستوى قاعدة البيانات، سجل تدقيق غير قابل للتعديل) يتطلب قاعدة بيانات حقيقية.</li></ul></div>';
+    return h;
+  }
+  function extReviewHtml(st){
+    var ad=(st.stats&&st.stats.add)||null, rv=st.review||[];
+    if(!ad&&!rv.length) return '';
+    var h='<div class="box"><h3>رحلات الملفات الخارجية (آخر بناء)</h3>';
+    if(ad) h+='<div class="sub" style="margin:0 0 8px">صفوف مفحوصة <b>'+ad.rows+'</b> · حُجز منها لرحلات JDE <b>'+ad.claimed+'</b> · أُضيف كرحلات مستقلة <b>'+ad.added+'</b> · مكررة (تشبه رحلة JDE) <b>'+ad.dup+'</b> · ناقصة <b>'+ad.incomplete+'</b>'+(ad.oos?' · مرفوضة في JDE <b>'+ad.oos+'</b>':'')+(ad.contractor?' · مقاول مستبعد/مجهول <b>'+ad.contractor+'</b>':'')+'</div>';
+    if(rv.length) h+='<p class="sub">صفوف لم تُضَف كرحلات وسبب كل صف (أول '+rv.length+'):</p><div class="tblwrap"><table class="ftbl"><thead><tr><th>ملف / شيت / صف</th><th>تاريخ</th><th>سيارة</th><th>وزن</th><th>السبب</th></tr></thead><tbody>'+rv.map(function(x){ return '<tr><td>'+esc(x.f)+' · '+esc(x.s)+' · '+esc(x.r)+'</td><td>'+esc(x.d||'—')+'</td><td>'+esc(x.p||'—')+'</td><td>'+(x.w?esc(x.w):'—')+'</td><td>'+esc(x.why)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    return h+'</div>';
+  }
   function rExtLink(){
     var X=A.ext, st=X.st; extLoad(false);
     var h='<h2>ملفات الربط الخارجية</h2><p class="lead">أي ملف Excel أو شيت فيه بيانات تعتيق أو تحميل من أماكن وموازين خارجية: ارفعه في مجلد JDE (أو مجلد الربط) والنظام يفهم أعمدته بنفسه مهما اختلفت الأسماء والترتيب، ويربطه برقم الكارتة (كارتة الميزان الصادر/الوارد أو الورقية)، ثم يكمّل بيانات الرحلات الناقصة بعد التحقق من التاريخ والسيارة والوزن.</p>';
@@ -3480,7 +3724,8 @@ function ecApplyPatch(q, patch, S) {
     if(X.msg) h+='<div class="pv"><b>'+esc(X.msg)+'</b></div>';
     if(!st) return h+'<div class="box"><div class="sub">'+(X.busy?'جارٍ تحميل حالة الملفات…':'لا توجد بيانات.')+'</div></div>';
     var sx=st.stats||{};
-    h+='<div class="box"><h3>الحالة</h3><div class="kvg"><div><small>ملفات خارجية</small><b>'+st.files.length+'</b></div><div><small>سجلات مفهرسة</small><b>'+st.records+'</b></div><div><small>رحلات تكمّلت (آخر بناء)</small><b>'+(sx.filled||0)+'</b></div><div><small>ارتباطات مرفوضة بالتحقق</small><b>'+(sx.rejected||0)+'</b></div><div><small>ثقة منخفضة</small><b>'+(sx.lowConf||0)+'</b></div><div><small>أسماء تحتاج قرارك</small><b>'+(st.unknown||[]).length+'</b></div></div></div>';
+    h+='<div class="box"><h3>الحالة</h3><div class="kvg"><div><small>ملفات خارجية</small><b>'+st.files.length+'</b></div><div><small>سجلات مفهرسة</small><b>'+st.records+'</b></div><div><small>رحلات تكمّلت (آخر بناء)</small><b>'+(sx.filled||0)+'</b></div><div><small>ارتباطات مرفوضة بالتحقق</small><b>'+(sx.rejected||0)+'</b></div><div><small>ثقة منخفضة</small><b>'+(sx.lowConf||0)+'</b></div><div><small>أسماء تحتاج قرارك</small><b>'+(st.unknown||[]).length+'</b></div><div><small>ارتباطات بدون كارتة</small><b>'+(sx.keyless||0)+'</b></div><div><small>رحلات مضافة من الملفات</small><b>'+((sx.add&&sx.add.added)||0)+'</b></div></div></div>';
+    h+=extReviewHtml(st);
     h+='<div class="box"><h3>مكان الملفات</h3><p class="sub">'+(st.jdeFolder?'يقرأ النظام تلقائيًا كل الملفات الموجودة في مجلد JDE، ويفرّق بنفسه بين ملف JDE والملفات الخارجية.':'مجلد JDE غير مضبوط بعد.')+' ولو عايز تحط ملفات الربط في مجلد منفصل ألصق رابطه هنا (شاركه مع حساب النظام).</p>'+
       '<div class="row" style="align-items:flex-end"><label class="fld" style="min-width:300px;flex:1">رابط أو معرّف مجلد ملفات الربط (اختياري)<input id="extFolder" value="'+attr(st.folderId||'')+'" placeholder="https://drive.google.com/drive/folders/…"></label><button class="abtn" data-a="ext-folder"'+(X.busy?' disabled':'')+'>حفظ المجلد</button></div>'+
       (st.folderName?'<div class="sub">المجلد الحالي: <b>'+esc(st.folderName)+'</b></div>':'')+
@@ -3528,6 +3773,18 @@ function ecApplyPatch(q, patch, S) {
       '<label class="fld">نافذة التاريخ المقبولة (يوم)<input type="number" min="0" max="365" data-a="set" data-t="n" data-p="ext.dateWindowDays" value="'+E.dateWindowDays+'"></label>'+
       '<label class="fld">أقصى فرق تاريخ قبل الرفض (يوم)<input type="number" min="1" max="3650" data-a="set" data-t="n" data-p="ext.dateHardDays" value="'+E.dateHardDays+'"></label>'+
       '<label class="fld">تسامح الوزن (%)<input type="number" min="1" max="100" data-a="set" data-t="n" data-p="ext.weightTolPct" value="'+E.weightTolPct+'"></label></div></div>';
+    var KL=E.keyless, AD=E.addTrips, numF=function(lb,p,v,mn,mx,stp){ return '<label class="fld">'+lb+'<input type="number" min="'+mn+'" max="'+mx+'"'+(stp?' step="'+stp+'"':'')+' data-a="set" data-t="n" data-p="'+p+'" value="'+v+'"></label>'; };
+    h+='<div class="box'+(KL.enabled?'':' off')+'"><h3>مطابقة بدون كارتة</h3><p class="sub">لو كارتة الملف الخارجي مختلفة عن كارتات JDE (أو الملف بلا كارتة أصلًا) يربط النظام الرحلة بالتاريخ + رقم السيارة + الوزن معًا. بحد أدنى عالٍ وبدون لَبس: لو أكتر من صف يصلح لنفس الرحلة ولا يتشابهوا يتجاهلها.</p><div class="row" style="flex-direction:column;align-items:flex-start;gap:8px">'+swt('ext.keyless.enabled','تشغيل المطابقة بدون كارتة','لازم يتطابق: رقم السيارة والتاريخ والوزن (التاريخ بفرق يوم على الأكثر).')+'</div>'+
+      '<div class="row" style="align-items:flex-end;gap:16px;margin-top:8px">'+numF('فرق التاريخ المقبول (يوم)','ext.keyless.dateDays',KL.dateDays,0,7)+numF('تسامح الوزن (%)','ext.keyless.weightPct',KL.weightPct,1,30)+numF('أدنى درجة','ext.keyless.minScore',KL.minScore,4,8,0.5)+'</div></div>';
+    h+='<div class="box'+(AD.enabled?'':' off')+'"><h3>رحلات الملفات الخارجية المستقلة</h3><p class="sub">رحلة كاملة في ملف خارجي (مثلًا ثلاجة بلا ميزان للشركة) ومش موجودة في JDE: تدخل صفحة الرحلات نفسها بنوع «من ملف خارجي» وبسعرها وتقاريرها مثل غيرها. الصفوف اللي تطابق رحلة JDE أو تشبه رحلة موجودة (تاريخ/سيارة/وزن) لا تُضاف أبدًا.</p>'+
+      '<div class="row" style="flex-direction:column;align-items:flex-start;gap:8px">'+swt('ext.addTrips.enabled','إضافة رحلات الملفات الخارجية الكاملة غير الموجودة في JDE')+'</div>'+
+      '<h4 style="margin:12px 0 4px">الرحلة تُعدّ «كاملة» لو فيها</h4><div class="row" style="gap:16px;flex-wrap:wrap">'+swIn('ext.addTrips.requireDate','التاريخ')+swIn('ext.addTrips.requireWeight','الوزن')+swIn('ext.addTrips.requirePlace','مكان (تحميل أو تفريغ)')+swIn('ext.addTrips.requirePlate','رقم السيارة')+swIn('ext.addTrips.requireCrop','المحصول')+'</div>'+
+      '<h4 style="margin:12px 0 4px">المقاول</h4><div class="row" style="align-items:center;gap:16px;flex-wrap:wrap">'+swIn('ext.addTrips.inferContractor','استنتاج المقاول من رقم السيارة (من تاريخها في JDE)')+
+      '<label class="fld">لو المقاول غير معروف<select data-a="set" data-t="s" data-p="ext.addTrips.unknownContractor" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)">'+selOpts([['review','تدخل «تحتاج مراجعة»'],['skip','لا تدخل']],AD.unknownContractor)+'</select></label></div>'+
+      '<h4 style="margin:12px 0 4px">منع التكرار والنطاق</h4><div class="row" style="align-items:flex-end;gap:16px;flex-wrap:wrap">'+numF('فرق التاريخ للتشابه (يوم)','ext.addTrips.dupDays',AD.dupDays,0,7)+numF('تسامح الوزن للتشابه (%)','ext.addTrips.dupWeightPct',AD.dupWeightPct,0.5,30,0.5)+
+      '<label class="fld">لا تُضف رحلات أقدم من (YYYY-MM-DD)<input type="text" dir="ltr" data-a="set" data-t="s" data-p="ext.addTrips.fromDate" value="'+attr(AD.fromDate||'')+'" placeholder="فاضي = الكل" style="width:160px"></label></div>'+
+      '<h4 style="margin:12px 0 4px">ملفات للإضافة فقط (فاضي = كل الملفات)</h4>'+tagEd('ext.addTrips.onlyFiles','جزء من اسم الملف…')+
+      '<h4 style="margin:12px 0 4px">ملفات للإكمال فقط (لا تُضيف رحلات)</h4>'+tagEd('ext.addTrips.noAddFiles','جزء من اسم الملف…')+'</div>';
     h+='<div class="box"><h3>ما الذي يُكمَّل في الرحلة</h3><p class="sub">لكل حقل: لا يُكمَّل، أو يُكمَّل فقط لو ناقص، أو يُستبدل دائمًا بقيمة الملف الخارجي. التعديل اليدوي يتفوق دائمًا على أي قيمة.</p><div class="tblwrap"><table class="ftbl"><tbody>'+
       Object.keys(EXTF).map(function(f){ return '<tr><td>'+esc(EXTF[f])+'</td><td>'+polSel('ext.fill.'+f,E.fill[f],false)+'</td></tr>'; }).join('')+'</tbody></table></div></div>';
     // الأسماء المجهولة
@@ -3592,13 +3849,14 @@ function ecApplyPatch(q, patch, S) {
   function aRender(){
     if(!A.S) return;
     function navBtn(s){
-      var n=s[0]==='layers'?((D.status&&D.status.lastImport&&D.status.lastImport.stats&&D.status.lastImport.stats.rejected)||''):s[0]==='contractors'?((D.unmatched||[]).filter(function(u){return !decided(u.name)}).length||''):s[0]==='places'?A.S.places.list.length:s[0]==='extlink'?(D.extFileCount||''):s[0]==='extset'?((D.extUnknown||[]).length||''):s[0]==='drivebk'?(D.pinWeak?'!':''):s[0]==='live'?((D.live||[]).length||''):s[0]==='ladder'?((ladIssues(A.S).filter(function(x){return x.sev!=='info'}).length)||''):s[0]==='insights'?(insData().alerts.filter(function(x){return x.level!=='info'}).length||''):'';
+      var n=s[0]==='layers'?((D.status&&D.status.lastImport&&D.status.lastImport.stats&&D.status.lastImport.stats.rejected)||''):s[0]==='contractors'?((D.unmatched||[]).filter(function(u){return !decided(u.name)}).length||''):s[0]==='places'?A.S.places.list.length:s[0]==='extlink'?(D.extFileCount||''):s[0]==='extset'?((D.extUnknown||[]).length||''):s[0]==='drivebk'?(D.pinWeak?'!':''):s[0]==='access'?((D.access&&D.access.mode==='open')||D.pinWeak||D.pinWeakEditor?'!':''):s[0]==='live'?((D.live||[]).length||''):s[0]==='ladder'?((ladIssues(A.S).filter(function(x){return x.sev!=='info'}).length)||''):s[0]==='insights'?(insData().alerts.filter(function(x){return x.level!=='info'}).length||''):'';
       return '<button data-a="nav" data-s="'+s[0]+'" aria-current="'+(A.sec===s[0])+'"><span class="nl">'+ico(NAVI[s[0]]||'dot')+'<span>'+s[1]+'</span></span><span class="n">'+n+'</span></button>';
     }
     var nq=nz(A.lad.navq);
-    var nav='<input class="nvq" data-a="navq" value="'+attr(A.lad.navq)+'" placeholder="ابحث عن قسم…" aria-label="بحث في الأقسام">'+SECGROUPS.map(function(g){ var items=g[1].filter(function(x){ return !nq||nz(x[1]).indexOf(nq)>=0; }); return items.length?'<div class="ngrp">'+g[0]+'</div>'+items.map(navBtn).join(''):''; }).join('');
+    var ncol=UI.ncol||[];
+    var nav='<input class="nvq" data-a="navq" value="'+attr(A.lad.navq)+'" placeholder="ابحث عن قسم…" aria-label="بحث في الأقسام">'+SECGROUPS.map(function(g,gi){ var items=g[1].filter(function(x){ return !nq||nz(x[1]).indexOf(nq)>=0; }); if(!items.length) return ''; var has=g[1].some(function(x){ return x[0]===A.sec; }), col=!nq&&!has&&ncol.indexOf(gi)>=0; return '<div class="ngrp" role="button" tabindex="0" data-a="ngt" data-g="'+gi+'" aria-expanded="'+(!col)+'"><span>'+g[0]+'</span>'+ico('chev')+'</div><div class="ngi"'+(col?' data-col="1"':'')+'>'+items.map(navBtn).join('')+'</div>'; }).join('');
     document.getElementById('anav').innerHTML=nav;
-    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,reqs:rPnReqs,plan:rPnPlan,accts:rPnAccts,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
+    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,reqs:rPnReqs,plan:rPnPlan,accts:rPnAccts,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,access:rAccess,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
     document.getElementById('asec').innerHTML=(A.sec==='ladder'?'':ladBanner(A.sec))+f();
     sbRender();
     if(A.focus){ var el=document.querySelector(A.focus.sel); if(el){ el.focus(); try{ var v=el.value; el.setSelectionRange(v.length,v.length);}catch(e){} } A.focus=null; }
@@ -3848,6 +4106,7 @@ function ecApplyPatch(q, patch, S) {
           var c=R.contractorCanon_(raw), lb=R.CFG().contractors.noContractorLabel;
           return ok({input:raw,status:c.status,canonical:c.name,verdict:{approved:c.fuzzy?'معتمد (تشابه تقريبي)':'معتمد',excluded:'قيمة افتراضية من الميزان ← «'+lb+'»',unapproved:'غير معتمد (يظهر باسمه الخام)',blank:'فارغ ← «'+lb+'»'}[c.status]}); }
         if(name==='api_testNotes'){ var i=R.extractPlaceInfo_(args[0]), x=R.resolveInboundLoading_({notes:R.cleanText_(args[0]),supplier:'',outLoc:'',sourceLoc:'',sourceName:'',destName:'',scale:''},R.cleanText_(args[1])); return ok({place:i.place,level:i.level,final:x.place,src:x.src,review:!!x.review,sameAsUnload:!!x.sameAsUnload}); }
+        if(name==='api_testLoading'){ var tv=args[0]||{}, tln={}, tex={}; Object.keys(tv).forEach(function(k){ var x=R.cleanText_(tv[k]); if(!x) return; if(k.indexOf('x:')===0) tex[k.slice(2)]=x; else tln[k]=x; }); tln.extra=Object.keys(tex).length?JSON.stringify(tex):''; var tm={notes:tln.notes||'',supplier:tln.supplier||'',outLoc:tln.outLoc||'',sourceLoc:tln.sourceLoc||'',sourceName:tln.sourceName||'',destName:'',scale:'',scaleNotes:tln.scaleNotes||'',lines:[tln]}, ttr=[], trr=R.resolveInboundLoading_(tm,R.cleanText_(args[1]),ttr); return ok({final:trr.place,src:trr.src,review:!!trr.review,origin:trr.origin||'',originSrc:trr.originSrc||'',originOnly:!!trr.originOnly,trace:ttr}); }
         if(name==='api_testDriver') return ok({full:R.cleanText_(args[0]),short:R.shortDriverName_(args[0])});
         if(name==='api_saveSettings'){ D.settings=clone(A.S); return ok({ok:true,settings:D.settings}); }
         if(name==='api_saveAndRebuild'){ D.settings=clone(A.S); return ok({ok:true,settings:D.settings,rebuilt:{demo:true}}); }
@@ -3873,7 +4132,7 @@ function ecApplyPatch(q, patch, S) {
     srv('api_previewSettings',[clone(A.S),pinVal()],function(r){ A.pvBusy=false; A.pv=r; aRender(); },function(m){ A.pvBusy=false; A.pv={error:'تعذرت المعاينة: '+m}; aRender(); });
   }
   function applyBoot(r){
-    if(r.settings){ D.settings=clone(r.settings); if(!A.dirty) A.S=clone(D.settings); }
+    if(r.settings){ D.settings=clone(r.settings); if(!A.dirty){ A.S=clone(D.settings); if(r.settingsRev!=null) D.settingsRev=r.settingsRev; } }   // الرقم يُتبنّى فقط مع الإعدادات المطابقة له وبلا تعديلات غير محفوظة (وإلا يُكشف التعارض عند الحفظ)
     if(r.overrides){ D.overrides=r.overrides; buildOvm(); } if(r.changeLog){ D.changeLog=r.changeLog; }
   }
   function ovSend(list,learnOverride,after){
@@ -3991,8 +4250,8 @@ function ecApplyPatch(q, patch, S) {
     var bad=validateRules(); if(bad){ A.msg=bad; aRender(); return; }
     emBeforeSave(A.S);
     if(IN_GAS && !pinVal()){ A.msg='اكتب الرقم السري للإدارة في أعلى الصفحة أولًا'; aRender(); return; } A.busy=true; aRender();
-    srv(rebuild?'api_saveAndRebuild':'api_saveSettings',[clone(A.S),pinVal()],function(r){
-      A.busy=false; A.dirty=false; D.settings=clone(r.settings||A.S); A.S=clone(D.settings);
+    srv(rebuild?'api_saveAndRebuild':'api_saveSettings',[clone(A.S),pinVal(),D.settingsRev==null?'':D.settingsRev],function(r){
+      A.busy=false; A.dirty=false; D.settings=clone(r.settings||A.S); A.S=clone(D.settings); if(r.rev!=null) D.settingsRev=r.rev;
       if(rebuild&&r.rebuilt&&!r.rebuilt.demo){ A.msg='✓ تم الحفظ وأُعيد بناء '+r.rebuilt.trips+' رحلة'; aRender(); reload(); }
       else { A.msg=rebuild?'✓ تم الحفظ (العرض التجريبي لا يعيد بناء الرحلات)':'✓ تم الحفظ. سيُطبَّق في الاستيراد القادم أو بزر «حفظ وإعادة بناء الرحلات»'; aRender(); }
     },function(m){ A.busy=false; A.msg='تعذر الحفظ: '+m; aRender(); });
@@ -4011,13 +4270,22 @@ function ecApplyPatch(q, patch, S) {
     if(a.indexOf('ui-')===0&&uiClick(t,a)) return;
     if(a.indexOf('plx-')===0&&plClick(t,a,S)) return;
     if(a.indexOf('lad-')===0&&ladClick(t,a)) return;
+    if(a.indexOf('lc-')===0&&lcClick(t,a)) return;
     if(a==='nav'){ A.sec=t.dataset.s; UI.sec=A.sec; uiSave(); aRender(); return; }
+    if(a==='ngt'){ var gi=+t.dataset.g, ar=UI.ncol=(UI.ncol||[]), gx=ar.indexOf(gi); if(gx>=0) ar.splice(gx,1); else ar.push(gi); uiSave(); aRender(); return; }
     if(a==='tg-del'){ aArr(t.dataset.p).splice(+t.dataset.i,1); touch(); aRender(); return; }
     if(a==='save'){ aSave(false); return; }
     if(a==='saveRebuild'){ aSave(true); return; }
     if(a==='revert'){ A.S=clone(D.settings); A.dirty=false; A.msg=''; aRender(); return; }
     if(a==='reset'){ if(confirm('استعادة كل الإعدادات والقواميس للقيم الافتراضية؟ (لن تُحفظ إلا بعد الضغط على حفظ)')){ A.S=clone(D.defaults); touch(); aRender(); } return; }
     if(bookAct(a)||alAct(a,t)||invAct(a,t)||stAct(a,t)||dcAct(a,t)||xpAct(a,t)||askAct(a,t)) return;
+    if(a==='acc-refresh'){ A.acc.loaded=false; A.acc.msg=''; accLoad(true); return; }
+    if(a==='acc-new'){ var lb=(document.getElementById('accLb')||{}).value||''; A.acc.f={lb:lb}; if(!lb.trim()){ A.acc.msg='اكتب اسم صاحب الرابط.'; aRender(); return; } accCall('api_accessCreateToken',[lb,pinVal()],function(r){ A.acc.tok=r; return '✓ تم إصدار الرابط لـ «'+r.label+'». انسخه الآن.'; }); return; }
+    if(a==='acc-rev'){ if(confirm('إلغاء رابط «'+t.dataset.n+'»؟ يتوقف فورًا.')) accCall('api_accessRevoke',[t.dataset.id,pinVal()],'✓ تم الإلغاء'); return; }
+    if(a==='acc-mode'){ var mm=t.dataset.m; if(mm==='key'&&!confirm('تأكد إنك فتحت النظام بأحد الروابط وشغّال. بعد التشغيل لن يفتح أي رابط بلا كود. متابعة؟')) return; accCall('api_accessSetMode',[mm,pinVal()],mm==='key'?'✓ الحماية شغّالة':'✓ الحماية متوقفة'); return; }
+    if(a==='acc-copy'){ var cv=t.dataset.v||''; try{ navigator.clipboard.writeText(cv); A.acc.msg='✓ تم النسخ'; }catch(e){ A.acc.msg='انسخه يدويًا من الصندوق'; } aRender(); return; }
+    if(a==='acc-user'){ var un=(document.getElementById('usN')||{}).value||'', ur=(document.getElementById('usR')||{}).value||'editor', up=(document.getElementById('usP')||{}).value||''; A.acc.f={un:un,ur:ur}; accCall('api_userSave',[un,ur,up,pinVal()],'✓ تم حفظ المستخدم'); return; }
+    if(a==='acc-udel'){ if(confirm('حذف المستخدم «'+t.dataset.n+'»؟')) accCall('api_userDelete',[t.dataset.n,pinVal()],'✓ تم الحذف'); return; }
     if(a==='ext-refresh'){ A.ext.msg=''; A.ext.loaded=false; extLoad(true); return; }
     if(a==='ext-folder'){ extCall('api_extSetFolder',[(document.getElementById('extFolder')||{}).value||'',pinVal()],function(r){ return r.folderId?'✓ تم حفظ المجلد: '+r.folderName:'✓ أُزيل مجلد الربط المنفصل'; }); setTimeout(function(){ A.ext.loaded=false; extLoad(true); },600); return; }
     if(a==='ext-scan'||a==='ext-scan-force'){ extCall('api_extScan',[a==='ext-scan-force',pinVal()],function(r){ var s=r.summary||{}; return '✓ تم الفحص: '+(s.files||0)+' ملف JDE جديد، '+((s.ext&&s.ext.files)||0)+' ملف خارجي ('+((s.ext&&s.ext.records)||0)+' سجل)، وأُعيد بناء '+(s.trips||0)+' رحلة'+((s.errors&&s.errors.length)?' — تنبيهات: '+s.errors.join(' ؛ '):''); }); return; }
@@ -4074,6 +4342,8 @@ function ecApplyPatch(q, patch, S) {
     if(/^wt-/.test(a)&&wtAct(a,t)) return;
     if(a.indexOf('ask-')===0&&askChange(t,a)) return;
     if(a.indexOf('inv-')===0&&invChange(t,a)) return;
+    if(a==='lc-on'){ var lcI=+t.dataset.i, lcC=(A.S.loading.colSources||[])[lcI]; if(lcC){ lcC.on=t.checked; (A.S.loading.sourceOrder||[]).forEach(function(x){ if(x.k==='c:'+lcC.id) x.on=t.checked; }); touch(); aRender(); } return; }
+    if(a==='lt-un'){ A.lt.un=t.value; return; }
     if(a==='sw'){ sp(t.dataset.p,t.checked); touch(); aRender(); }
     else if(a==='radio'){ sp(t.dataset.p,t.value); touch(); aRender(); }
     else if(a==='num'){ sp(t.dataset.p,+t.value); touch(); aRender(); }
@@ -4109,6 +4379,8 @@ function ecApplyPatch(q, patch, S) {
   function adminInput(e){
     var t=e.target;
     if(t.dataset&&t.dataset.a==='rv-in'){ var c=t.dataset.c; (A.rv[c]=A.rv[c]||{})[t.dataset.k]=t.value; t.classList.toggle('filled',t.value.trim()!==''); var b=document.querySelector('[data-a="rv-save"]'); if(b){ var n=Object.keys(A.rv).filter(function(x){return A.rv[x]&&String(A.rv[x][t.dataset.k]||'').trim()!==''}).length; b.disabled=!n||A.busy; b.textContent='حفظ المكتوب وتطبيقه ('+n+')'; } return; }
+    if(t.dataset&&t.dataset.a==='lt-in'){ A.lt.vals[t.dataset.k]=t.value; return; }
+    if(t.dataset&&t.dataset.a==='lt-un'){ A.lt.un=t.value; return; }
     if(t.dataset&&t.dataset.a==='navq'){ A.lad.navq=t.value; A.focus={sel:'[data-a="navq"]'}; aRender(); return; }
     if(t.dataset&&t.dataset.a==='plx-q'){ A.pl.q=t.value; A.pl.page=1; A.focus={sel:'[data-a="plx-q"]'}; aRender(); return; }
     if(t.dataset&&(t.dataset.a==='st-from'||t.dataset.a==='st-to')){ var iso=t.value.trim(); if(iso&&!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return; if(t.dataset.a==='st-from') A.st.from=iso; else A.st.to=iso; if(A.st.arc&&/^\d{4}-\d{2}-\d{2}$|^$/.test(iso)) stLoadArc(); A.focus={sel:'[data-a="'+t.dataset.a+'"]'}; aRender(); return; }
@@ -4388,6 +4660,7 @@ function ecApplyPatch(q, patch, S) {
     D.emails.forEach(function(r){ var k=emCls(r); if(hide.indexOf(k)<0) c.all++; c[k]=(c[k]||0)+1; if(r.missing) c.missing++; if(emActionable(r)&&emStatus(r).k==='wait') c.open++; });
     return c;
   }
+  document.addEventListener('toggle',function(e){ var t=e.target; if(t&&t.classList&&t.classList.contains('em-more')) E.mo=t.open; },true);
   function emBar(list){
     var c=emCounts(), v=emV(), s=emS();
     var chips=[['all','الكل'],['open','بانتظار الإجراء'],['new','طلب جديد'],['update','تعديل'],['urgent','استعجال'],['info','إفادة'],['cancel','إلغاء'],['incomplete','ناقص'],['missing','بيانات ناقصة'],['inquiry','استفسار']];
@@ -4395,20 +4668,22 @@ function ecApplyPatch(q, patch, S) {
     var accts={}; D.emails.forEach(function(r){ if(r.account) accts[emAcctKey(r)]=r.accountType==='shared'?('🏢 '+r.account):('👤 '+r.account); });
     var sel=function(k,label,opts){ return '<label class="fld em-f sm"><span>'+label+'</span><select data-em="flt" data-k="'+k+'">'+opts.map(function(o){ var cv=(k==='sort'||k==='groupBy')?emV()[k]:E[k]; return '<option value="'+attr(o[0])+'"'+(String(cv)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></label>'; };
     var stOpts=[['all','كل الحالات'],['wait','بانتظار الإجراء']].concat(s?s.actions.filter(function(a){return a.enabled;}).map(function(a){ return [a.id,a.label]; }):[]);
+    var nact=(E.acct&&E.acct!=='all'?1:0)+(E.kind&&E.kind!=='all'?1:0)+(E.range&&E.range!=='all'?1:0);
     h+='<div class="em-flt"><label class="fld em-f grow"><span>بحث</span><input data-em="q" value="'+attr(E.q)+'" placeholder="قطاع، مكان، صنف، مقاول، رقم طلب، نص الإيميل…" aria-label="بحث"></label>'+
+      sel('status','الحالة',stOpts)+
+      '<details class="em-more"'+((nact||E.mo)?' open':'')+'><summary class="abtn sm">'+ico('gear')+'فلاتر إضافية'+(nact?'<b class="em-n">'+nact+'</b>':'')+'</summary><div class="em-more-b">'+
       sel('acct','الحساب',[['all','كل الحسابات']].concat(Object.keys(accts).map(function(k){ return [k,accts[k]]; })))+
       sel('kind','مسار الرسالة',[['all','الكل'],['new','جديدة'],['reply','رد'],['forward','إعادة توجيه']])+
-      sel('status','الحالة',stOpts)+
       sel('range','الفترة',[['all','كل الفترات'],['today','اليوم'],['3','آخر 3 أيام'],['7','آخر 7 أيام']])+
+      '<label class="fld em-f sm"><span>اسمي (للإجراءات والتوقيع)</span><input id="emName" data-em="name" value="'+attr(emMyName())+'" placeholder="اسمك"></label>'+
+      '</div></details></div>';
+    h+='<div class="em-tools"><span class="seg" role="group" aria-label="طريقة العرض"><button data-em="mode" data-v="list" aria-pressed="'+(v.mode!=='board')+'">قائمة</button><button data-em="mode" data-v="board" aria-pressed="'+(v.mode==='board')+'">لوحة توزيع</button></span><span class="seg" role="group" aria-label="الكثافة"><button data-em="dens" data-v="comfortable" aria-pressed="'+(v.density==='comfortable')+'">مريح</button><button data-em="dens" data-v="compact" aria-pressed="'+(v.density==='compact')+'">مضغوط</button></span>'+
       sel('sort','الترتيب',[['new','الأحدث أولًا'],['old','الأقدم أولًا']])+
       sel('groupBy','التجميع',[['none','بدون'],['day','باليوم'],['sector','بالقطاع'],['status','بالحالة']])+
-      '</div>';
-    h+='<div class="em-tools"><span class="seg" role="group" aria-label="طريقة العرض"><button data-em="mode" data-v="list" aria-pressed="'+(v.mode!=='board')+'">قائمة</button><button data-em="mode" data-v="board" aria-pressed="'+(v.mode==='board')+'">لوحة توزيع</button></span><span class="seg" role="group" aria-label="الكثافة"><button data-em="dens" data-v="comfortable" aria-pressed="'+(v.density==='comfortable')+'">مريح</button><button data-em="dens" data-v="compact" aria-pressed="'+(v.density==='compact')+'">مضغوط</button></span>'+
-      '<label class="fld em-f sm" style="min-width:130px"><span>عرض الكارت</span><input type="range" min="300" max="760" step="20" value="'+v.minCard+'" data-em="card" aria-label="عرض الكارت"></label>'+
-      '<label class="fld em-f sm"><span>اسمي (للإجراءات والتوقيع)</span><input id="emName" data-em="name" value="'+attr(emMyName())+'" placeholder="اسمك"></label>'+
+      '<label class="fld em-f sm" style="min-width:120px"><span>عرض الكارت</span><input type="range" min="300" max="760" step="20" value="'+v.minCard+'" data-em="card" aria-label="عرض الكارت"></label>'+
       '<span class="grow"></span><span class="sub" style="margin:0">'+list.length+' طلب'+(Object.keys(E.sel).filter(function(k){return E.sel[k]}).length?' · محدد '+Object.keys(E.sel).filter(function(k){return E.sel[k]}).length:'')+'</span>'+
-      '<button class="abtn" data-em="selall">تحديد الكل</button><button class="abtn" data-em="selnone">إلغاء التحديد</button>'+
-      '<button class="btn" data-em="export">⬇ تصدير</button><button class="abtn" data-em="print">🖨 طباعة</button>'+(IN_GAS?'<button class="abtn" data-go="emmsg">⚙ إعدادات الإيميل</button>':'')+'</div></div>';
+      '<button class="abtn sm ghost" data-em="selall">تحديد الكل</button><button class="abtn sm ghost" data-em="selnone">إلغاء التحديد</button>'+
+      '<button class="btn sm" data-em="export">⬇ تصدير</button><button class="abtn sm" data-em="print">🖨 طباعة</button>'+(IN_GAS?'<button class="abtn sm" data-go="emmsg">⚙ إعدادات الإيميل</button>':'')+'</div></div>';
     return h;
   }
   function emGroupKey(r){
@@ -6574,12 +6849,20 @@ function ctSummary_(trips, C, R) {
     if(!I){ bkLoad(); return h+'<div class="box"><p class="sub">'+(A.bk.msg?esc(A.bk.msg):(pinVal()?'جارٍ التحميل…':'اكتب الرقم السري للإدارة في أعلى الصفحة ثم افتح القسم تاني.'))+'</p></div>'; }
     h+='<div class="box"><h3>الحالة</h3><div class="kvg"><div><small>آخر نسخة</small><b>'+esc(I.lastAt||'لسه')+'</b></div><div><small>النسخ المحفوظة</small><b>'+I.files.length+'</b></div><div><small>مدة الاحتفاظ</small><b>'+I.keep+' نسخة</b></div><div><small>التلقائي</small><b>'+(I.enabled?'شغّال':'موقوف')+'</b></div></div>'+(I.lastError?'<div class="lint err" style="margin-top:10px"><span>⛔</span><span class="grow">آخر خطأ: '+esc(I.lastError)+'</span></div>':'')+
       '<div class="row" style="margin-top:12px"><label class="sw2"><input type="checkbox" id="bkEn"'+(I.enabled?' checked':'')+'><i></i><span>نسخة يومية تلقائية</span></label><label class="fld" style="max-width:180px"><span>عدد النسخ المحتفَظ بها</span><input type="number" id="bkKeep" min="1" max="90" value="'+I.keep+'"></label><button class="abtn" data-a="bk-save"'+(A.busy?' disabled':'')+'>حفظ الإعداد</button><button class="abtn pri" data-a="bk-now"'+(A.busy?' disabled':'')+'>خُد نسخة دلوقتي</button></div>'+(A.bk.msg?'<p class="sub" style="margin-top:8px">'+esc(A.bk.msg)+'</p>':'')+'</div>';
+    h+='<div class="box"><h3>نسخة بيانات على الإيميل + تنبيهات الأعطال</h3><p class="sub">نسخة Drive دي داخل نفس الحساب. هنا بتوصلك كل يوم نسخة بيانات مضغوطة (ZIP فيه ملف CSV لكل شيت) على إيميل خارجي، وأي عطل في النظام أو توقف وصول ملفات JDE بيوصلك عليه تنبيه (مرة كل 6 ساعات لكل نوع عطل، وبحد أقصى 5 رسائل في اليوم). لو سبت الإيميل فاضي، التنبيهات بتروح لإيميل صاحب النظام وما بتتبعتش نسخ بيانات. <b>الإيميل ده هيستلم بيانات الشغل كاملة، اكتب إيميلًا تثق فيه.</b></p>'+
+      '<div class="row" style="align-items:flex-end;flex-wrap:wrap"><label class="fld" style="min-width:260px;flex:1"><span>إيميل النسخة والتنبيهات (حتى 3 بفاصلة)</span><input id="bkMail" type="email" dir="ltr" placeholder="name@example.com" value="'+attr(I.email||'')+'"></label>'+
+      '<label class="sw2"><input type="checkbox" id="bkAl"'+(I.alertsOn?' checked':'')+'><i></i><span>تنبيهات الأعطال</span></label>'+
+      '<label class="fld" style="max-width:190px"><span>نبّهني لو مفيش ملف JDE من (أيام، 0 = إيقاف)</span><input type="number" id="bkStale" min="0" max="60" value="'+I.staleDays+'"></label>'+
+      '<button class="abtn" data-a="bk-save"'+(A.busy?' disabled':'')+'>حفظ</button><button class="abtn" data-a="bk-test"'+(A.busy?' disabled':'')+'>تنبيه تجريبي</button></div>'+
+      '<div class="kvg" style="margin-top:10px"><div><small>آخر نسخة بالإيميل</small><b>'+esc(I.mailAt||'لسه')+'</b></div><div><small>حجمها</small><b>'+(I.mailBytes?(I.mailBytes/1048576).toFixed(2)+' ميجا':'—')+'</b></div><div><small>التنبيهات تروح إلى</small><b dir="ltr">'+esc(I.alertTo||'—')+'</b></div></div>'+
+      (I.mailError?'<div class="lint err" style="margin-top:10px"><span>⛔</span><span class="grow">آخر خطأ في إرسال النسخة: '+esc(I.mailError)+'</span></div>':'')+(A.bk.msg?'<p class="sub" style="margin-top:8px">'+esc(A.bk.msg)+'</p>':'')+'</div>';
     h+='<div class="box"><h3>النسخ في Drive (مجلد «'+esc(I.folder)+'»)</h3>'+(I.files.length?I.files.map(function(f){ return '<div class="lint info"><span>●</span><span class="grow ph">'+esc(f.name)+'</span><a class="abtn sm" target="_blank" rel="noopener" href="'+attr(f.url)+'">فتح</a></div>'; }).join(''):'<p class="sub">مفيش نسخ لسه.</p>')+'</div>';
     return h;
   }
   function bkAct(a){
-    if(a==='bk-now'){ if(needPin(function(m){ A.bk.msg=m; aRender(); })) return true; A.busy=true; A.bk.msg='جارٍ النسخ…'; aRender(); srv('api_backupNow',[pinVal()],function(r){ A.busy=false; A.bk.info=r.info; A.bk.msg='✓ تمت النسخة: '+r.run.name; aRender(); },function(m){ A.busy=false; A.bk.msg='تعذر: '+m; aRender(); }); return true; }
-    if(a==='bk-save'){ if(needPin(function(m){ A.bk.msg=m; aRender(); })) return true; var en=document.getElementById('bkEn'), k=document.getElementById('bkKeep'); A.busy=true; aRender(); srv('api_backupConfig',[en?en.checked:true,k?k.value:14,pinVal()],function(r){ A.busy=false; A.bk.info=r.info; A.bk.msg='✓ تم حفظ الإعداد'; aRender(); },function(m){ A.busy=false; A.bk.msg='تعذر: '+m; aRender(); }); return true; }
+    if(a==='bk-now'){ if(needPin(function(m){ A.bk.msg=m; aRender(); })) return true; A.busy=true; A.bk.msg='جارٍ النسخ…'; aRender(); srv('api_backupNow',[pinVal()],function(r){ A.busy=false; A.bk.info=r.info; A.bk.msg='✓ تمت النسخة: '+r.run.name+(r.mail?(r.mail.ok?' — ووصلت نسخة البيانات على الإيميل':' — تعذر إرسال الإيميل: '+(r.mail.error||'')):''); aRender(); },function(m){ A.busy=false; A.bk.msg='تعذر: '+m; aRender(); }); return true; }
+    if(a==='bk-save'){ if(needPin(function(m){ A.bk.msg=m; aRender(); })) return true; var en=document.getElementById('bkEn'), k=document.getElementById('bkKeep'), ml=document.getElementById('bkMail'), al=document.getElementById('bkAl'), sd=document.getElementById('bkStale'); A.busy=true; aRender(); srv('api_backupConfig',[en?en.checked:true,k?k.value:14,pinVal(),ml?ml.value:undefined,al?al.checked:undefined,sd?sd.value:undefined],function(r){ A.busy=false; A.bk.info=r.info; A.bk.msg='✓ تم حفظ الإعداد'; aRender(); },function(m){ A.busy=false; A.bk.msg='تعذر: '+m; aRender(); }); return true; }
+    if(a==='bk-test'){ if(needPin(function(m){ A.bk.msg=m; aRender(); })) return true; A.busy=true; A.bk.msg='جارٍ الإرسال…'; aRender(); srv('api_alertTest',[pinVal()],function(r){ A.busy=false; A.bk.msg='✓ أُرسل تنبيه تجريبي إلى '+r.to+' — راجع الوارد (والسبام).'; aRender(); },function(m){ A.busy=false; A.bk.msg='تعذر: '+m; aRender(); }); return true; }
     return false;
   }
 
@@ -6738,7 +7021,7 @@ function ctSummary_(trips, C, R) {
     if(S.msg) h+='<div class="lint warn"><span>⚠</span><span class="grow">'+esc(S.msg)+'</span></div>';
     var L=S.list;
     h+='<div class="box"><h3>رابط المقاول</h3><p class="sub">اختار المقاول وابعتله الرابط (واتساب أو نسخ). الرابط خاص بيه ومينفعش يشوف بيانات غيره ولا أي أسعار.</p><div class="row"><select id="cxName" class="grow">'+((L&&L.contractors)||[]).map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select>'+
-      '<button class="abtn pri" data-a="cx-copy">نسخ الرابط</button><button class="abtn" data-a="cx-wa">واتساب</button></div>'+(S.link?'<p class="sub">✓ '+esc(S.link)+'</p>':'')+'</div>';
+      '<button class="abtn pri" data-a="cx-copy">نسخ الرابط</button><button class="abtn" data-a="cx-wa">واتساب</button><button class="abtn bad" data-a="cx-rev" title="يبطّل الرابط القديم لهذا المقاول فقط">إلغاء الرابط وإصدار جديد</button></div>'+(S.link?'<p class="sub">✓ '+esc(S.link)+'</p>':'')+'</div>';
     if(!L) return h+(S.loading?'<p class="sub">جارٍ التحميل…</p>':'');
     h+='<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">الإرساليات'+(L.pending?' <span class="badge" style="background:var(--wait-soft);color:var(--wait)">'+L.pending+' معلّقة</span>':'')+'</h3><button class="abtn" data-a="cx-refresh">تحديث</button></div>'+
       (L.batches.length?'<div class="tblwrap"><table class="tbl cx-t"><thead><tr><th>رقم</th><th>المقاول</th><th>الوقت</th><th>المصدر</th><th>صفوف</th><th>جديدة</th><th>مطابقة</th><th>تكمّل</th><th>تعارض</th><th>الحالة</th><th></th></tr></thead><tbody>'+L.batches.map(function(b){ return '<tr'+(S.cur===b.batchId?' class="sel"':'')+'><td>'+esc(b.batchId)+'</td><td>'+esc(b.contractor)+'</td><td>'+esc(String(b.at).slice(0,16))+'</td><td>'+esc(b.source)+'</td><td>'+b.rows+'</td><td>'+b.nNew+'</td><td>'+b.nMatch+'</td><td>'+b.nFill+'</td><td>'+b.nConf+'</td><td>'+esc(b.status)+'</td><td><button class="abtn sm" data-a="cx-open" data-id="'+attr(b.batchId)+'">'+(String(b.status)==='معلّقة'?'مراجعة':'عرض')+'</button></td></tr>'; }).join('')+'</tbody></table></div>':'<p class="sub">لسه مفيش إرساليات من المقاولين.</p>')+'</div>';
@@ -6772,6 +7055,15 @@ function ctSummary_(trips, C, R) {
         var id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||'', lk=location.href.split('#')[0]+'#k='+id+'&c='+encodeURIComponent(r.name)+'.'+r.token;
         if(a==='cx-wa') window.open('https://wa.me/?text='+encodeURIComponent('بوابة بيانات '+r.name+' — ارفع ملف رحلاتك أو اكتبها من هنا:\n'+lk),'_blank','noopener'); else copyText(lk,t);
         S.link='تم إنشاء رابط '+r.name; S.msg=''; aRender(); },function(m){ S.msg=m; aRender(); });
+      return true;
+    }
+    if(a==='cx-rev'){
+      var el2=document.getElementById('cxName'), nm2=el2&&el2.value; if(!nm2){ S.msg='اختار المقاول الأول.'; aRender(); return true; }
+      if(needPin(function(m){ S.msg=m; aRender(); })) return true;
+      if(!confirm('إلغاء رابط «'+nm2+'»؟ الرابط الحالي هيقف فورًا، وهيتعمل رابط جديد تبعته للمقاول.')) return true;
+      srv('api_cxRevoke',[nm2,pinVal()],function(r){
+        var id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||'', lk=location.href.split('#')[0]+'#k='+id+'&c='+encodeURIComponent(r.name)+'.'+r.token;
+        copyText(lk,t); S.link='أُلغي الرابط القديم لـ '+r.name+' ونُسخ الرابط الجديد (إصدار '+r.version+') — ابعته للمقاول'; S.msg=''; aRender(); },function(m){ S.msg=m; aRender(); });
       return true;
     }
     if(a==='cx-do'||a==='cx-rej'){
@@ -7630,7 +7922,7 @@ function askSuggest_(trips, spec) {
     if(a==='pr-regen'){
       if(needPin(function(m){ A.book.msg=m; aRender(); })) return true;
       A.book.busy=true; A.book.msg='جارٍ توليد القواعد من دفتر الأسعار الحالي…'; aRender();
-      srv('api_autoRules',[pinVal(),true],function(r){ A.book.busy=false; if(r&&r.pricing){ A.S.pricing=clone(r.pricing); if(D.settings) D.settings.pricing=clone(r.pricing); } A.book.msg='✓ تم توليد '+((r&&r.count)||0)+' قاعدة تلقائية'+((r&&r.missing&&r.missing.length)?' — مسارات لا مرجع لها في الدفتر الحالي: '+r.missing.join('، '):''); aRender(); reload(); },function(m){ A.book.busy=false; A.book.msg='تعذر التوليد: '+m; aRender(); });
+      srv('api_autoRules',[pinVal(),true],function(r){ A.book.busy=false; if(r&&r.pricing){ A.S.pricing=clone(r.pricing); if(D.settings) D.settings.pricing=clone(r.pricing); if(r.rev!=null&&!A.dirty) D.settingsRev=r.rev; } A.book.msg='✓ تم توليد '+((r&&r.count)||0)+' قاعدة تلقائية'+((r&&r.missing&&r.missing.length)?' — مسارات لا مرجع لها في الدفتر الحالي: '+r.missing.join('، '):''); aRender(); reload(); },function(m){ A.book.busy=false; A.book.msg='تعذر التوليد: '+m; aRender(); });
       return true;
     }
     if(a==='book-import'||a==='book-add'){ bookCall('api_bookImport',[(document.getElementById('bookFile')||{}).value||'',pinVal(),a==='book-add'?'add':'replace'],function(r){ var b=r.book&&r.book.meta||{}; return '✓ تم استيراد '+(b.total||0)+' سعر من '+((b.sheets||[]).length)+' شيت، وأُعيد بناء '+(r.trips||0)+' رحلة'; }); return true; }
@@ -9109,7 +9401,7 @@ var RC = (function () {
   function txTxt(k,label,ph){ return '<label class="fld em-f grow"><span>'+label+'</span><input data-tx="'+k+'" value="'+attr(TX.o[k]||'')+'" placeholder="'+attr(ph||'')+'"></label>'; }
   function txSw(k,label){ return '<label class="sw2"><input type="checkbox" data-tx="'+k+'"'+(TX.o[k]?' checked':'')+'><i></i><span>'+label+'</span></label>'; }
   function txTabScope(){
-    var o=TX.o, cons=uniq(txSource(Object.assign({},o,{source:'both'})).map(function(t){ return t.contractor; })).sort(), kinds=['كاملة','تحميل فقط','وارد فقط','تعارض','ملغاة'];
+    var o=TX.o, cons=uniq(txSource(Object.assign({},o,{source:'both'})).map(function(t){ return t.contractor; })).sort(), kinds=['كاملة','تحميل فقط','وارد فقط','من ملف خارجي','تعارض','ملغاة'];
     var h='<div class="row" style="gap:10px;align-items:flex-end">'+txSel('source','المصدر',[['trips','الرحلات المكتملة الوزن'],['live','الرحلات الجارية'],['both','الاثنتان'],['requests','طلبات النقل (الإيميل)']],210)+
       txSel('range','الفترة',[['screen','حسب التصفية المعروضة الآن'],['today','اليوم'],['yesterday','أمس'],['week','هذا الأسبوع (من السبت)'],['7','آخر 7 أيام'],['30','آخر 30 يومًا'],['month','هذا الشهر'],['prevmonth','الشهر الماضي'],['lastN','آخر … يوم (تحدده)'],['all','كل الفترة'],['custom','فترة محددة']],220)+'</div>';
     if(o.range==='lastN') h+='<div class="row" style="gap:10px;margin-top:8px">'+txNumIn('lastN','عدد الأيام (1–366)',1,366,1,140)+'</div>';
@@ -9250,6 +9542,8 @@ var RC = (function () {
   (function(){ try{ var s=JSON.parse(localStorage.getItem('daltexUi')||'{}'); Object.keys(s).forEach(function(k){ UI[k]=s[k]; }); }catch(e){} })();
   function uiSave(){ try{ localStorage.setItem('daltexUi',JSON.stringify(UI)); }catch(e){} }
   var I18N_EN={
+    'داخلية':'Internal','مكررة':'Duplicate','مراجعة':'Review','تنبيهات':'Alerts','فلاتر إضافية':'More filters',
+    'الرئيسية':'Home','الرحلات':'Trips','الجارية':'Live','الخريطة':'Map','الإدارة':'Admin','القواعد':'Rules','المزيد':'More','التشغيل':'Operations','الإدارة والنظام':'Admin & system','لوحة الإدارة':'Admin panel','خريطة الرحلات':'Trips map','الطلبات والخطة':'Requests & plan','المقاولون والمالية':'Contractors & finance','التحليل والمتابعة':'Analysis & follow-up','الربط الخارجي':'External linking','النظام':'System','مراجعة يدوية':'Manual review','استيراد ملفات':'Import files','قائمة المقاولين':'Contractor list','مطابقة الفاتورة':'Invoice match','قراءة المستندات':'Read documents','مكان التحميل':'Loading place','ملفات الربط':'Link files','محرك الربط':'Link engine','الرسالة':'Message','النسخ والأمان':'Backup & security','محتاج انتباهك':'Needs attention','حالة الرحلات':'Trip status','أعلى المقاولين':'Top contractors','أعلى الأصناف':'Top crops','آخر الرحلات':'Recent trips','متوسط الرحلة':'Avg per trip','تقارير اليوم':'Today\'s reports','الوزن اليومي — آخر 14 يوم':'Daily weight — last 14 days','الاستثناءات أولًا — اضغط لفتح القائمة مفلترة.':'Exceptions first — tap to open the filtered list.','افتح المتابعة':'Open live view',
     'رحلات دالتكس':'Daltex Trips','الرحلات المكتملة الوزن':'Weighed trips','الرحلات الجارية':'Live trips','لوحة التحكم':'Control panel','طلبات الإيميل':'Email requests','حالة النظام':'System status','قواعد المعالجة':'Processing rules',
     'فحص إيميلي الآن':'Scan my email now','استيراد ملفات JDE الآن':'Import JDE files now','الرقم السري للإدارة':'Admin PIN',
     'حفظ وإعادة بناء الرحلات':'Save & rebuild trips','استعادة الافتراضي':'Restore defaults','تراجع':'Undo','حفظ':'Save','تعديلات غير محفوظة':'Unsaved changes','كل التعديلات محفوظة':'All changes saved','جارٍ التنفيذ…':'Working…',
@@ -9324,7 +9618,7 @@ var RC = (function () {
   function rUiPanel(){
     function seg(key,opts){ return '<span class="seg">'+opts.map(function(o){ return '<button data-a="ui-set" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(UI[key]===o[0])+'">'+o[1]+'</button>'; }).join('')+'</span>'; }
     function fSel(k,label,list){ return '<label class="fld"><span>'+label+'</span><select data-a="ui-font" data-k="'+k+'" style="min-width:190px">'+list.map(function(f){ return '<option value="'+f[0]+'"'+(UI[k]===f[0]?' selected':'')+'>'+f[1]+'</option>'; }).join('')+'</select></label>'; }
-    var tabs=[['trips','الرحلات المكتملة الوزن'],['live','الرحلات الجارية'],['email','طلبات الإيميل'],['status','حالة النظام'],['rules','قواعد المعالجة']];
+    var tabs=[['trips','الرحلات'],['live','الجارية'],['map','الخريطة'],['email','الإيميل'],['status','الحالة'],['rules','القواعد']];
     return '<h2>المظهر واللغة</h2><p class="lead">إعدادات شخصية تُحفظ في متصفحك فقط ولا تؤثر على بقية الفريق.</p>'+
       '<div class="box"><h3>اللغة</h3>'+seg('lang',[['ar','العربية'],['en','English']])+'<p class="sub">تُترجم عناوين وأزرار الواجهة. بيانات الرحلات والرسائل المولدة تبقى كما هي (لغة الرسالة تُضبط من «الرسالة المولدة»).</p></div>'+
       '<div class="box"><h3>الخطوط</h3><p class="sub">الخط يتطبق على النظام كله (الجداول والإعدادات والطباعة). يُحمَّل من Google Fonts عند أول اختيار، وبعدها يشتغل من المتصفح.</p><div class="row" style="gap:16px;align-items:flex-end">'+
@@ -9390,11 +9684,32 @@ var RC = (function () {
 
   /* ---------- events ---------- */
   var tabs=['home','trips','live','map','admin','email','status','rules'];
+  /* ---- «المزيد» (موبايل): الأقسام الثانوية في ورقة منسدلة بدل 8 أزرار في الشريط ---- */
+  var MORE_TABS=['map','email','rules','status'], moreEl=null;
+  function moreMark(name){ var mb=document.getElementById('moreBtn'); if(mb) mb.setAttribute('aria-selected',MORE_TABS.indexOf(name)>=0?'true':'false'); moreClose(); }
+  function moreClose(){ if(moreEl) moreEl.classList.remove('open'); var mb=document.getElementById('moreBtn'); if(mb) mb.setAttribute('aria-expanded','false'); }
+  function moreOpen(){
+    if(!moreEl){ moreEl=document.createElement('div'); moreEl.className='msh'; moreEl.id='moreSheet'; document.body.appendChild(moreEl); }
+    var items=[].filter.call(document.querySelectorAll('.side .tab.sec'),function(b){ return b.style.display!=='none'; }).map(function(b){ var tl=b.querySelector('.tl'); return '<button type="button" class="msh-i" data-mgo="'+b.dataset.tab+'" aria-current="'+(curTab===b.dataset.tab)+'">'+b.querySelector('svg').outerHTML+'<span>'+esc(tl.textContent)+'</span></button>'; }).join('');
+    moreEl.innerHTML='<div class="msh-s" data-mclose="1"></div><div class="msh-b" role="menu">'+items+'</div>';
+    moreEl.classList.add('open'); document.getElementById('moreBtn').setAttribute('aria-expanded','true');
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t.closest) return;
+    var go=t.closest('[data-mgo]'); if(go){ moreClose(); showTab(go.dataset.mgo); return; }
+    if(t.closest('[data-mclose]')){ moreClose(); return; }
+    var mb=t.closest('#moreBtn'); if(mb){ if(moreEl&&moreEl.classList.contains('open')) moreClose(); else moreOpen(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') moreClose();
+    if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('ngrp')){ e.preventDefault(); e.target.click(); }
+  });
   function showTab(name){
     curTab=name; try{ UI.tab=name; uiSave(); }catch(e){}
     document.querySelectorAll('.tab').forEach(function(x){var on=x.dataset.tab===name;x.setAttribute('aria-selected',on?'true':'false');if(on){var pt=document.getElementById('pgTitle'),tl=x.querySelector('.tl');if(pt&&tl)pt.textContent=x.dataset.title||tl.textContent;}});
     tabs.forEach(function(n){document.getElementById('p-'+n).hidden=(n!==name)});
     document.getElementById('searchbar').hidden=(name!=='trips'&&name!=='live');
+    moreMark(name);
     if(name==='admin') aRender();
     if(name==='map') mpShow();
     if(name==='rules') renderRules();
