@@ -1188,7 +1188,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mp-tools{position:absolute;top:10px;inset-inline-start:10px;z-index:500;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:calc(100% - 70px)}
 .mp-tools .abtn{box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:.78rem}
 .mp-basesel{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:5px 8px;font:inherit;font-size:.78rem;box-shadow:0 1px 4px rgba(0,0,0,.25);width:auto}
-.mp-note{position:absolute;top:50px;inset-inline:12px;z-index:500;background:#fff3cd;color:#664d03;border:1px solid #ffe69c;border-radius:8px;padding:8px 12px;font-size:.82rem}
+.mp-note{position:absolute;top:50px;inset-inline:12px;z-index:490;pointer-events:none;background:#fff3cd;color:#664d03;border:1px solid #ffe69c;border-radius:8px;padding:8px 12px;font-size:.82rem}
 .mp-legend{position:absolute;bottom:8px;inset-inline-start:8px;z-index:500;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.74rem;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 16px);max-height:74px;overflow:auto;color:var(--fg)}
 .mp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
 .mp-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
@@ -1207,17 +1207,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mp-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.mp-dg div{background:var(--surface2);border-radius:8px;padding:6px}.mp-dg small{display:block;color:var(--muted);font-size:.72rem}.mp-dg b{font-size:1.1rem}.mp-dg em{display:block;font-style:normal;font-size:.68rem;color:var(--muted)}
 .mp-sec{font-size:.76rem;color:var(--muted);margin:8px 0 2px;font-weight:700}
 .mp-ic{background:none;border:0}
-.mp-pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;position:relative;transition:opacity .2s,transform .15s;direction:ltr}
-.mp-pin:hover{transform:scale(1.15)}.mp-pin.ap{border-style:dashed}.mp-pin.idle{opacity:.7;border-width:1.5px}.mp-pin.dim{opacity:.25}.mp-pin.on{outline:3px solid #f59e0b;outline-offset:2px}
-.mp-lv{position:absolute;top:-8px;inset-inline-end:-8px;background:#f97316;color:#fff;border-radius:9px;min-width:17px;height:17px;font:700 10px/17px sans-serif;text-align:center;font-style:normal;border:1.5px solid #fff}
-.mp-lv.late{background:#dc2626;animation:mpPulse 1.4s infinite}
-@keyframes mpPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}100%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}
-.mp-nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px/1.2 system-ui,sans-serif;color:#111;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.3);margin-top:4px;display:none;pointer-events:none;margin-top:2px;direction:rtl}
-#mpMap.mp-lbl .mp-nm{display:block}
+/* ---- علامات الخريطة (تصميم موحّد): دائرة بتدرّج ناعم + رمز نوع المكان؛ الاسم بيتحط بمحرك الأسماء مش جوّه العلامة ---- */
+.mp-pin{--c:#5f7380;position:relative;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;direction:ltr;color:#fff;background:var(--c);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 64%);border:1.5px solid rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(0,0,0,.28),0 3px 9px rgba(0,0,0,.22);transition:opacity .24s cubic-bezier(.22,.8,.3,1),box-shadow .24s cubic-bezier(.22,.8,.3,1),filter .24s}
+.mp-gl{display:block;flex:none;pointer-events:none}
+.mp-pin.ap{border-style:dashed;outline:1.5px dashed var(--c);outline-offset:2px}
+.mp-pin.idle{background:rgba(255,255,255,.88);border:1.5px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.18);opacity:.9}
+.mp-pin.dim{opacity:.26;filter:saturate(.45)}
+.mp-pin.dorm{filter:saturate(.2);opacity:.68}
+.mp-pin.on{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent,#7c3aed),0 5px 14px rgba(0,0,0,.34)}
+.mp-pin.sp{box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.34)}
+.mp-pin.fo{animation:mpFo .3s cubic-bezier(.22,.8,.3,1) backwards}.mp-pin.fi{animation:mpFi .26s cubic-bezier(.22,.8,.3,1) backwards}
+@keyframes mpFo{from{transform:translate(calc(var(--dx) * -1),calc(var(--dy) * -1)) scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes mpFi{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+.mp-lv{position:absolute;top:-6px;inset-inline-end:-6px;background:#c2410c;color:#fff;border-radius:9px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;font:700 10px/13px system-ui,sans-serif;text-align:center;font-style:normal;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mp-lv.late{background:#b91c1c}
+.mp-gp{position:absolute;bottom:-5px;inset-inline-start:-5px;background:var(--surface,#fff);color:var(--fg,#222);border:1.5px solid var(--c);border-radius:9px;min-width:17px;height:16px;padding:0 3px;box-sizing:border-box;font:700 10px/13px system-ui,sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mp-gpx{display:inline-block;min-width:15px;height:15px;line-height:12px;text-align:center;box-sizing:border-box;border:1.5px solid var(--muted,#7c8782);border-radius:8px;font:700 10px/12px system-ui,sans-serif;font-style:normal;margin-inline-end:4px;vertical-align:middle}
+/* أسماء الأماكن: كبسولة صغيرة بتتحرك بنعومة، وخط ربط رفيع لما الاسم يتبعد عن مكانه */
+.mp-lbm{pointer-events:none}
+.mp-lb{position:absolute;left:0;top:0;white-space:nowrap;font:600 11px/16px system-ui,sans-serif;height:16px;padding:0 6px;border-radius:8px;color:#1b1f24;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 4px rgba(0,0,0,.18);direction:rtl;opacity:0;transition:transform .32s cubic-bezier(.22,.8,.3,1),opacity .24s cubic-bezier(.22,.8,.3,1)}
+.mp-lb.in{opacity:1}.mp-lb.dim{opacity:.4}.mp-lb.on{font-weight:700;border-color:var(--accent,#7c3aed);box-shadow:0 0 0 1.5px var(--accent,#7c3aed),0 2px 8px rgba(0,0,0,.25)}
+.mp-ld{position:absolute;left:0;top:0;height:0;border-top:1px solid rgba(70,70,90,.55);transform-origin:0 0;opacity:0;transition:opacity .24s}
+.mp-spl{pointer-events:none}.mp-leg{position:absolute;left:0;top:0;height:2px;margin-top:-1px;transform-origin:0 50%;opacity:.7;border-radius:1px}
+.mp-anc{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;border:1.5px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mp-camchip{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:640}
+.mp-camchip .abtn{background:var(--surface);box-shadow:0 3px 12px rgba(0,0,0,.28);border-radius:99px}
+.mp-camchip[hidden]{display:none}
 .mp-arrow i{display:block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:10px solid #0f8f78;margin:2px}
-.mp-truck{font-size:20px;line-height:26px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.mp-truck.late{animation:mpPulse 1.4s infinite;border-radius:50%;background:rgba(220,38,38,.25)}
+.mp-truck{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:#c2410c;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}.mp-truck .ic{width:13px;height:13px}.mp-truck.late{background:#b91c1c}
 .mp-edge{cursor:pointer;transition:opacity .2s}
-.mp-run{animation:mpDash 1.2s linear infinite}@keyframes mpDash{to{stroke-dashoffset:-16}}
+.mp-run{animation:mpDash 2.6s linear infinite}@keyframes mpDash{to{stroke-dashoffset:-16}}
 .mp-tip{font:600 12px/1.5 system-ui,sans-serif;direction:rtl;text-align:right}
 .mp-mapwrap{position:relative}
 .mp-time{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
@@ -1228,7 +1247,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mp-save{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:.82rem}
 .mp-key{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:.76rem;margin-top:6px}.mp-grad{display:inline-block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(140,72%,42%),hsl(70,72%,42%),hsl(0,72%,42%))}
 .mp-spark{width:100%;height:34px;display:block}.mp-spark rect{fill:var(--accent);opacity:.8}
-.mp-pin.dorm{filter:grayscale(.85);opacity:.75}.mp-zz{position:absolute;bottom:-9px;inset-inline-start:-6px;font-size:11px;text-decoration:none}
+.mp-zz{position:absolute;bottom:-9px;inset-inline-start:-6px;font-size:11px;text-decoration:none}
 .mp-tools [aria-pressed="true"]{background:var(--accent);color:#fff}
 @media print{body.mp-print .top,body.mp-print .tabs,body.mp-print header,body.mp-print .panel:not(#p-map),body.mp-print .mp-side,body.mp-print .mp-tools,body.mp-print .mp-time{display:none!important}body.mp-print .mp{display:block}body.mp-print #mpMap{height:80vh!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body.mp-nofs{overflow:hidden}
@@ -1257,34 +1276,30 @@ body.mp-nofs{overflow:hidden}
 .mp-fb{padding:2px 10px 10px}
 .mp-fb[hidden]{display:none}
 /* تجميع الأماكن */
-.mp-cl{position:relative;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5),0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 system-ui,sans-serif;cursor:pointer;direction:ltr}
+.mp-cl{--c:#5f7380;position:relative;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 system-ui,sans-serif;cursor:pointer;direction:ltr;background:var(--c);background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 64%);border:1.5px solid rgba(255,255,255,.94);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 3px 9px rgba(0,0,0,.25)}
 .mp-clx{display:inline-block;width:12px;height:12px;border-radius:50%;background:#6b5bd6;border:2px solid #fff;box-shadow:0 0 0 2px rgba(107,91,214,.35);vertical-align:middle;margin-inline-end:4px}
 .mp-dash{display:inline-block;width:18px;border-top:3px dotted #f59e0b;vertical-align:middle;margin-inline-end:4px}
-.mp-glow{animation:mpGlow 1.6s ease-in-out infinite}@keyframes mpGlow{0%,100%{opacity:.12}50%{opacity:.42}}
-.mp-act{animation:mpDash 1.2s linear infinite}
+.mp-glow{opacity:.22}
+.mp-act{stroke-dasharray:6 6}
 /* مقارنة المسارات */
 .mp-cc{background:var(--surface2);border-radius:8px;padding:7px 9px;margin-bottom:6px}.mp-cch{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.82rem}.mp-cch b{flex:1;min-width:0}
 .mp-cc .mp-dg div{background:var(--surface)}
-@media (prefers-reduced-motion:reduce){.mp-glow,.mp-act{animation:none}.mp-fh i{transition:none}}
+@media (prefers-reduced-motion:reduce){.mp-fh i{transition:none}}
 /* ---- تفاعلات وتأثيرات الخريطة الحية ---- */
 #p-map .abtn,#p-map .btn{transition:transform .12s ease,background-color .15s,box-shadow .18s,color .15s}
 #p-map .abtn:active,#p-map .btn:active{transform:scale(.95)}
-#p-map .mp-tools .abtn:hover{box-shadow:0 3px 10px rgba(124,58,237,.35);transform:translateY(-1px)}
-#p-map .mp-tools [aria-pressed="true"]{box-shadow:0 0 0 2px rgba(167,139,250,.45),0 2px 8px rgba(124,58,237,.35)}
+#p-map .mp-tools .abtn:hover{box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#p-map .mp-tools [aria-pressed="true"]{box-shadow:none}
 #p-map .mp-tools .abtn .ico{margin-inline-end:2px}
-.mp-play.on{animation:mpRingBtn 1.8s ease-out infinite}@keyframes mpRingBtn{0%{box-shadow:0 0 0 0 rgba(167,139,250,.65)}100%{box-shadow:0 0 0 11px rgba(167,139,250,0)}}
-.mp-tb.playing .mp-curln{filter:drop-shadow(0 0 3px #f59e0b)}
 .mp-kp .kpi{transition:transform .15s,box-shadow .2s}.mp-kp .kpi:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,.18)}
-.mp-kp .kpi b.flash{animation:mpKpFlash .7s ease-out}@keyframes mpKpFlash{0%{color:var(--accent);transform:scale(1.14)}100%{transform:scale(1)}}
+.mp-kp .kpi b.flash{animation:mpKpFlash .5s ease-out}@keyframes mpKpFlash{0%{color:var(--accent)}100%{color:inherit}}
 .mp-li{transition:background-color .15s,transform .15s}.mp-li:hover{transform:translateX(-2px)}
-.mp-ic>div{transition:transform .14s ease}.mp-ic:hover>div{transform:scale(1.12)}
-.mp-pulse{pointer-events:none}.mp-pulse i{position:absolute;inset:0;border-radius:50%;border:2px solid #f59e0b;opacity:0;animation:mpRing .95s cubic-bezier(.2,.6,.3,1) forwards}.mp-pulse i+i{border-color:rgba(255,255,255,.85);animation-delay:.12s}
-@keyframes mpRing{0%{transform:scale(1);opacity:.95}100%{transform:scale(7.5);opacity:0}}
-.mp-mile{position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:520;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;color:#fff;font-weight:800;font-size:.95rem;background:linear-gradient(90deg,#7c3aed,#f59e0b);box-shadow:0 6px 22px rgba(245,158,11,.4);animation:mpMile 2.4s ease forwards}
-.mp-mile .ic{width:18px;height:18px;fill:#fff}
-@keyframes mpMile{0%{opacity:0;transform:translate(-50%,-26px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}18%{transform:translate(-50%,0) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
-.mp-truck{animation:mpBob 2.4s ease-in-out infinite}@keyframes mpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.mp-play.on,.mp-pulse i,.mp-mile,.mp-truck,.mp-kp .kpi b.flash{animation:none}.mp-pulse{display:none}.mp-mile{opacity:1}#p-map .abtn,#p-map .btn,.mp-li,.mp-ic>div{transition:none}}
+.mp-ic>div{transition:transform .14s ease}.mp-ic:hover>div{transform:scale(1.07)}
+.mp-pulse{--c:#7c3aed;pointer-events:none}.mp-pulse i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--c);opacity:0;animation:mpPulseRing .95s cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes mpPulseRing{0%{transform:scale(1.2);opacity:.7}100%{transform:scale(4.2);opacity:0}}
+.mp-mile{position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:520;pointer-events:none;padding:6px 14px;border-radius:99px;color:var(--fg,#222);font-weight:600;font-size:.85rem;background:var(--surface,#fff);border:1px solid var(--line,rgba(0,0,0,.15));box-shadow:0 3px 12px rgba(0,0,0,.2);animation:mpMile 2.2s cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes mpMile{0%{opacity:0;transform:translate(-50%,-8px)}14%{opacity:1;transform:translate(-50%,0)}84%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mp-pulse i,.mp-mile,.mp-pin.fo,.mp-pin.fi,.mp-run,.mp-kp .kpi b.flash{animation:none}.mp-pulse{display:none}.mp-mile{opacity:1}#p-map .abtn,#p-map .btn,.mp-li,.mp-ic>div,.mp-lb,.mp-ld,.mp-pin{transition:none}}
 /* ---- تصدير فيديو الخريطة ---- */
 .mpv-ov{z-index:70}.mpv-dlg{width:min(1180px,100%);padding:16px 18px}
 .mpv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1565,7 +1580,6 @@ body.trk{background:var(--bg)} body.trk .wrap.app,body.trk .sr-only{display:none
 .mp-ai-i{display:flex;gap:8px;align-items:flex-start;text-align:start;width:100%;font:inherit;font-size:.78rem;line-height:1.45;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-inline-start:4px solid var(--muted);border-radius:8px;padding:6px 8px}
 button.mp-ai-i{cursor:pointer}button.mp-ai-i:hover{background:var(--accent-soft)}
 .mp-ai-i i{font-style:normal;flex:none}.mp-ai-i.bad{border-inline-start-color:#dc2626}.mp-ai-i.warn{border-inline-start-color:#f59e0b}.mp-ai-i.info{border-inline-start-color:#2563eb}.mp-ai-i.ok{border-inline-start-color:#16a34a}
-@keyframes mpRing{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}100%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}
 .mp-help{position:absolute;top:58px;inset-inline-start:10px;z-index:700;width:min(340px,calc(100% - 20px))}
 .mp-hp{background:var(--surface);color:var(--fg);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .mp-hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -1574,7 +1588,7 @@ button.mp-ai-i{cursor:pointer}button.mp-ai-i:hover{background:var(--accent-soft)
 .mp-legend{border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .mp-kp .kpi{background:linear-gradient(160deg,var(--surface2),var(--surface));border-radius:10px}
 @media (prefers-reduced-motion:reduce){.mp-drv.fresh{animation:none}}
-@media (max-width:700px){.mp-sm{grid-template-columns:repeat(2,1fr)}.mp-help{top:98px}}
+@media (max-width:700px){.mp-sm{grid-template-columns:repeat(2,1fr)}.mp-help{top:58px}.mp-note,.mp-banner{top:58px}.mp-camchip{top:58px}.mp-tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;max-width:calc(100% - 62px);padding-bottom:2px}.mp-tools::-webkit-scrollbar{display:none}.mp-tools>*{flex:none}}
 
 .trk-sug{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:.92rem}
 .trk-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.trk-ph{cursor:pointer;flex:1;text-align:center}.trk-x{flex:none}
@@ -2551,10 +2565,10 @@ body.no-glass .em-toast,body.no-glass .runbar #runmsg,body.no-glass .list .trip.
       <div class="mp-stage">
         <div class="mp-mapwrap">
         <div id="mpMap" role="application" aria-label="خريطة الأماكن وحركة النقل"></div>
-        <div class="mp-tools"><div class="mp-tg"><button class="abtn sm" data-mp="fit" title="ملاءمة الخريطة للبيانات (F)">⤢ ملاءمة</button><button class="abtn sm" data-mp="full" title="ملء الشاشة (G)">⛶ كاملة</button><button class="abtn sm" data-mp="measure" aria-pressed="false" title="قياس المسافة بين مكانين (M)">📏 قياس</button></div><div class="mp-tg"><button class="abtn sm" data-mp="qlay" data-k="live" aria-pressed="true" title="الرحلات الجارية (L)">🚛 جارية</button><button class="abtn sm" data-mp="qlay" data-k="drivers" aria-pressed="true" title="السواقين GPS (D)">🛰 سواقين</button><button class="abtn sm" data-mp="qlay" data-k="heat" aria-pressed="false" title="كثافة (H)">🔥 كثافة</button><button class="abtn sm" data-mp="qlay" data-k="labels" aria-pressed="false" title="أسماء (N)">🏷 أسماء</button></div><button class="abtn sm" data-mp="help" title="اختصارات الكيبورد (?)">⌨ ?</button><button class="abtn sm" data-mp="snd" aria-pressed="false" title="صوت الخريطة: مؤثرات أثناء التشغيل (S)">🔇 صوت</button><select class="mp-basesel" data-mp="export" aria-label="تصدير ومشاركة"><option value="">تصدير ومشاركة…</option><option value="wa">ملخص للواتساب (نسخ)</option><option value="csv">جدول المسارات CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML (جوجل إيرث)</option><option value="print">طباعة الخريطة</option></select><select class="mp-basesel" data-mp="basesel" aria-label="خلفية الخريطة" title="خلفية الخريطة: شوارع / قمر صناعي / سادة"><option value="auto">الخلفية: تلقائي</option><option value="osm">🛣 شوارع</option><option value="sat">🛰 قمر صناعي</option><option value="light">◻ شوارع فاتحة</option><option value="dark">◼ داكنة</option><option value="none">▫ سادة (بدون صور)</option></select></div>
+        <div class="mp-tools"><div class="mp-tg"><button class="abtn sm" data-mp="fit" title="ملاءمة الخريطة للبيانات (F)">⤢ ملاءمة</button><button class="abtn sm" data-mp="full" title="ملء الشاشة (G)">⛶ كاملة</button><button class="abtn sm" data-mp="measure" aria-pressed="false" title="قياس المسافة بين مكانين (M)">📏 قياس</button></div><div class="mp-tg"><button class="abtn sm" data-mp="qlay" data-k="live" aria-pressed="true" title="الرحلات الجارية (L)">🚛 جارية</button><button class="abtn sm" data-mp="qlay" data-k="drivers" aria-pressed="true" title="السواقين GPS (D)">🛰 سواقين</button><button class="abtn sm" data-mp="qlay" data-k="heat" aria-pressed="false" title="كثافة (H)">🔥 كثافة</button><button class="abtn sm" data-mp="qlay" data-k="labels" aria-pressed="false" title="أسماء (N)">🏷 أسماء</button></div><button class="abtn sm" data-mp="help" title="اختصارات الكيبورد (?)">⌨ ?</button><button class="abtn sm" data-mp="cam" aria-pressed="true" title="كاميرا تلقائية مع التايم لاين (C)">🎥 كاميرا</button><button class="abtn sm" data-mp="snd" aria-pressed="false" title="صوت الخريطة: مؤثرات أثناء التشغيل (S)">🔇 صوت</button><select class="mp-basesel" data-mp="export" aria-label="تصدير ومشاركة"><option value="">تصدير ومشاركة…</option><option value="wa">ملخص للواتساب (نسخ)</option><option value="csv">جدول المسارات CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML (جوجل إيرث)</option><option value="print">طباعة الخريطة</option></select><select class="mp-basesel" data-mp="basesel" aria-label="خلفية الخريطة" title="خلفية الخريطة: شوارع / قمر صناعي / سادة"><option value="auto">الخلفية: تلقائي</option><option value="osm">🛣 شوارع</option><option value="sat">🛰 قمر صناعي</option><option value="light">◻ شوارع فاتحة</option><option value="dark">◼ داكنة</option><option value="none">▫ سادة (بدون صور)</option></select></div>
         <div id="mpNote" class="mp-note" hidden>صور الخريطة مش بتتحمّل (النت أو الحجب). الأماكن والمسارات شغّالة؛ جرّب «بدون صور» أو نوع خريطة تاني.</div>
         <div class="mp-help" id="mpHelp" hidden></div><div class="mp-meas" id="mpMeas" hidden></div><div class="mp-banner" id="mpBanner" hidden></div>
-        <div class="mp-legend" id="mpLegend"></div>
+        <div class="mp-legend" id="mpLegend"></div><div class="mp-camchip" id="mpCamChip" hidden><button class="abtn sm" data-mp="camauto">🎥 رجوع للكاميرا التلقائية</button></div>
         </div>
         <div class="mp-time" id="mpTime"></div>
       </div>
@@ -3268,7 +3282,7 @@ function ecApplyPatch(q, patch, S) {
     star:'<path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800L12 16.800l-5.200 2.800 1-5.800L3.500 9.700l5.900-.9z"/>'
   };
   function ico(n,cls){ return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICP[n]||ICP.dot)+'</svg>'; }
-  var GL={'⤢':'fit','🎬':'film','⏸':'pause','⏮':'skipb','🔇':'volumeoff','★':'star','⚠':'warn','✎':'edit','✍':'edit','📍':'pin','⛔':'stop','🚛':'truck','🚚':'truck','⬇':'download','⬆':'upload','➕':'plus','📎':'clip','🖨':'print','🗺':'map','🔗':'link','✉':'mail','📧':'mail','📨':'send','🤖':'bot','🏢':'building','👤':'user','🆕':'spark','✅':'checkc','♻':'refresh','🔄':'refresh','📋':'clipboard','📊':'chart','🔎':'search','🔍':'search','📂':'folder','📡':'locate','🛰':'locate','⚙':'gear','🧠':'spark','💬':'chat','⏱':'clock','💰':'coins','🎯':'target','💤':'moon','⚖':'scale','🎤':'mic','🔊':'volume','📷':'camera','👁':'eye','🏷':'tag','📏':'ruler','⌨':'keyboard','🔝':'upload','🔥':'flame','ℹ':'info','⏹':'stopsq','▶':'play','⛶':'expand','🔀':'shuffle','↩':'undo','🔴':'d-red','🟠':'d-amber','🟡':'d-amber','🟢':'d-green','🔵':'d-blue'};
+  var GL={'⤢':'fit','🎬':'film','⏸':'pause','⏮':'skipb','🔇':'volumeoff','★':'star','⚠':'warn','✎':'edit','✍':'edit','📍':'pin','⛔':'stop','🚛':'truck','🚚':'truck','⬇':'download','⬆':'upload','➕':'plus','📎':'clip','🖨':'print','🗺':'map','🔗':'link','✉':'mail','📧':'mail','📨':'send','🤖':'bot','🏢':'building','👤':'user','🆕':'spark','✅':'checkc','♻':'refresh','🔄':'refresh','📋':'clipboard','📊':'chart','🔎':'search','🔍':'search','📂':'folder','📡':'locate','🛰':'locate','⚙':'gear','🧠':'spark','💬':'chat','⏱':'clock','💰':'coins','🎯':'target','💤':'moon','⚖':'scale','🎤':'mic','🔊':'volume','📷':'camera','🎥':'camera','👁':'eye','🏷':'tag','📏':'ruler','⌨':'keyboard','🔝':'upload','🔥':'flame','ℹ':'info','⏹':'stopsq','▶':'play','⛶':'expand','🔀':'shuffle','↩':'undo','🔴':'d-red','🟠':'d-amber','🟡':'d-amber','🟢':'d-green','🔵':'d-blue'};
   var GLRX=new RegExp('('+Object.keys(GL).join('|')+')\\uFE0F?','g'), GLT=new RegExp('('+Object.keys(GL).join('|')+')');
   var ICO_SKIP='script,style,textarea,option,select,svg,pre,.ico,.no-ico,[contenteditable="true"]';
   function icoSpan(g){
@@ -9122,11 +9136,11 @@ var RC = (function () {
      مزايا: تلوين المسارات (سعر/زمن/مقاول)، عرض بالمناطق، تشغيل زمني يوم بيوم، قياس مسافة، أقرب الأماكن،
      أماكن ساكنة، تحديد موقع مكان ناقص من الخريطة وحفظه، بحث عناوين، طريق فعلي (OSRM)، تصدير GeoJSON/KML/CSV، ملخص واتساب، طباعة */
   var MP = window.MP = { map: null, layers: {}, base: null, baseKey: '', first: true, model: null, tile_err: 0, osrm: {}, geo: [], timer: null };
-  var MPKIND = { farm: ['مزرعة', '#4c9a2a'], factory: ['مصنع', '#6b5bd6'], cold: ['ثلاجة', '#1e88c9'], station: ['محطة', '#d99a00'], port: ['ميناء', '#0097a7'], client: ['عميل / جهة', '#d6336c'], market: ['سوق', '#8d6e63'], other: ['أخرى', '#607d8b'], '': ['غير مصنّف', '#7a8a84'] };
+  var MPKIND = { farm: ['مزرعة', '#3f7d4e'], factory: ['مصنع', '#5a58b5'], cold: ['ثلاجة', '#2f7db3'], station: ['محطة', '#c28a1d'], port: ['ميناء', '#0f8593'], client: ['عميل / جهة', '#b24a70'], market: ['سوق', '#86685a'], other: ['أخرى', '#5f7380'], '': ['غير مصنّف', '#78878f'] };
   var MPPER = [['today', 'اليوم'], ['yest', 'أمس'], ['7', 'آخر 7 أيام'], ['30', 'آخر 30 يومًا'], ['90', 'آخر 90 يومًا'], ['all', 'كل البيانات']];
   var MPSTAGE = { 0: 'وصلت · لم توزن', 1: 'تحت التحميل', 2: 'تحت التفريغ', 3: 'متجهة للتفريغ', 4: 'متجهة (خارجي)' };
   var MPPAL = ['#2563eb', '#dc2626', '#9333ea', '#ea580c', '#0d9488', '#ca8a04', '#db2777', '#4b5563'];
-  var MS = { period: '30', contractor: '', crop: '', veh: '', area: '', plate: '', from: '', to: '', metric: 'n', color: 'uni', group: 'place', kinds: {}, onlyDorm: false, q: '', tab: 'routes', sel: null, maxEdges: 80, base: 'auto', day: null, mode: 'cum', cur: null, speed: 2, win: 7, showDone: true, recent: 3, pulseH: 12, pins: [], pinOnly: false, fold: {}, playing: false, measure: false, meas: [], pick: null, L: { places: true, idle: true, flows: true, live: true, labels: false, heat: false, anim: true, geo: false, cluster: true, auto: true, acts: true }, full: false, help: false };
+  var MS = { period: '30', contractor: '', crop: '', veh: '', area: '', plate: '', from: '', to: '', metric: 'n', color: 'uni', group: 'place', kinds: {}, onlyDorm: false, q: '', tab: 'routes', sel: null, maxEdges: 80, base: 'auto', day: null, mode: 'cum', cur: null, speed: 2, win: 7, showDone: true, recent: 3, pulseH: 12, pins: [], pinOnly: false, fold: {}, playing: false, measure: false, meas: [], pick: null, L: { places: true, idle: true, flows: true, live: true, labels: false, heat: false, anim: true, geo: false, cluster: true, auto: true, acts: true, cam: true }, full: false, help: false };
   try { var _s = JSON.parse(localStorage.getItem('daltexMap') || 'null'); if (_s) { ['period', 'metric', 'maxEdges', 'base', 'color', 'group', 'speed', 'win', 'showDone', 'recent'].forEach(function (k) { if (_s[k] != null) MS[k] = _s[k]; }); if (_s.mode === 'win') MS.mode = 'win'; if (_s.L) Object.keys(_s.L).forEach(function (k) { MS.L[k] = !!_s.L[k]; }); } } catch (e) { }
   function mpSave() { try { localStorage.setItem('daltexMap', JSON.stringify({ period: MS.period, metric: MS.metric, maxEdges: MS.maxEdges, base: MS.base, color: MS.color, group: MS.group, speed: MS.speed, win: MS.win, mode: MS.mode === 'win' ? 'win' : 'cum', showDone: MS.showDone, recent: MS.recent, L: MS.L })); } catch (e) { } }
   function mpFmt(n) { n = Math.round((+n || 0) * 10) / 10; return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -9298,14 +9312,14 @@ var RC = (function () {
     if (MP.map || !window.L) return;
     var m = MP.map = L.map('mpMap', { zoomControl: true, minZoom: 4, maxZoom: 18, zoomSnap: .5, attributionControl: true }).setView([27.3, 31.0], 6);
     m.attributionControl.setPrefix(false);
-    ['geo', 'heat', 'flows', 'osrm', 'meas', 'arrows', 'places', 'live', 'tmp'].forEach(function (k) { MP.layers[k] = L.layerGroup().addTo(m); });
-    m.on('zoomend', function () { mpLabelsByZoom(); mpZoomRedraw(); });
+    ['geo', 'heat', 'flows', 'osrm', 'meas', 'arrows', 'places', 'live', 'tmp', 'lbl'].forEach(function (k) { MP.layers[k] = L.layerGroup().addTo(m); });
+    m.on('zoomend', function () { mpLabelsByZoom(); mpZoomRedraw(); }); m.on('zoomstart', function () { mpSpCollapse(true); }); m.on('moveend', function () { mpLbSchedule(); }); mpCamBind(m);
     m.on('click', function (ev) {
       if (MS.pick) { mpSetPlace(MS.pick, ev.latlng.lat, ev.latlng.lng); return; }
-      if (MS.sel) { MS.sel = null; mpRender(); }
+      var had = !!MP.spider; if (MS.sel) { mpSpCollapse(true); MS.sel = null; mpRender(); } else if (had) mpSpCollapse();
     });
   }
-  function mpLabelsByZoom() { if (!MP.map) return; var z = MP.map.getZoom(); document.getElementById('mpMap').classList.toggle('mp-lbl', MS.L.labels || z >= 9); if (MP.lbls) mpDeclutter(); }
+  function mpLabelsByZoom() { if (!MP.map) return; var h = document.getElementById('mpMap'); if (h) h.classList.add('mp-lbl'); mpLbSchedule(); }
   /* التجميع الذكي وعدد المسارات يتغيّروا مع التقريب → إعادة رسم بعد نهاية الزوم (مرة واحدة) */
   function mpZoomRedraw() { if (!MP.model || !MP.map || MP.zt) return; var pm = document.getElementById('p-map'); if (!pm || pm.hidden) return; MP.zt = setTimeout(function () { MP.zt = 0; if (MP.model) { mpDraw(); mpLabelsByZoom(); } }, 30); }
   function mpCurve(a, b, bend, t) { var mx = (a.lat + b.lat) / 2, my = (a.lng + b.lng) / 2, dx = b.lat - a.lat, dy = b.lng - a.lng, cx = mx - dy * bend, cy = my + dx * bend, u = 1 - t; return [u * u * a.lat + 2 * u * t * cx + t * t * b.lat, u * u * a.lng + 2 * u * t * cy + t * t * b.lng]; }
@@ -9324,16 +9338,6 @@ var RC = (function () {
     pts.forEach(function (p) { if (p.u) return; p.u = 1; var m = [p]; pts.forEach(function (q) { if (!q.u && (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y) <= rad * rad) { q.u = 1; m.push(q); } }); out.push(m.map(function (x) { return x.n; })); });
     return out;
   }
-  /* إزالة تزاحم أسماء الأماكن: الأعلى أهمية أولًا، والاسم اللي يتداخل مع اسم مرسوم يتخفّى */
-  function mpDeclutter() {
-    var host = document.getElementById('mpMap'); if (!host || !MP.lbls) return; var on = host.classList.contains('mp-lbl'), placed = [];
-    MP.lbls.slice().sort(function (a, b) { return b.pri - a.pri; }).forEach(function (it) {
-      var el = it.el; if (!el) return; el.style.visibility = ''; if (!on) return;
-      var r = el.getBoundingClientRect(); if (!r.width) return;
-      var hit = placed.some(function (p) { return !(r.right + 2 < p.left || r.left - 2 > p.right || r.bottom + 1 < p.top || r.top - 1 > p.bottom); });
-      if (hit) el.style.visibility = 'hidden'; else placed.push(r);
-    });
-  }
   /* اختيار المسارات المعروضة (تُستخدم في الخريطة وفي الفيديو: نفس القاعدة) */
   function mpPickEdges(M, max, ref, o) {
     var pinIx = function (k) { return o.pins.indexOf(k); };
@@ -9345,8 +9349,8 @@ var RC = (function () {
     return { es: es, cand: cand };
   }
   function mpDraw() {
-    var M = MP.model, g = MP.layers, maxV = 1, sel = MS.sel, bounds = [], z = MP.map ? MP.map.getZoom() : 6, ref = MS.cur != null ? MS.cur : M.t1; MP.lbls = [];
-    Object.keys(g).forEach(function (k) { if (k !== 'tmp') g[k].clearLayers(); });
+    var M = MP.model, g = MP.layers, maxV = 1, sel = MS.sel, bounds = [], z = MP.map ? MP.map.getZoom() : 6, ref = MS.cur != null ? MS.cur : M.t1; MP.items = []; MP.obst = [];
+    Object.keys(g).forEach(function (k) { if (k !== 'tmp' && k !== 'lbl') g[k].clearLayers(); });
     M.edges.forEach(function (e) { if (e.v > maxV) maxV = e.v; });
     var maxN = 1; M.nodes.forEach(function (n) { if (n.v > maxN) maxN = n.v; });
     var q = MS.q ? nz(MS.q) : '', pinIx = function (k) { return MS.pins.indexOf(k); };
@@ -9378,39 +9382,55 @@ var RC = (function () {
       var used = n.n > 0 || n.liveN > 0; if (!used && !MS.L.idle && !(MS.onlyDorm && n.dorm)) return false; if (used && !MS.L.places) return false;
       if (q && nz(n.name).indexOf(q) < 0 && !(n.rec && nz((n.rec.aliases || []).join(' ') + ' ' + (n.rec.region || '')).indexOf(q) >= 0)) return false; return true;
     });
+    var szOf = function (n) { return mpNodeSz(n, maxN); }, groups = MS.L.cluster && MP.map && !sel && !M.regions && z < 8 && vis.length > 10 ? mpCluster(vis, 40) : null; MP.clusters = 0;
+    var singles = groups ? groups.filter(function (gr) { return gr.length === 1; }).map(function (gr) { return gr[0]; }) : vis;
+    /* تداخل الأيقونات على الشاشة (مراكز متراكبة فعلًا) → مجموعات تتفرد بالضغط؛ الفرد المفتوح بيتقفل لو الزوم اتغيّر أو الأماكن اختفت */
+    var visSet = {}; vis.forEach(function (n) { visSet[n.name] = 1; }); if (MP.spider && (MP.spider.zoom !== z || MP.spider.names.some(function (nm) { return !visSet[nm]; }))) { MP.prevSp = null; MP.spider = null; }
+    var ovg = MP.map ? mpOvGroups(singles.map(function (n) { var p = MP.map.latLngToContainerPoint([n.pt.lat, n.pt.lng]); return { name: n.name, x: p.x, y: p.y, r: szOf(n) / 2, v: n.v || 0 }; })) : { groups: [], of: {} }; MP.ovg = ovg;
+    var spd = MP.spider, prevSp = MP.prevSp || null; MP.prevSp = null;
     function drawNode(n) {
-      var used = n.n > 0 || n.liveN > 0, col = (MPKIND[n.kind] || MPKIND.other)[1], sz = used ? 16 + 26 * Math.sqrt(n.v / maxN) : 11, approx = n.rec && n.rec.geoQ === 'approx';
+      var used = n.n > 0 || n.liveN > 0, kd = MPKIND[n.kind] || MPKIND.other, col = kd[1], sz = szOf(n), approx = n.rec && n.rec.geoQ === 'approx';
       var dim = sel && !(sel.t === 'p' && sel.k === n.name) && !related[n.name], on = sel && sel.t === 'p' && sel.k === n.name, ms = MS.meas.indexOf(n.name) >= 0;
-      var html = '<div class="mp-pin' + (approx ? ' ap' : '') + (on || ms ? ' on' : '') + (dim ? ' dim' : '') + (used ? '' : ' idle') + (n.dorm ? ' dorm' : '') + '" style="width:' + sz + 'px;height:' + sz + 'px;background:' + col + '">' + (used && sz >= 24 ? '<b>' + (n.v > 999 ? Math.round(n.v / 100) / 10 + 'k' : Math.round(n.v)) + '</b>' : '') + (n.liveN ? '<i class="mp-lv' + (n.late ? ' late' : '') + '">' + n.liveN + '</i>' : '') + (n.dorm ? '<u class="mp-zz"></u>' : '') + '</div><span class="mp-nm">' + esc(n.name) + '</span>';
-      var mk = L.marker([n.pt.lat, n.pt.lng], { icon: L.divIcon({ className: 'mp-ic', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), zIndexOffset: on ? 1000 : (used ? Math.round(n.v) : -100) }).addTo(g.places);
-      mk.bindTooltip('<b>' + esc(n.name) + '</b>' + (n.rec && n.rec.kind ? ' · ' + (MPKIND[n.rec.kind] || ['', ''])[0] : '') + (used ? '<br>صادر ' + n.out + ' · وارد ' + n.inn + ' رحلة · ' + mpFmt(n.tons) + ' طن' : '<br>مكان معروف (بدون حركة في الفترة)') + (n.liveN ? '<br>🟠 ' + n.liveN + ' رحلة جارية' : '') + (n.dorm ? '<br>ساكن من ' + n.last : '') + (approx ? '<br>⚠ موقع تقريبي' : '') + (M.regions ? '<br>' + n.members.length + ' مكان في المنطقة' : ''), { direction: 'top', offset: [0, -sz / 2], className: 'mp-tip' });
-      mk.on('click', function (ev) { L.DomEvent.stopPropagation(ev); if (MS.pick) { mpSetPlace(MS.pick, n.pt.lat, n.pt.lng); return; } if (MS.measure && !M.regions) { mpMeasure(n.name); return; } MS.sel = { t: 'p', k: n.name }; mpRender(); });
-      var el = mk.getElement(); MP.lbls.push({ el: el ? el.querySelector('.mp-nm') : null, pri: (n.v || 0) + (on ? 1e9 : 0) + (used ? 1 : 0) });
+      var sp = spd && spd.off[n.name] || null, ov = ovg.of[n.name] || null, lead = ov && ov[0] === n.name && !sp, fx = '';
+      if (sp && spd.fresh) fx = ' fo" data-fx="1'; else if (!sp && prevSp && prevSp[n.name]) fx = ' fi';
+      var vr = sp && spd.fresh ? '--dx:' + sp.dx + 'px;--dy:' + sp.dy + 'px;' : (!sp && prevSp && prevSp[n.name] ? '--dx:' + prevSp[n.name].dx + 'px;--dy:' + prevSp[n.name].dy + 'px;' : '');
+      var html = '<div class="mp-pin k-' + (n.kind || 'x') + (approx ? ' ap' : '') + (on || ms ? ' on' : '') + (dim ? ' dim' : '') + (used ? '' : ' idle') + (n.dorm ? ' dorm' : '') + (sp ? ' sp' : '') + fx + '" style="width:' + sz + 'px;height:' + sz + 'px;--c:' + col + ';' + vr + '">' + (sz >= 18 ? mpGlyph(n.kind, sz * .54, used ? '#fff' : col) : '') + (n.liveN ? '<i class="mp-lv' + (n.late ? ' late' : '') + '">' + n.liveN + '</i>' : '') + (lead ? '<i class="mp-gp" aria-hidden="true">+' + (ov.length - 1) + '</i>' : '') + (n.dorm ? '<u class="mp-zz"></u>' : '') + '</div>';
+      var dx = sp ? sp.dx : 0, dy = sp ? sp.dy : 0;
+      var mk = L.marker([n.pt.lat, n.pt.lng], { icon: L.divIcon({ className: 'mp-ic', html: html, iconSize: [sz, sz], iconAnchor: [sz / 2 - dx, sz / 2 - dy] }), zIndexOffset: on ? 1000 : sp ? 1500 : (used ? Math.round(n.v) : -100), title: '', alt: n.name }).addTo(g.places);
+      mk.bindTooltip('<b>' + esc(n.name) + '</b>' + (n.rec && n.rec.kind ? ' · ' + (MPKIND[n.rec.kind] || ['', ''])[0] : '') + (used ? '<br>صادر ' + n.out + ' · وارد ' + n.inn + ' رحلة · ' + mpFmt(n.tons) + ' طن' : '<br>مكان معروف (بدون حركة في الفترة)') + (n.liveN ? '<br>' + n.liveN + ' رحلة جارية' : '') + (n.dorm ? '<br>ساكن من ' + n.last : '') + (approx ? '<br>⚠ موقع تقريبي' : '') + (M.regions ? '<br>' + n.members.length + ' مكان في المنطقة' : '') + (lead ? '<br><i>' + ov.length + ' أماكن متداخلة — اضغط ' + (ov.length > 24 && z < 14 ? 'للتقريب' : 'لفردها') + '</i>' : ''), { direction: 'top', offset: [dx, dy - sz / 2], className: 'mp-tip' });
+      mk.on('click', function (ev) {
+        L.DomEvent.stopPropagation(ev);
+        if (ov && !sp) { if (ov.length > 24 && z < 14) { mpSnd('expand'); MP.map.fitBounds(L.latLngBounds(ov.map(function (nm) { var q = M.byName[nm]; return [q.pt.lat, q.pt.lng]; })).pad(.3), { maxZoom: Math.min(14, z + 3), duration: .5 }); } else mpSpExpand(ov); return; }
+        if (MS.pick) { mpSetPlace(MS.pick, n.pt.lat, n.pt.lng); return; } if (MS.measure && !M.regions) { mpMeasure(n.name); return; } MS.sel = { t: 'p', k: n.name }; mpSnd('select'); mpRender();
+      });
+      mk.on('mouseover', function () { mpLbHot(n.name); }); mk.on('mouseout', function () { mpLbHot(''); });
+      if (sp) mpSpLeg(n, sp, sz / 2, col).addTo(g.places);
+      MP.items.push({ name: n.name, lat: n.pt.lat, lng: n.pt.lng, sz: sz, text: n.name, on: !!(on || ms), dim: !!dim, used: used, dx: dx, dy: dy, rel: !!(related[n.name] || q), pri: (on ? 1e12 : 0) + (related[n.name] ? 1e9 : 0) + (q ? 1e8 : 0) + (n.late ? 1e7 : 0) + (n.v || 0) + (used ? 1 : 0) });
       bounds.push([n.pt.lat, n.pt.lng]);
       if (MS.L.heat && used) L.circle([n.pt.lat, n.pt.lng], { radius: 6000 + 40000 * Math.sqrt(n.v / maxN), stroke: false, fillColor: '#ef4444', fillOpacity: .16, interactive: false }).addTo(g.heat);
       if (MS.L.geo && n.rec && n.rec.radiusM) L.circle([n.pt.lat, n.pt.lng], { radius: n.rec.radiusM, color: col, weight: 1.5, dashArray: '4 4', fillColor: col, fillOpacity: .08, interactive: false }).addTo(g.geo);
     }
-    var groups = MS.L.cluster && MP.map && !sel && !M.regions && z < 8 && vis.length > 10 ? mpCluster(vis, 40) : null; MP.clusters = 0;
     if (!groups) vis.forEach(drawNode);
     else groups.forEach(function (gr) {
       if (gr.length === 1) { drawNode(gr[0]); return; }
       MP.clusters++; var lead = gr[0], tot = 0, kc = {}; gr.forEach(function (n) { tot += n.v || 0; kc[n.kind] = (kc[n.kind] || 0) + (n.v || 1); bounds.push([n.pt.lat, n.pt.lng]); });
-      var tk = mpTop(kc, 1)[0], col = (MPKIND[tk ? tk[0] : ''] || MPKIND.other)[1], sz = Math.round(30 + 9 * Math.log2(gr.length)), lv = 0, lt = 0; gr.forEach(function (n) { lv += n.liveN || 0; lt += n.late || 0; });
-      var mk = L.marker([lead.pt.lat, lead.pt.lng], { icon: L.divIcon({ className: 'mp-ic', html: '<div class="mp-cl" style="width:' + sz + 'px;height:' + sz + 'px;background:' + col + '"><b>' + gr.length + '</b>' + (lv ? '<i class="mp-lv' + (lt ? ' late' : '') + '">' + lv + '</i>' : '') + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), zIndexOffset: Math.round(tot) }).addTo(g.places);
+      var tk = mpTop(kc, 1)[0], col = (MPKIND[tk ? tk[0] : ''] || MPKIND.other)[1], sz = Math.round(30 + 8 * Math.log2(gr.length)), lv = 0, lt = 0; gr.forEach(function (n) { lv += n.liveN || 0; lt += n.late || 0; });
+      MP.obst.push({ lat: lead.pt.lat, lng: lead.pt.lng, sz: sz + 8 }); var mk = L.marker([lead.pt.lat, lead.pt.lng], { icon: L.divIcon({ className: 'mp-ic', html: '<div class="mp-cl" style="width:' + sz + 'px;height:' + sz + 'px;--c:' + col + '"><b>' + gr.length + '</b>' + (lv ? '<i class="mp-lv' + (lt ? ' late' : '') + '">' + lv + '</i>' : '') + '</div>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), zIndexOffset: Math.round(tot) }).addTo(g.places);
       mk.bindTooltip('<b>' + gr.length + ' مكان متقارب</b><br>' + gr.slice(0, 6).map(function (n) { return esc(n.name); }).join(' · ') + (gr.length > 6 ? ' …' : '') + '<br><i>اضغط للتقريب</i>', { direction: 'top', offset: [0, -sz / 2], className: 'mp-tip' });
-      mk.on('click', function (ev) { L.DomEvent.stopPropagation(ev); MP.map.fitBounds(L.latLngBounds(gr.map(function (n) { return [n.pt.lat, n.pt.lng]; })).pad(.35), { maxZoom: Math.min(11, z + 3), duration: .5 }); });
+      mk.on('click', function (ev) { L.DomEvent.stopPropagation(ev); mpSnd('expand'); MP.map.fitBounds(L.latLngBounds(gr.map(function (n) { return [n.pt.lat, n.pt.lng]; })).pad(.35), { maxZoom: Math.min(11, z + 3), duration: .5 }); });
     });
+    if (MP.spider && MP.spider.fresh) MP.spider.fresh = false;
     if (MS.L.live) M.trucks.forEach(function (x) {
       var p = mpCurve(x.a.pt, x.b.pt, .14, x.f), t = x.t;
-      var mk = L.marker(p, { icon: L.divIcon({ className: 'mp-ic', html: '<div class="mp-truck' + (x.late ? ' late' : '') + '">🚛</div>', iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 900 }).addTo(g.live);
+      MP.obst.push({ lat: p[0], lng: p[1], sz: 26 }); var mk = L.marker(p, { icon: L.divIcon({ className: 'mp-ic', html: '<div class="mp-truck' + (x.late ? ' late' : '') + '">' + ico('truck') + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] }), zIndexOffset: 900 }).addTo(g.live);
       mk.bindTooltip('<b>' + esc(t.contractor || '—') + '</b><br>' + esc(x.a.name) + ' ← ' + esc(x.b.name) + '<br>' + esc(MPSTAGE[t.stageNo] || '') + (t.ageH != null ? ' · من ' + Math.round(t.ageH) + ' ساعة' : '') + '<br><i>الموقع على الطريق تقديري</i>', { direction: 'top', className: 'mp-tip' });
       mk.on('click', function (ev) { L.DomEvent.stopPropagation(ev); MS.sel = { t: 'r', k: x.a.name + '\u0001' + x.b.name }; mpRender(); });
     });
     if (MS.meas.length === 2) { var a = M.byName[MS.meas[0]], b = M.byName[MS.meas[1]]; if (a && b && a.pt && b.pt) L.polyline([[a.pt.lat, a.pt.lng], [b.pt.lat, b.pt.lng]], { color: '#2563eb', weight: 3, dashArray: '6 6' }).addTo(g.meas); }
-    mpDeclutter();
+    mpLbLayout();
     return bounds;
   }
-  function mpFit(bounds) { if (!MP.map || !bounds || !bounds.length) return; try { MP.map.fitBounds(L.latLngBounds(bounds).pad(.18), { maxZoom: 9 }); } catch (e) { } }
+  function mpFit(bounds) { if (!MP.map || !bounds || !bounds.length) return; mpSysFit(function () { try { MP.map.fitBounds(L.latLngBounds(bounds).pad(.18), { maxZoom: 9 }); } catch (e) { } }); }
 
   /* ---------- أدوات: قياس، أقرب، رسم بياني صغير، تصدير ---------- */
   function mpMeasure(name) {
@@ -9467,7 +9487,7 @@ var RC = (function () {
     var rec = Lst.filter(function (p) { return p.name === name; })[0] || R.find(name);
     if (!rec) { rec = { name: name, aliases: [], noLoad: false, address: '', lat: null, lng: null, geoQ: '', kind: '', scale: '', region: '', notes: '', radiusM: null }; Lst.push(rec); }
     rec.lat = Math.round(lat * 1e6) / 1e6; rec.lng = Math.round(lng * 1e6) / 1e6; rec.geoQ = 'exact'; touch(); MS.pick = null; mpBanner(); MP.map.getContainer().style.cursor = '';
-    MP.layers.tmp.clearLayers(); MP.refit = false; mpRender(); MS.sel = { t: 'p', k: rec.name }; mpRender(); mpFocus(rec.name);
+    MP.layers.tmp.clearLayers(); MP.refit = false; mpRender(); MS.sel = { t: 'p', k: rec.name }; mpRender(); mpFocus(rec.name); mpSnd('confirm');
   }
   function mpBanner() { var b = document.getElementById('mpBanner'); if (!b) return; b.hidden = !MS.pick; b.innerHTML = MS.pick ? 'اضغط على الخريطة (أو على مكان قريب) لتحديد موقع <b>' + esc(MS.pick) + '</b> <button class="abtn sm" data-mp="pickx">إلغاء (Esc)</button>' : ''; }
   function mpGeocode(q) {
@@ -9533,7 +9553,7 @@ var RC = (function () {
     return h;
   }
   /* ---------- اختصارات الكيبورد ---------- */
-  var MPKEYS = [['F', 'ملاءمة الخريطة للبيانات'], ['G', 'شاشة كاملة'], ['M', 'قياس المسافة'], ['L', 'الرحلات الجارية'], ['H', 'كثافة'], ['N', 'أسماء الأماكن'], ['A', 'تحريك الخطوط'], ['/', 'بحث'], ['Space', 'تشغيل/إيقاف الزمني'], ['[ ]', 'اليوم السابق / التالي'], ['Home', 'من بداية الفترة'], ['V', 'تصدير فيديو'], ['S', 'صوت الخريطة (تشغيل/كتم)'], ['1–4', 'تبويبات القوائم'], ['Esc', 'إلغاء الاختيار / خروج'], ['?', 'المساعدة']];
+  var MPKEYS = [['F', 'ملاءمة الخريطة للبيانات'], ['G', 'شاشة كاملة'], ['M', 'قياس المسافة'], ['L', 'الرحلات الجارية'], ['H', 'كثافة'], ['N', 'أسماء الأماكن'], ['A', 'تحريك الخطوط'], ['/', 'بحث'], ['Space', 'تشغيل/إيقاف الزمني'], ['[ ]', 'اليوم السابق / التالي'], ['Home', 'من بداية الفترة'], ['V', 'تصدير فيديو'], ['S', 'صوت الخريطة (تشغيل/كتم)'], ['C', 'كاميرا تلقائية مع الزمن'], ['1–4', 'تبويبات القوائم'], ['Esc', 'إلغاء الاختيار / خروج'], ['?', 'المساعدة']];
   function mpHelpHtml() { return MS.help ? '<div class="mp-hp"><div class="mp-hh"><b>⌨ اختصارات الكيبورد</b><button class="abtn sm" data-mp="help" aria-label="إغلاق">✕</button></div><div class="mp-hg">' + MPKEYS.map(function (k) { return '<div><kbd>' + k[0] + '</kbd><span>' + k[1] + '</span></div>'; }).join('') + '</div><div class="sub" style="margin:6px 0 0;font-size:.72rem">شغّالة بأي لغة كيبورد.</div></div>' : ''; }
   function mpKey(e) {
     var p = document.getElementById('p-map'); if (!p || p.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -9553,6 +9573,7 @@ var RC = (function () {
     else if (c === 'Home') { mpExtClick('tstart', '', null); }
     else if (c === 'KeyV') { mpExtClick('vid', '', null); }
     else if (c === 'KeyS') { mpExtClick('snd', '', null); }
+    else if (c === 'KeyC') { mpExtClick('cam', '', null); }
     else if (/^Digit[1-4]$/.test(c)) { MS.tab = ['routes', 'places', 'live', 'unm'][+c.slice(5) - 1]; mpRender(); }
     else did = false;
     if (did) e.preventDefault();
@@ -9652,7 +9673,7 @@ var RC = (function () {
     h += '<div class="seg mp-tabs">' + [['routes', 'المسارات'], ['places', 'الأماكن'], ['live', 'الجارية (' + M.live.length + ')'], ['unm', 'بلا موقع (' + M.unm.length + ')']].map(function (x) { return '<button data-mp="tab" data-k="' + x[0] + '" aria-pressed="' + (MS.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div id="mpList">' + mpLists() + '</div>';
     return h;
   }
-  function mpLegend() { var ks = {}; MP.model.nodes.forEach(function (n) { if (n.pt) ks[n.kind] = 1; }); return '<b>الدليل</b>' + Object.keys(ks).map(function (k) { return '<span><i class="mp-dot" style="background:' + (MPKIND[k] || MPKIND.other)[1] + '"></i>' + (MPKIND[k] || MPKIND.other)[0] + '</span>'; }).join('') + '<span>◯ حجم الدائرة = حجم الحركة</span><span>- - - تقريبي</span><span>🟠 رحلات جارية · 🚛 في الطريق (تقديري)</span><span><i class="mp-dash"></i> في الطريق من الأوقات المسجّلة (تخطيطي)</span><span><i class="mp-clx"></i> تجميع أماكن متقاربة</span><span>ساكن</span>' + (MS.L.drivers && MP.drv.locs && MP.drv.locs.length ? '<span><i class="mp-dot" style="background:#16a34a"></i>سائق GPS (أخضر = حديث)</span>' : ''); }
+  function mpLegend() { var ks = {}; MP.model.nodes.forEach(function (n) { if (n.pt) ks[n.kind] = 1; }); return '<b>الدليل</b>' + Object.keys(ks).map(function (k) { return '<span><i class="mp-dot" style="background:' + (MPKIND[k] || MPKIND.other)[1] + '"></i>' + (MPKIND[k] || MPKIND.other)[0] + '</span>'; }).join('') + '<span>◯ حجم الدائرة = حجم الحركة</span><span>- - - موقع تقريبي</span><span><i class="mp-dot" style="background:#c2410c"></i>رحلات جارية · في الطريق (تقديري)</span><span><i class="mp-gpx">+</i> أماكن متداخلة (اضغط لفردها)</span><span><i class="mp-dash"></i> في الطريق من الأوقات المسجّلة (تخطيطي)</span><span><i class="mp-clx"></i> تجميع أماكن متقاربة</span><span>ساكن</span>' + (MS.L.drivers && MP.drv.locs && MP.drv.locs.length ? '<span><i class="mp-dot" style="background:#16a34a"></i>سائق GPS (أخضر = حديث)</span>' : ''); }
   function mpRender() {
     var pm = document.getElementById('p-map'); if (!pm || pm.hidden) return;
     if (!window.L) { document.getElementById('mpMap').innerHTML = '<div class="sub" style="padding:20px">تعذّر تحميل مكتبة الخريطة.</div>'; return; }
@@ -9665,7 +9686,7 @@ var RC = (function () {
     mpBanner(); var mb = document.querySelector('[data-mp="measure"]'); if (mb) mb.setAttribute('aria-pressed', MS.measure);
     var hp = document.getElementById('mpHelp'); if (hp) { hp.innerHTML = mpHelpHtml(); hp.hidden = !MS.help; }
     [].forEach.call(document.querySelectorAll('[data-mp="qlay"]'), function (b2) { b2.setAttribute('aria-pressed', !!MS.L[b2.dataset.k]); });
-    if (typeof mpSndUi === 'function') mpSndUi(); if (typeof mpKpFlash === 'function') mpKpFlash();
+    if (typeof mpSndUi === 'function') mpSndUi(); if (typeof mpKpFlash === 'function') mpKpFlash(); mpCamUi();
     var b = mpDraw(); document.getElementById('mpLegend').innerHTML = mpLegend(); mpLabelsByZoom();
     if (MP.first || MP.refit) { MP.first = false; MP.refit = false; MP.map.invalidateSize(); mpFit(b); }
   }
@@ -9678,7 +9699,7 @@ var RC = (function () {
     if (a === 'kind') { MS.kinds[k] = !MS.kinds[k]; mpRender(); return; }
     if (a === 'dorm') { MS.onlyDorm = !MS.onlyDorm; mpRender(); return; }
     if (a === 'tab') { MS.tab = k; mpRender(); return; }
-    if (a === 'pick') { MS.sel = { t: 'p', k: k }; mpRender(); mpFocus(k); return; }
+    if (a === 'pick') { MS.sel = { t: 'p', k: k }; mpSnd('select'); mpRender(); mpFocus(k); return; }
     if (a === 'focus') { if (k) { MS.sel = { t: 'p', k: k }; mpRender(); mpFocus(k); } return; }
     if (a === 'route') { MS.sel = { t: 'r', k: k }; mpRender(); var ed = MP.model.edges.filter(function (x) { return x.k === k; })[0]; if (ed && ed.a.pt && ed.b.pt) MP.map.flyToBounds(L.latLngBounds([[ed.a.pt.lat, ed.a.pt.lng], [ed.b.pt.lat, ed.b.pt.lng]]).pad(.4), { duration: .6, maxZoom: 9 }); return; }
     if (a === 'zoom') { mpFocus(k); return; }
@@ -9726,6 +9747,7 @@ var RC = (function () {
     window.addEventListener('afterprint', function () { document.body.classList.remove('mp-print'); if (MP.map) MP.map.invalidateSize(); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      if (MP.spider) { mpSpCollapse(); return; }
       if (MS.pick) { MS.pick = null; MP.map.getContainer().style.cursor = ''; mpRender(); return; }
       if (MS.full) { MS.full = false; p.classList.remove('mp-full'); document.body.classList.remove('mp-nofs'); setTimeout(function () { MP.map && MP.map.invalidateSize(); }, 60); }
     });
@@ -9781,17 +9803,17 @@ var RC = (function () {
   /* تحديث خفيف أثناء التشغيل/السحب: يحسب النموذج ويرسم الخريطة ويحدّث المؤشرات فقط (مش اللوحة كلها) */
   function mpRenderLite(slow) {
     var pm = document.getElementById('p-map'); if (!pm || pm.hidden || !MP.map) return;
-    MP.model = mpCompute(); var M = MP.model, kp = document.getElementById('mpKp'); if (kp) kp.innerHTML = mpKpHtml(M); if (MS.playing) mpFxStep(M);
+    MP.model = mpCompute(); var M = MP.model, kp = document.getElementById('mpKp'); if (kp) kp.innerHTML = mpKpHtml(M); if (MS.playing) { mpFxStep(M); mpCamSync('play'); }
     if (slow) { var l = document.getElementById('mpList'); if (l) l.innerHTML = mpLists(); var ins = document.getElementById('mpIns'); if (ins) ins.innerHTML = mpInsHtml(M); }
     mpTbUpdate(); mpDraw();
   }
   function mpRenderRaf() { if (MP.rq) return; MP.rq = requestAnimationFrame(function () { MP.rq = 0; mpRenderLite(true); }); }
   function mpStop() { if (MP.raf) cancelAnimationFrame(MP.raf); MP.raf = null; if (MP.timer) { clearInterval(MP.timer); MP.timer = null; } MS.playing = false; }
   function mpPlay() {
-    if (MS.playing) { mpStop(); mpRender(); mpSnd('down'); return; }
+    if (MS.playing) { mpStop(); mpRender(); return; }
     var M = MP.model; if (!M.t0 || !M.days.length) return;
     if (!MS.day && (MS.cur == null || MS.cur >= M.t1)) MS.cur = M.t0;
-    MS.playing = true; MP.lastT = performance.now(); MP.acc = 0; MP.rAcc = 0; MP.n = 0; mpFxReset(); mpSnd('up'); mpRender();
+    MS.playing = true; MP.lastT = performance.now(); MP.acc = 0; MP.rAcc = 0; MP.n = 0; mpFxReset(); mpSpCollapse(true); MPCAM.manual = false; mpRender(); mpCamSync('play');
     MP.raf = requestAnimationFrame(mpTick);
   }
   function mpTick(now) {
@@ -9799,10 +9821,10 @@ var RC = (function () {
     var dt = Math.min(now - MP.lastT, 200), M = MP.model, redraw = false; MP.lastT = now;
     if (MS.day) {
       MP.acc += dt; var iv = 1000 / (+MS.speed || 1);
-      if (MP.acc >= iv) { MP.acc = 0; var ds = M.days, i = ds.map(function (x) { return x.d; }).indexOf(MS.day) + 1; if (i >= ds.length) { mpStop(); MS.day = null; MS.mode = 'cum'; mpRender(); return; } MS.day = ds[i].d; redraw = true; }
+      if (MP.acc >= iv) { MP.acc = 0; var ds = M.days, i = ds.map(function (x) { return x.d; }).indexOf(MS.day) + 1; if (i >= ds.length) { mpStop(); MS.day = null; MS.mode = 'cum'; mpRender(); mpSnd('done'); mpCamSync('end'); return; } MS.day = ds[i].d; redraw = true; }
     } else {
       MS.cur = Math.min(M.t1, (MS.cur == null ? M.t0 : MS.cur) + dt * (+MS.speed || 1) * 864e5 / 1000); redraw = true;
-      if (MS.cur >= M.t1) { MS.cur = M.t1; mpStop(); mpRender(); return; }
+      if (MS.cur >= M.t1) { MS.cur = M.t1; mpStop(); mpRender(); mpSnd('done'); mpCamSync('end'); return; }
     }
     MP.rAcc += dt;
     if (redraw && MP.rAcc >= 90) { MP.rAcc = 0; MP.n++; mpRenderLite(MP.n % 10 === 0); } else mpTbUpdate();
@@ -9813,10 +9835,10 @@ var RC = (function () {
     if (MS.day) { var i = ds.map(function (x) { return x.d; }).indexOf(MS.day) + dir; if (i < 0) i = ds.length - 1; if (i >= ds.length) i = 0; MS.day = ds[i].d; }
     else if (MS.cur == null) MS.cur = dir > 0 ? Math.min(M.t1, M.t0 + 864e5 - 1) : Math.max(M.t0, M.t1 - 864e5);
     else { var c = MS.cur + dir * 864e5; if (c > M.t1) c = M.t0 + 864e5 - 1; if (c < M.t0) c = M.t1; MS.cur = c; }
-    mpRender();
+    mpRender(); mpCamSync('step');
   }
   /* ---------- تثبيت ومقارنة المسارات ---------- */
-  function mpPinToggle(k) { mpSnd('ui'); var i = MS.pins.indexOf(k); if (i >= 0) MS.pins.splice(i, 1); else if (MS.pins.length < 4) MS.pins.push(k); if (!MS.pins.length) MS.pinOnly = false; MS.fold.cmp = true; }
+  function mpPinToggle(k) { mpSnd('select'); var i = MS.pins.indexOf(k); if (i >= 0) MS.pins.splice(i, 1); else if (MS.pins.length < 4) MS.pins.push(k); if (!MS.pins.length) MS.pinOnly = false; MS.fold.cmp = true; }
   function mpCompareHtml(M) {
     if (!MS.pins.length) return '<div class="sub" style="margin:0">اختار مسار من الخريطة أو القائمة واضغط «📌 ثبّت للمقارنة» (لحد 4 مسارات). المسارات المثبّتة بتتلوّن بألوان مختلفة هنا وعلى الخريطة.</div>';
     var rows = MS.pins.map(function (k, i) {
@@ -9845,33 +9867,32 @@ var RC = (function () {
   function mpSnd(kind, a, v) { if (!window.MPSFX || !MPSFX.on) return; MPFX.n[kind] = (MPFX.n[kind] || 0) + 1; try { MPSFX.live(kind, a, v); } catch (e) { } }
   function mpSndToggle() {
     MPSFX.on = !MPSFX.on; try { localStorage.setItem('daltexMapSnd', MPSFX.on ? '1' : '0'); } catch (e) { }
-    if (MPSFX.on) { MPSFX.ensure(); mpSnd('up'); } mpSndUi();
+    if (MPSFX.on) { MPSFX.ensure(); mpSnd('confirm'); } mpSndUi();
   }
   function mpSndUi() {
     var b = document.querySelector('[data-mp="snd"]'); if (!b || !window.MPSFX) return; b.setAttribute('aria-pressed', !!MPSFX.on); b.setAttribute('aria-label', MPSFX.on ? 'كتم صوت الخريطة' : 'تشغيل صوت الخريطة');
     var want = (MPSFX.on ? '🔊' : '🔇') + ' صوت'; if (b.dataset.st !== want) { b.dataset.st = want; b.textContent = want; }
   }
   function mpFxReset() { MPFX.prev = null; MPFX.prevN = 0; MPFX.lastTick = 0; MPFX.lastPing = 0; }
-  function mpPulseAt(pt) {
+  function mpPulseAt(pt, col) {
     if (!MP.map || !window.L || mpReduced()) return;
     if (!MP.fxg || MP.fxg._map !== MP.map) MP.fxg = L.layerGroup().addTo(MP.map);
-    if (MP.fxg.getLayers().length > 28) return;
-    var m = L.marker([pt.lat, pt.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'mp-pulse', html: '<i></i><i></i>', iconSize: [10, 10], iconAnchor: [5, 5] }), zIndexOffset: 1500 }).addTo(MP.fxg); MPFX.pulses++;
+    if (MP.fxg.getLayers().length >= 3) return;
+    var m = L.marker([pt.lat, pt.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'mp-pulse', html: '<i></i>', iconSize: [10, 10], iconAnchor: [5, 5] }), zIndexOffset: 1500 }).addTo(MP.fxg); MPFX.pulses++;
+    if (col) { var el = m.getElement(); if (el) el.style.setProperty('--c', col); }
     setTimeout(function () { try { MP.fxg.removeLayer(m); } catch (e) { } }, 1100);
   }
   function mpMileBadge(n) {
     var w = document.querySelector('.mp-mapwrap'); if (!w) return; MPFX.miles++;
-    var old = w.querySelector('.mp-mile'); if (old) old.remove(); var d = document.createElement('div'); d.className = 'mp-mile'; d.setAttribute('role', 'status'); d.innerHTML = ico('star') + '<span>وصلنا ' + mpFmt(n) + ' رحلة</span>'; w.appendChild(d); setTimeout(function () { if (d.isConnected) d.remove(); }, 2500);
+    var old = w.querySelector('.mp-mile'); if (old) old.remove(); var d = document.createElement('div'); d.className = 'mp-mile'; d.setAttribute('role', 'status'); d.innerHTML = '<span>' + mpFmt(n) + ' رحلة</span>'; w.appendChild(d); setTimeout(function () { if (d.isConnected) d.remove(); }, 2200);
   }
   /* بيتقارن كل نموذج بالسابق: وصول رحلات لمكان = نبضة + نغمة؛ تخطّي رقم مهم (100/500/1000…) = بانر + جرس. القفزات الكبيرة (سحب المؤشر) مش بتتحسب وصول */
   function mpFxStep(M) {
     var inn = {}, arr = [], n0 = MPFX.prevN, hadPrev = !!MPFX.prev, now = performance.now();
     M.nodes.forEach(function (n) { if (!(n.n > 0)) return; inn[n.name] = n.inn || 0; if (hadPrev) { var d = (n.inn || 0) - (MPFX.prev[n.name] || 0); if (d > 0 && n.pt) arr.push({ n: n, d: d }); } });
     var dn = M.nTrips - n0; MPFX.prev = inn; MPFX.prevN = M.nTrips; if (!hadPrev || !(dn > 0) || dn > 400) return;
-    arr.sort(function (a, b) { return b.d - a.d; }); arr.slice(0, 6).forEach(function (a) { mpPulseAt(a.n.pt); });
-    if (now - MPFX.lastTick > 110) { MPFX.lastTick = now; mpSnd('tick', M.nTrips % 7, Math.min(1, .45 + dn / 8)); }
-    if (arr.length && now - MPFX.lastPing > 280) { var top = arr[0].n, rk = M.nodes.filter(function (n) { return n.v > top.v; }).length; if (rk < 5) { MPFX.lastPing = now; mpSnd('ping', rk, Math.min(1, .55 + arr[0].d / 6)); } }
-    if (!MS.day && MS.mode !== 'day') for (var i = 0; i < MPMILE.length; i++) if (n0 < MPMILE[i] && M.nTrips >= MPMILE[i]) { mpMileBadge(MPMILE[i]); mpSnd('mile'); break; }
+    arr.sort(function (a, b) { return b.d - a.d; }); if ((+MS.speed || 1) <= 2) arr.slice(0, 3).forEach(function (a) { mpPulseAt(a.n.pt, (MPKIND[a.n.kind] || MPKIND.other)[1]); });
+    if (!MS.day && MS.mode !== 'day') for (var i = 0; i < MPMILE.length; i++) if (n0 < MPMILE[i] && M.nTrips >= MPMILE[i]) { mpMileBadge(MPMILE[i]); break; }
   }
   /* تمييز المؤشر اللي رقمه اتغيّر (وميض خفيف من غير ما نغيّر النص) */
   function mpKpFlash() {
@@ -9881,11 +9902,11 @@ var RC = (function () {
   function mpExtClick(a, k, t) {
     var M = MP.model;
     if (a === 'play') { mpPlay(); return true; }
-    if (a === 'tstart') { mpStop(); MS.day = null; if (MS.mode === 'day') MS.mode = 'cum'; MS.cur = M.t0; mpRender(); return true; }
+    if (a === 'tstart') { mpStop(); MS.day = null; if (MS.mode === 'day') MS.mode = 'cum'; MS.cur = M.t0; MPCAM.manual = false; mpRender(); mpCamSync('tstart'); return true; }
     if (a === 'tprev') { mpStep(-1); return true; } if (a === 'tnext') { mpStep(1); return true; }
-    if (a === 'tmode') { mpStop(); if (k === 'day') { var c = MS.cur != null ? mpFmtTs(MS.cur).slice(0, 10) : (M.days[M.days.length - 1] || {}).d; MS.day = c && M.days.some(function (x) { return x.d === c; }) ? c : (M.days[0] || {}).d || null; MS.mode = MS.day ? 'day' : 'cum'; } else { if (MS.day && MS.cur == null) MS.cur = mpParseTs(MS.day) + 86399999; MS.day = null; MS.mode = k; } mpSave(); mpRender(); return true; }
-    if (a === 'day') { mpStop(); if (MS.mode === 'day' || MS.day) { MS.day = k; MS.mode = 'day'; } else MS.cur = mpParseTs(k) + 86399999; mpRender(); return true; }
-    if (a === 'dayx') { mpStop(); MS.day = null; MS.cur = null; if (MS.mode === 'day') MS.mode = 'cum'; mpRender(); return true; }
+    if (a === 'tmode') { mpStop(); if (k === 'day') { var c = MS.cur != null ? mpFmtTs(MS.cur).slice(0, 10) : (M.days[M.days.length - 1] || {}).d; MS.day = c && M.days.some(function (x) { return x.d === c; }) ? c : (M.days[0] || {}).d || null; MS.mode = MS.day ? 'day' : 'cum'; } else { if (MS.day && MS.cur == null) MS.cur = mpParseTs(MS.day) + 86399999; MS.day = null; MS.mode = k; } mpSave(); mpRender(); mpCamSync('mode'); return true; }
+    if (a === 'day') { mpStop(); if (MS.mode === 'day' || MS.day) { MS.day = k; MS.mode = 'day'; } else MS.cur = mpParseTs(k) + 86399999; mpRender(); mpCamSync('day'); return true; }
+    if (a === 'dayx') { mpStop(); MS.day = null; MS.cur = null; if (MS.mode === 'day') MS.mode = 'cum'; mpRender(); mpCamSync('all'); return true; }
     if (a === 'dclr') { MS.from = ''; MS.to = ''; MS.cur = null; MS.day = null; MP.refit = true; mpRender(); return true; }
     if (a === 'fold') { MS.fold[k] = MS.fold[k] === undefined ? false : !MS.fold[k]; mpRender(); return true; }
     if (a === 'pin') { mpPinToggle(k); mpRender(); return true; }
@@ -9893,6 +9914,8 @@ var RC = (function () {
     if (a === 'corr') { MS.sel = { t: 'c', k: k }; MS.tab = 'routes'; mpRender(); var c2 = M.corrBy[k]; if (c2 && MP.map) { var bb = []; M.edges.forEach(function (e) { if (c2.keys[e.k] && e.a.pt && e.b.pt) { bb.push([e.a.pt.lat, e.a.pt.lng]); bb.push([e.b.pt.lat, e.b.pt.lng]); } }); if (bb.length) MP.map.flyToBounds(L.latLngBounds(bb).pad(.25), { duration: .6, maxZoom: 9 }); } return true; }
     if (a === 'vid') { if (typeof mpvOpen === 'function') mpvOpen(); return true; }
     if (a === 'snd') { mpSndToggle(); return true; }
+    if (a === 'cam') { MS.L.cam = !MS.L.cam; mpSave(); if (MS.L.cam) { MPCAM.manual = false; mpCamUi(); mpCamSync('on'); } else mpCamUi(); return true; }
+    if (a === 'camauto') { mpCamResume(); return true; }
     return false;
   }
   function mpExtChange(a, t) {
@@ -9908,9 +9931,253 @@ var RC = (function () {
     mpSave(); mpRender(); return true;
   }
   function mpExtInput(a, t) {
-    if (a === 'cur') { mpStop(); var M = MP.model; if (!M.t0) return true; if (MS.day) { MS.day = null; MS.mode = 'cum'; } MS.cur = Math.round(M.t0 + (+t.value) / 1000 * (M.t1 - M.t0)); mpRenderRaf(); return true; }
+    if (a === 'cur') { mpStop(); var M = MP.model; if (!M.t0) return true; if (MS.day) { MS.day = null; MS.mode = 'cum'; } MS.cur = Math.round(M.t0 + (+t.value) / 1000 * (M.t1 - M.t0)); mpRenderRaf(); mpCamSyncSoon(); return true; }
     return false;
   }
+
+    /* ================= الخريطة: التجربة الراقية =================
+     أيقونات موحّدة · أسماء ذكية ضد التداخل · فرد الأماكن المتداخلة · كاميرا تلقائية مع التايم لاين.
+     كل ده طبقة عرض بس: إحداثيات الأماكن الأصلية (node.pt) ما بتتعدّلش أبدًا — أي إزاحة بتتم بالبكسل على الشاشة
+     ومعاها نقطة ثابتة على الموقع الحقيقي وخط ربط. بتتشارك نفس نطاق map_ui.js (نفس IIFE). */
+
+  /* ---------- 1) منظومة الأيقونات: رمز واحد لكل نوع مكان (24×24، خطوط) ---------- */
+  var MPGL = {
+    farm: 'M12 20.5v-8.5M12 12c0-3.4-2.4-5.4-6-5.4 0 3.4 2.4 5.4 6 5.4zM12 14.5c0-2.8 2-4.6 5.4-4.6 0 2.8-2 4.6-5.4 4.6z',
+    factory: 'M3.5 20.5v-9l5.5 3.2v-3.2l5.5 3.2V5h4.5v15.5zM3.5 20.5h15.5',
+    cold: 'M12 3.5v17M4.6 7.8l14.8 8.4M19.4 7.8L4.6 16.2',
+    station: 'M3.5 10 12 4.5l8.5 5.5M5.5 9.5v11h13v-11M9.5 20.5v-6h5v6',
+    port: 'M12 7.6a1.9 1.9 0 100-3.8 1.9 1.9 0 000 3.8zM12 7.6v12.9M7.2 12h9.6M5 15.4c.9 3 3.7 5.1 7 5.1s6.100-2.100 7-5.100',
+    client: 'M5.5 20.5v-16h9v16M14.5 9.5h4v11M8.5 8h3M8.5 12h3M8.5 16h3',
+    market: 'M4 9.500l1.600-5h12.800L20 9.500M4 9.500v11h16v-11M4 9.500c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9.500 20.500v-5h5v5',
+    other: 'M12 20.500s-5.500-5-5.500-9.500a5.500 5.500 0 0111 0c0 4.500-5.500 9.500-5.500 9.500zM12 12.800a1.700 1.700 0 100-3.400 1.700 1.700 0 000 3.400z'
+  };
+  function mpGlyph(kind, px, col) {
+    var d = MPGL[kind] || MPGL.other, s = Math.max(8, Math.round(px));
+    return '<svg class="mp-gl" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + (col || '#fff') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  function mpNodeSz(n, maxN) { var used = n.n > 0 || n.liveN > 0; return used ? Math.round(20 + 16 * Math.sqrt((n.v || 0) / (maxN || 1))) : 13; }
+
+  /* ---------- 2) كشف التداخل + فرد المجموعات (Spiderfy) ---------- */
+  /* مجموعة تداخل = أماكن مراكزها متراكبة فعلًا على الشاشة (مش مجرد متقاربة). القائد = الأعلى قيمة */
+  function mpOvGroups(list) {   /* list: [{name, x, y, r, v}] → {leadName: [names...]} + lead-of map */
+    var n = list.length, par = list.map(function (_, i) { return i; }), CELL = 64, grid = {};
+    function find(a) { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }
+    list.forEach(function (p, i) { var k = Math.floor(p.x / CELL) + ',' + Math.floor(p.y / CELL); (grid[k] = grid[k] || []).push(i); });
+    list.forEach(function (p, i) {
+      var cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL);
+      for (var a = cx - 1; a <= cx + 1; a++) for (var b = cy - 1; b <= cy + 1; b++) (grid[a + ',' + b] || []).forEach(function (j) {
+        if (j <= i) return; var q = list[j], dx = p.x - q.x, dy = p.y - q.y;
+        if (Math.sqrt(dx * dx + dy * dy) < .7 * (p.r + q.r)) { var ra = find(i), rb = find(j); if (ra !== rb) par[rb] = ra; }
+      });
+    });
+    var G = {}; list.forEach(function (p, i) { var r = find(i); (G[r] = G[r] || []).push(p); });
+    var out = [], of = {}; Object.keys(G).forEach(function (k) {
+      var g = G[k]; if (g.length < 2) return; g.sort(function (a, b) { return (b.v || 0) - (a.v || 0); });
+      var names = g.map(function (p) { return p.name; }); out.push({ lead: names[0], names: names }); names.forEach(function (nm) { of[nm] = names; });
+    });
+    return { groups: out, of: of };
+  }
+  /* هندسة الفرد: دائرة (≤9) أو حلزون؛ الإزاحة نسبةً لموقع كل مكان الحقيقي على الشاشة. الإحداثيات نفسها ما بتتغيّرش */
+  function mpSpExpand(names) {
+    var map = MP.map, M = MP.model; if (!map || !M || names.length < 2) return;
+    var ns = names.map(function (nm) { return M.byName[nm]; }).filter(function (n) { return n && n.pt; }); if (ns.length < 2) return;
+    var tps = ns.map(function (n) { return map.latLngToContainerPoint([n.pt.lat, n.pt.lng]); }), cx = 0, cy = 0; tps.forEach(function (p) { cx += p.x; cy += p.y; }); cx /= ns.length; cy /= ns.length;
+    var N = Math.min(ns.length, 24), pos = [], i, R = Math.max(42, N * 34 / (2 * Math.PI) + 16);
+    for (i = 0; i < N; i++) {
+      if (N <= 9) { var a = -Math.PI / 2 + i * 2 * Math.PI / N; pos.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+      else { var a2 = i * 2.4 - Math.PI / 2, r2 = 36 + 8.5 * Math.sqrt(i + 1) * 1.7; pos.push([cx + Math.cos(a2) * r2, cy + Math.sin(a2) * r2]); }
+    }
+    var S = map.getSize(), ins = mpInsets(), minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity; pos.forEach(function (p) { minx = Math.min(minx, p[0]); maxx = Math.max(maxx, p[0]); miny = Math.min(miny, p[1]); maxy = Math.max(maxy, p[1]); });
+    var sx = 0, sy = 0, m = 26; if (minx < m) sx = m - minx; else if (maxx > S.x - m) sx = S.x - m - maxx; if (miny < ins.t) sy = ins.t - miny; else if (maxy > S.y - ins.b) sy = S.y - ins.b - maxy;
+    var off = {}; for (i = 0; i < N; i++) off[ns[i].name] = { dx: Math.round(pos[i][0] + sx - tps[i].x), dy: Math.round(pos[i][1] + sy - tps[i].y) };
+    MP.spider = { names: ns.slice(0, N).map(function (n) { return n.name; }), zoom: map.getZoom(), off: off, fresh: true };
+    mpSnd('expand'); mpDraw(); mpLbSchedule();
+  }
+  function mpSpCollapse(silent) {
+    if (!MP.spider) return false; MP.prevSp = MP.spider.off; MP.spider = null; if (!silent) { mpSnd('collapse'); mpDraw(); mpLbSchedule(); } return true;
+  }
+  /* خط ربط الفرد: من الموقع الحقيقي (نقطة ثابتة) لمكان الأيقونة المزاحة */
+  function mpSpLeg(n, o, r, col) {
+    var len = Math.sqrt(o.dx * o.dx + o.dy * o.dy), ang = Math.atan2(o.dy, o.dx) * 180 / Math.PI, L2 = Math.max(0, len - r);
+    return L.marker([n.pt.lat, n.pt.lng], { interactive: false, keyboard: false, zIndexOffset: 1200, icon: L.divIcon({ className: 'mp-spl', html: '<i class="mp-leg" style="width:' + L2.toFixed(1) + 'px;transform:rotate(' + ang.toFixed(1) + 'deg);background:' + col + '"></i><b class="mp-anc" style="background:' + col + '"></b>', iconSize: [0, 0], iconAnchor: [0, 0] }) });
+  }
+
+  /* ---------- 3) محرك الأسماء الذكي ---------- */
+  var MPLB = window.MPLB = { mk: {}, lay: {}, hot: '', raf: 0, wc: {}, stat: {}, tm: {} };
+  var _lbCv = null;
+  function mpLbW(t) { var w = MPLB.wc[t]; if (w) return w; if (!_lbCv) _lbCv = document.createElement('canvas').getContext('2d'); _lbCv.font = '600 11px system-ui, sans-serif'; w = MPLB.wc[t] = Math.ceil(_lbCv.measureText(t).width) + 14; return w; }
+  function mpLbBudget(z, W, H) {
+    var base = z <= 5 ? 5 : z <= 6 ? 8 : z <= 7 ? 12 : z <= 8 ? 18 : z <= 9 ? 28 : z <= 10 ? 46 : 200, f = Math.max(.55, Math.min(1.5, (W * H) / (700 * 520))); return Math.max(4, Math.round(base * f));
+  }
+  var MPCAND = ['E', 'W', 'S', 'N', 'NE', 'NW', 'SE', 'SW'];
+  function mpCandPos(k, cx, cy, r, w, h, g) {
+    var d = r * .72;
+    switch (k) {
+      case 'E': return [cx + r + g, cy - h / 2]; case 'W': return [cx - r - g - w, cy - h / 2];
+      case 'S': return [cx - w / 2, cy + r + g]; case 'N': return [cx - w / 2, cy - r - g - h];
+      case 'NE': return [cx + d + g, cy - d - g - h]; case 'NW': return [cx - d - g - w, cy - d - g - h];
+      case 'SE': return [cx + d + g, cy + d + g]; default: return [cx - d - g - w, cy + d + g];
+    }
+  }
+  var MPANG = [0, 22, -22, 45, -45, 68, -68, 90, -90, 113, -113, 135, -135, 158, -158, 180];
+  /* مناطق الواجهة اللي مينفعش الأسماء تتحط تحتها (الأدوات، التقريب، الدليل…) */
+  function mpUiRects(host) {
+    var hr = host.getBoundingClientRect(), out = [];
+    ['#p-map .mp-tools', '#p-map .leaflet-control-zoom', '#mpLegend', '#mpHelp:not([hidden])', '#mpMeas:not([hidden])', '#mpBanner:not([hidden])', '#p-map .leaflet-control-attribution', '#mpCamChip:not([hidden])', '#mpNote:not([hidden])'].forEach(function (s) {
+      var e = document.querySelector(s); if (!e || !e.offsetWidth) return; var r = e.getBoundingClientRect(); out.push([r.left - hr.left - 2, r.top - hr.top - 2, r.width + 4, r.height + 4]);
+    });
+    return out;
+  }
+  function mpLbLayout() {
+    var map = MP.map, items = MP.items, host = document.getElementById('mpMap'); if (!map || !items || !host) return;
+    var t0 = performance.now(), sz = map.getSize(), W = sz.x, H = sz.y, z = map.getZoom(); host.classList.add('mp-lbl');
+    var all = !!MS.L.labels, budget = all ? 1e9 : mpLbBudget(z, W, H), rects = [], grid = {}, CELL = 56, i;
+    function add(x, y, w, h, owner) {
+      var id = rects.length; rects.push([x, y, w, h, owner]);
+      for (var a = Math.floor(x / CELL); a <= Math.floor((x + w) / CELL); a++) for (var b = Math.floor(y / CELL); b <= Math.floor((y + h) / CELL); b++) { var k = a + ',' + b; (grid[k] = grid[k] || []).push(id); }
+    }
+    function hit(x, y, w, h, owner, pad) {
+      var seen = {};
+      for (var a = Math.floor((x - pad) / CELL); a <= Math.floor((x + w + pad) / CELL); a++) for (var b = Math.floor((y - pad) / CELL); b <= Math.floor((y + h + pad) / CELL); b++) {
+        var c = grid[a + ',' + b]; if (!c) continue;
+        for (var j = 0; j < c.length; j++) { var id = c[j]; if (seen[id]) continue; seen[id] = 1; var r = rects[id]; if (r[4] === owner) continue; if (!(x + w + pad <= r[0] || x - pad >= r[0] + r[2] || y + h + pad <= r[1] || y - pad >= r[1] + r[3])) return true; }
+      }
+      return false;
+    }
+    function inb(x, y, w, h) { return x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4; }
+    var P = items.map(function (it, ix) {
+      var tp = map.latLngToContainerPoint([it.lat, it.lng]), cx = tp.x + (it.dx || 0), cy = tp.y + (it.dy || 0), r = it.sz / 2; add(cx - r - 1, cy - r - 1, 2 * r + 2, 2 * r + 2, ix);
+      return { it: it, ix: ix, tx: tp.x, ty: tp.y, cx: cx, cy: cy, r: r, w: mpLbW(it.text), h: 18 };
+    });
+    mpUiRects(host).forEach(function (u) { add(u[0], u[1], u[2], u[3], -2); });
+    (MP.obst || []).forEach(function (o) { var q = map.latLngToContainerPoint([o.lat, o.lng]), r = o.sz / 2; add(q.x - r, q.y - r, o.sz, o.sz, -3); });
+    var order = P.slice().sort(function (a, b) { return b.it.pri - a.it.pri; }), res = [], shown = 0, call = 0, forced = 0, hid = 0;
+    order.forEach(function (p) {
+      var it = p.it, must = it.on || it.must || it.name === MPLB.hot; if (!must && shown >= (it.rel ? budget + 8 : budget)) { hid++; return; }
+      var prev = MPLB.lay[it.name], g = 3, w = p.w, h = p.h, got = null, k, pos, ks = MPCAND.slice();
+      if (prev && prev.k && ks.indexOf(prev.k) > 0) { ks.splice(ks.indexOf(prev.k), 1); ks.unshift(prev.k); }
+      for (i = 0; i < ks.length && !got; i++) { k = ks[i]; pos = mpCandPos(k, p.cx, p.cy, p.r, w, h, g); if (inb(pos[0], pos[1], w, h) && !hit(pos[0], pos[1], w, h, p.ix, 1.5)) got = { k: k, x: pos[0], y: pos[1], lead: null }; }
+      if (!got) {   /* مفيش مكان قريب فاضي → «كاليت» بعيد شوية بخط ربط */
+        var ds = [16, 34, 56], di, ai;
+        outer: for (di = 0; di < ds.length; di++) for (ai = 0; ai < MPANG.length; ai++) {
+          var an = MPANG[ai] * Math.PI / 180, ca = Math.cos(an), sa = Math.sin(an), D = p.r + ds[di], x = p.cx + ca * D - w / 2 + ca * w / 2, y = p.cy + sa * D - h / 2 + sa * h / 2;
+          if (inb(x, y, w, h) && !hit(x, y, w, h, p.ix, 1.5)) { var nx = Math.max(x, Math.min(x + w, p.cx)), ny = Math.max(y, Math.min(y + h, p.cy)), ex = p.cx + ca * p.r, ey = p.cy + sa * p.r; got = { k: 'C' + MPANG[ai] + ':' + ds[di], x: x, y: y, lead: [ex, ey, nx, ny] }; break outer; }
+        }
+        if (got) call++;
+      }
+      if (!got && must) {   /* لازم يظهر (مختار/مُشار عليه): أقل تداخل مع الأسماء */
+        pos = mpCandPos('E', p.cx, p.cy, p.r, w, h, g); var fx = Math.max(4, Math.min(W - w - 4, pos[0])), fy = Math.max(4, Math.min(H - h - 4, pos[1])); got = { k: 'F', x: fx, y: fy, lead: null }; forced++;
+      }
+      if (!got) { hid++; return; }
+      add(got.x, got.y, w, h, -1); shown++; got.it = it; got.tx = p.tx; got.ty = p.ty; got.w = w; got.h = h; res.push(got);
+    });
+    MPLB.stat = { items: items.length, shown: shown, callouts: call, hidden: hid, forced: forced, budget: budget, ms: performance.now() - t0 };
+    mpLbApply(res);
+  }
+  function mpLbApply(res) {
+    var g = MP.layers.lbl, seen = {}, lay = {}; if (!g) return;
+    res.forEach(function (r) {
+      var it = r.it, nm = it.name, m = MPLB.mk[nm], ox = r.x - r.tx, oy = r.y - r.ty; seen[nm] = 1; lay[nm] = { k: r.k, x: r.x, y: r.y, w: r.w, h: r.h, lead: r.lead };
+      if (MPLB.tm[nm]) { clearTimeout(MPLB.tm[nm]); MPLB.tm[nm] = 0; }
+      if (!m) {
+        var mk = L.marker([it.lat, it.lng], { interactive: false, keyboard: false, zIndexOffset: -3000, icon: L.divIcon({ className: 'mp-lbm', html: '<i class="mp-ld"></i><span class="mp-lb"></span>', iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(g), el = mk.getElement();
+        m = MPLB.mk[nm] = { mk: mk, el: el, sp: el.querySelector('.mp-lb'), ld: el.querySelector('.mp-ld'), sig: '' }; m.sp.textContent = it.text; m.sp.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px)';
+        (function (mm) { requestAnimationFrame(function () { mm.sp.classList.add('in'); }); })(m);
+      } else if (m.mk.getLatLng().lat !== it.lat || m.mk.getLatLng().lng !== it.lng) m.mk.setLatLng([it.lat, it.lng]);
+      var cls = 'mp-lb in' + (it.on ? ' on' : '') + (it.dim ? ' dim' : '') + (r.lead ? ' co' : ''), sig = cls + '|' + ox.toFixed(1) + '|' + oy.toFixed(1) + '|' + (r.lead ? r.lead.map(function (v) { return v.toFixed(1); }).join(',') : '');
+      if (m.sig === sig) return; m.sig = sig; m.sp.className = cls; m.sp.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px)';
+      if (r.lead) { var x1 = r.lead[0] - r.tx, y1 = r.lead[1] - r.ty, x2 = r.lead[2] - r.tx, y2 = r.lead[3] - r.ty, ln = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), an = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; m.ld.style.width = ln.toFixed(1) + 'px'; m.ld.style.transform = 'translate(' + x1.toFixed(1) + 'px,' + y1.toFixed(1) + 'px) rotate(' + an.toFixed(1) + 'deg)'; m.ld.style.opacity = '1'; }
+      else m.ld.style.opacity = '0';
+    });
+    MPLB.lay = lay;
+    Object.keys(MPLB.mk).forEach(function (nm) {
+      if (seen[nm]) return; var m = MPLB.mk[nm]; m.sp.classList.remove('in'); m.ld.style.opacity = '0'; m.sig = '';
+      if (!MPLB.tm[nm]) MPLB.tm[nm] = setTimeout(function () { MPLB.tm[nm] = 0; var mm = MPLB.mk[nm]; if (mm && !lay[nm] && !MPLB.lay[nm]) { try { g.removeLayer(mm.mk); } catch (e) { } delete MPLB.mk[nm]; } }, 320);
+    });
+  }
+  function mpLbSchedule() { if (MPLB.raf) return; MPLB.raf = requestAnimationFrame(function () { MPLB.raf = 0; try { mpLbLayout(); } catch (e) { } }); }
+  function mpLbHot(nm) { if (MPLB.hot === nm) return; MPLB.hot = nm; mpLbSchedule(); }
+
+  /* ---------- 4) الكاميرا التلقائية مع التايم لاين ---------- */
+  var MPCAM = window.MPCAM = { plan: null, key: '', goal: null, prog: false, sys: false, manual: false, flights: 0, dur: 0, builds: 0, st: 0 };
+  function mpInsets() {
+    var host = document.getElementById('mpMap'), o = { t: 54, b: 40, l: 40, r: 40 }; if (!host) return o;
+    var hr = host.getBoundingClientRect(), tl = document.querySelector('#p-map .mp-tools'), lg = document.getElementById('mpLegend');
+    if (tl && tl.offsetHeight) o.t = Math.max(o.t, tl.getBoundingClientRect().bottom - hr.top + 10);
+    if (lg && lg.offsetHeight) o.b = Math.max(o.b, hr.bottom - lg.getBoundingClientRect().top + 10);
+    var H = hr.height || 400; o.t = Math.min(o.t, H * .32); o.b = Math.min(o.b, H * .3); return o;
+  }
+  function mpCamView(bounds, maxZ) {
+    var map = MP.map, ins = mpInsets(), v = map._getBoundsCenterZoom(bounds, { paddingTopLeft: [ins.l, ins.t], paddingBottomRight: [ins.r, ins.b], maxZoom: maxZ || 9 });
+    var S = map.getSize(); v.zoom = Math.max(map.getMinZoom(), Math.min(v.zoom === Infinity ? 9 : v.zoom, maxZ || 9)); v.ins = ins; v.S = { x: S.x, y: S.y }; return v;
+  }
+  /* هل المنطقة المرئية في الكاميرا دي (بعد حواف الأدوات) بتحتوي الحدود دي؟ */
+  function mpCamHas(v, b, mg) {
+    var map = MP.map, z = v.zoom, ins = v.ins, aw = v.S.x - ins.l - ins.r, ah = v.S.y - ins.t - ins.b, c = map.project(v.center, z), ax = c.x - (ins.r - ins.l) / 2, ay = c.y - (ins.b - ins.t) / 2;
+    var sw = map.project(b.getSouthWest(), z), ne = map.project(b.getNorthEast(), z), mx = aw * (mg || 0), my = ah * (mg || 0);
+    return sw.x >= ax - aw / 2 + mx && ne.x <= ax + aw / 2 - mx && ne.y >= ay - ah / 2 + my && sw.y <= ay + ah / 2 - my;
+  }
+  function mpCamKey() {
+    var s = MP.map.getSize(); return JSON.stringify([MS.period, MS.from, MS.to, MS.contractor, MS.crop, MS.veh, MS.area, MS.plate, MS.pinOnly, MS.pins, MS.day ? 'day' : MS.mode, MS.win, (D.trips || []).length, D.today, s.x, s.y]);
+  }
+  /* الخطة: إطار لكل يوم نشاط، كدالة ثابتة للبيانات والفلاتر وحجم الخريطة (مش للتاريخ اللي مرّ). بتتحسب مرة وبتتخزّن */
+  function mpCamBuild() {
+    var map = MP.map, rec = [], F = {}; Object.keys(MS).forEach(function (k) { F[k] = MS[k]; }); F.rec = rec; F.cur = null; F.day = null; F.group = 'place'; F.live = false; F.acts = false; F.place = '';
+    var M = mpCompute(F), days = M.days.map(function (x) { return x.d; }), di = {}, cnt = days.map(function () { return {}; }); days.forEach(function (d, i) { di[d] = i; });
+    rec.forEach(function (r) { var i = di[r.d]; if (i == null) return; cnt[i][r.ak] = (cnt[i][r.ak] || 0) + 1; cnt[i][r.bk] = (cnt[i][r.bk] || 0) + 1; });
+    var pts = [], used = M.nodes.filter(function (n) { return n.pt && n.n > 0; }); (used.length ? used : M.nodes.filter(function (n) { return n.pt; })).forEach(function (n) { pts.push([n.pt.lat, n.pt.lng]); });
+    var pl = { key: mpCamKey(), days: days, di: di, kf: [], ov: null, t1: M.t1 }; if (!pts.length) return pl;
+    pl.ov = mpCamView(L.latLngBounds(pts), 9);
+    var mode = MS.day ? 'day' : MS.mode, W = Math.max(1, +MS.win || 7), cur = pl.ov, last = -9, i, j;
+    for (i = 0; i < days.length; i++) {
+      if (i === 0) { pl.kf.push(cur); continue; }
+      var lo = mode === 'day' ? i : mode === 'win' ? Math.max(0, i - W + 1) : Math.max(0, i - 2), hi = mode === 'cum' ? Math.min(days.length - 1, i + 1) : i, w = {}, tot = 0;
+      for (j = lo; j <= hi; j++) Object.keys(cnt[j]).forEach(function (k) { w[k] = (w[k] || 0) + cnt[j][k]; tot += cnt[j][k]; });
+      var ks = Object.keys(w).filter(function (k) { return M.byName[k] && M.byName[k].pt; }).sort(function (a, b) { return w[b] - w[a]; }), acc = 0, pick = [];
+      for (j = 0; j < ks.length; j++) { pick.push(ks[j]); acc += w[ks[j]]; if (acc >= .9 * tot && pick.length >= 2) break; }
+      if (!pick.length) { pl.kf.push(cur); continue; }
+      var b = L.latLngBounds(pick.map(function (k) { return [M.byName[k].pt.lat, M.byName[k].pt.lng]; })), tv = mpCamView(b, 9), has = mpCamHas(cur, b, .06), dz = tv.zoom - cur.zoom;
+      var keep = has && dz < 1.0 || (i - last < 2 && mpCamHas(cur, b, 0));
+      if (!keep) { cur = tv; last = i; }
+      pl.kf.push(cur);
+    }
+    MPCAM.builds++; return pl;
+  }
+  function mpCamPlan() { var k = mpCamKey(); if (!MPCAM.plan || MPCAM.key !== k) { MPCAM.plan = mpCamBuild(); MPCAM.key = k; } return MPCAM.plan; }
+  function mpCamFor(pl) {
+    if (!pl || !pl.ov) return null; if (MS.day) { var i0 = pl.di[MS.day]; return i0 == null ? null : pl.kf[i0]; }
+    if (MS.cur == null) return pl.ov; if (pl.t1 != null && MS.cur >= pl.t1) return pl.ov;
+    var d = mpFmtTs(MS.cur).slice(0, 10), lo = 0, hi = pl.days.length - 1, r = -1; while (lo <= hi) { var md = (lo + hi) >> 1; if (pl.days[md] <= d) { r = md; lo = md + 1; } else hi = md - 1; }
+    return pl.kf[Math.max(0, r)] || pl.ov;
+  }
+  function mpCamNear(v) { var map = MP.map, c = map.getCenter(), a = map.project(c, v.zoom), b = map.project(v.center, v.zoom); return Math.abs(map.getZoom() - v.zoom) < .05 && Math.abs(a.x - b.x) < 3 && Math.abs(a.y - b.y) < 3; }
+  function mpCamGo(v, why) {
+    var map = MP.map, reduce = mpReduced(), c = map.getCenter(), dz = Math.abs(map.getZoom() - v.zoom), a = map.project(c, v.zoom), b = map.project(v.center, v.zoom), pan = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)), S = map.getSize();
+    var dur = Math.max(.7, Math.min(2.0, .7 + .28 * dz + .5 * Math.min(1, pan / Math.max(1, S.x)))); if ((+MS.speed || 1) >= 8) dur *= .75;
+    MPCAM.prog = true; MPCAM.flights++; MPCAM.dur = dur; MPCAM.why = why;
+    var done = function () { MPCAM.prog = false; }; map.once('moveend', done); clearTimeout(MPCAM.pt); MPCAM.pt = setTimeout(done, dur * 1000 + 700);
+    try { if (reduce) map.setView(v.center, v.zoom, { animate: false }); else map.flyTo(v.center, v.zoom, { duration: dur, easeLinearity: .22 }); } catch (e) { MPCAM.prog = false; }
+  }
+  /* مزامنة الكاميرا مع المؤشر الزمني: بتتنادى بس عند حدث زمني (تشغيل/خطوة/سحب/يوم) — الإيقاف المؤقت ما بيحرّكش حاجة */
+  function mpCamSync(why) {
+    if (!MP.map || !MS.L.cam || MPCAM.manual || !MP.model) return;
+    var pl = mpCamPlan(), v = mpCamFor(pl); if (!v) return;
+    if (MS.cur == null && !MS.day && !MPCAM.goal) return;
+    if (MPCAM.goal && MPCAM.goal.center.lat === v.center.lat && MPCAM.goal.center.lng === v.center.lng && MPCAM.goal.zoom === v.zoom) return;
+    MPCAM.goal = v; if (mpCamNear(v)) return; mpCamGo(v, why || '');
+  }
+  function mpCamSyncSoon() { clearTimeout(MPCAM.st); MPCAM.st = setTimeout(function () { MPCAM.st = 0; mpCamSync('scrub'); }, 170); }
+  function mpCamManual() { if (MPCAM.manual) return; MPCAM.manual = true; mpCamUi(); }
+  function mpCamResume() { MPCAM.manual = false; MPCAM.goal = null; mpCamUi(); mpCamSync('resume'); }
+  function mpCamUi() {
+    var b = document.querySelector('[data-mp="cam"]'); if (b) b.setAttribute('aria-pressed', !!MS.L.cam);
+    var c = document.getElementById('mpCamChip'); if (c) c.hidden = !(MS.L.cam && MPCAM.manual && (MS.playing || MS.cur != null || MS.day));
+  }
+  /* أي حركة للخريطة مش جاية من الكاميرا نفسها أو من «ملاءمة» النظام = تحكّم يدوي → الكاميرا التلقائية بتقف (ومفيش صراع) */
+  function mpCamBind(map) {
+    map.on('movestart', function () { if (!MPCAM.prog && !MPCAM.sys) mpCamManual(); });
+  }
+  function mpSysFit(fn) { MPCAM.sys = true; try { fn(); } finally { var m = MP.map, d = function () { MPCAM.sys = false; }; if (m) m.once('moveend', d); setTimeout(d, 900); } }
 
     /* ======================================================================
      محرّك الصوت (مؤثرات + موسيقى متولّدة) — Web Audio فقط، بدون ملفات صوت ولا مكتبات خارجية
@@ -10057,15 +10324,15 @@ var RC = (function () {
     try { MPSFX.ctx = new AC(); MPSFX.bus = sfxBuild(MPSFX.ctx, .8); if (MPSFX.ctx.state === 'suspended') MPSFX.ctx.resume(); } catch (e) { MPSFX.ctx = null; }
     return MPSFX.ctx;
   };
-  MPSFX.live = function (kind, a, v) {   /* kind: tick | ping | route | mile | ui | up | down */
-    if (!MPSFX.on) return; var ctx = MPSFX.ensure(); if (!ctx) return; var t = ctx.currentTime + .005, B = MPSFX.bus, i = a || 0; v = v == null ? 1 : v;
-    if (kind === 'tick') sfxTick(ctx, B.sfx, t, sfxHz(SFXPENT[i % SFXPENT.length]), .09 * v);
-    else if (kind === 'ping') sfxPing(ctx, B.sfx, t, sfxHz(SFXPENT[i % SFXPENT.length] + 12), .11 * v);
-    else if (kind === 'route') sfxWhoosh(ctx, B.sfx, t, .45, .09, true);
-    else if (kind === 'mile') { sfxBell(ctx, B.sfx, t, sfxHz(81), .28); sfxBell(ctx, B.sfx, t + .12, sfxHz(88), .2); }
-    else if (kind === 'up') { sfxPluck(ctx, B.sfx, t, sfxHz(76), .16, .16, 'triangle'); sfxPluck(ctx, B.sfx, t + .07, sfxHz(83), .14, .2, 'triangle'); }
-    else if (kind === 'down') { sfxPluck(ctx, B.sfx, t, sfxHz(76), .14, .14, 'triangle'); sfxPluck(ctx, B.sfx, t + .07, sfxHz(69), .12, .18, 'triangle'); }
-    else sfxPluck(ctx, B.sfx, t, sfxHz(88), .1, .08, 'triangle');
+  /* نغمة ناعمة للخريطة الحية: جيب + أوكتاف خافت + فلتر منخفض، هجوم بطيء نسبيًا — مفيش نقر ولا حدّة */
+  function sfxSoft(ctx, o, t, f, v, len) {
+    var g = sfxEnv(ctx, t, .014, len, v), lp = sfxFilt(ctx, 'lowpass', 3200, .5), a = sfxOsc(ctx, 'sine', f, t, len + .1), b = sfxOsc(ctx, 'sine', f * 2, t, len + .1), gb = ctx.createGain(); gb.gain.value = .22;
+    a.connect(lp); b.connect(gb); gb.connect(lp); lp.connect(g); g.connect(o);
+  }
+  var SFXLIVE = { select: [[76, 0, .07, .15]], ui: [[84, 0, .04, .08]], expand: [[72, 0, .06, .16], [79, .07, .06, .2]], collapse: [[79, 0, .05, .14], [72, .07, .05, .18]], confirm: [[76, 0, .065, .16], [83, .09, .065, .26]], done: [[72, 0, .06, .3], [76, .1, .06, .3], [79, .2, .06, .42]] };
+  MPSFX.live = function (kind) {   /* الخريطة الحية: select | expand | collapse | confirm | done | ui — مفيش صوت للتشغيل/الإيقاف ولا للرحلات */
+    if (!MPSFX.on) return; var seq = SFXLIVE[kind]; if (!seq) return; var ctx = MPSFX.ensure(); if (!ctx) return; var t = ctx.currentTime + .005, B = MPSFX.bus;
+    seq.forEach(function (n) { sfxSoft(ctx, B.sfx, t + n[1], sfxHz(n[0]), n[2], n[3]); });
   };
   MPSFX.play = function (buf, offset, vol) {   /* تشغيل AudioBuffer جاهز (معاينة الفيديو بالصوت) */
     MPSFX.stop(); var ctx = MPSFX.ensure(); if (!ctx || !buf) return false; var s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = vol == null ? 1 : vol; s.buffer = buf; s.connect(g); g.connect(ctx.destination);
