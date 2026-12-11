@@ -1301,7 +1301,7 @@ body.mp-nofs{overflow:hidden}
 @keyframes mpMile{0%{opacity:0;transform:translate(-50%,-8px)}14%{opacity:1;transform:translate(-50%,0)}84%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mp-pulse i,.mp-mile,.mp-pin.fo,.mp-pin.fi,.mp-run,.mp-kp .kpi b.flash{animation:none}.mp-pulse{display:none}.mp-mile{opacity:1}#p-map .abtn,#p-map .btn,.mp-li,.mp-ic>div,.mp-lb,.mp-ld,.mp-pin{transition:none}}
 /* ---- تصدير فيديو الخريطة ---- */
-.mpv-ov{z-index:70}.mpv-dlg{width:min(1180px,100%);padding:16px 18px}
+.ov.mpv-ov{z-index:3000}.mpv-dlg{width:min(1180px,100%);padding:16px 18px}
 .mpv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mpv-grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:16px;align-items:start}
 .mpv-sec{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 12px 12px;min-width:0}
@@ -9557,6 +9557,7 @@ var RC = (function () {
   function mpHelpHtml() { return MS.help ? '<div class="mp-hp"><div class="mp-hh"><b>⌨ اختصارات الكيبورد</b><button class="abtn sm" data-mp="help" aria-label="إغلاق">✕</button></div><div class="mp-hg">' + MPKEYS.map(function (k) { return '<div><kbd>' + k[0] + '</kbd><span>' + k[1] + '</span></div>'; }).join('') + '</div><div class="sub" style="margin:6px 0 0;font-size:.72rem">شغّالة بأي لغة كيبورد.</div></div>' : ''; }
   function mpKey(e) {
     var p = document.getElementById('p-map'); if (!p || p.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (window.MPV && window.MPV.open) return;   /* نافذة تصدير الفيديو مفتوحة: اختصارات الخريطة (مسافة/V/N…) متشتغلش من ورا النافذة */
     var tg = e.target, tn = tg && tg.tagName; if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (tg && tg.isContentEditable)) return;
     var c = e.code, did = true;
     if (c === 'KeyF') { MP.refit = true; mpRender(); }
@@ -9746,7 +9747,7 @@ var RC = (function () {
     p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.mp === 'geoq') { e.preventDefault(); mpGeocode(e.target.value); } });
     window.addEventListener('afterprint', function () { document.body.classList.remove('mp-print'); if (MP.map) MP.map.invalidateSize(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || (window.MPV && window.MPV.open)) return;   /* Esc وقت نافذة الفيديو بيقفل النافذة بس، مش الخريطة الكاملة */
       if (MP.spider) { mpSpCollapse(); return; }
       if (MS.pick) { MS.pick = null; MP.map.getContainer().style.cursor = ''; mpRender(); return; }
       if (MS.full) { MS.full = false; p.classList.remove('mp-full'); document.body.classList.remove('mp-nofs'); setTimeout(function () { MP.map && MP.map.invalidateSize(); }, 60); }
@@ -10297,7 +10298,7 @@ var RC = (function () {
       if (e.type === 'tick') { var s = Math.floor(t); sec[s] = (sec[s] || 0) + 1; if (sec[s] > 22) return; per[k] = (per[k] || 0) + 1; if (per[k] > 3) return; sfxQ(B, t, sfxTick, [ctx, S, t, sfxHz(SFXPENT[e.i % SFXPENT.length]), .1 * (e.v || 1)]); }
       else if (e.type === 'ping') { var s2 = Math.floor(t * 2); sec['p' + s2] = (sec['p' + s2] || 0) + 1; if (sec['p' + s2] > 3) return; sfxQ(B, t, sfxPing, [ctx, S, t, sfxHz(SFXPENT[e.i % SFXPENT.length] + 12), .12 * (e.v || 1)]); }
       else if (e.type === 'route') sfxQ(B, t, sfxWhoosh, [ctx, S, t, .55, .1, true]);
-      else if (e.type === 'mile') { sfxQ(B, t, sfxBell, [ctx, S, t, sfxHz(81), .3]); sfxQ(B, t + .12, sfxBell, [ctx, S, t + .12, sfxHz(88), .22]); sfxQ(B, t - .02, sfxWhoosh, [ctx, S, t - .02, .35, .08, true]); }
+      else if (e.type === 'mile') sfxQ(B, t, sfxBell, [ctx, S, t, sfxHz(81), .16]);   /* إنجاز: جرس واحد هادي (الشارة بصريًا محايدة بقت، من غير ووش ولا جرس تاني) */
       else if (e.type === 'intro') { sfxQ(B, t + .15, sfxWhoosh, [ctx, S, t + .15, .6, .2, true]); var rs = Math.max(0, e.at - 1.0); sfxQ(B, rs, sfxRiser, [ctx, S, rs, Math.max(.3, e.at - rs), .32]); sfxQ(B, e.at, sfxHit, [ctx, S, e.at, .9]); }
       else if (e.type === 'outro') { sfxQ(B, t, sfxHit, [ctx, S, t, .7]); sfxQ(B, t + .25, sfxFanfare, [ctx, S, t + .25, .3]); }
       else if (e.type === 'count') { sfxQ(B, t, sfxTick, [ctx, S, t, sfxHz(SFXPENT[e.i % SFXPENT.length] + 12), .05]); }
@@ -10484,7 +10485,7 @@ var RC = (function () {
   /* الكاميرا: إطار الخريطة بيتحدد من حدود الأماكن النشطة (مع نظرة للأمام ثانية ونص وتنعيم)، أو ثابت على كل الأماكن */
   function mpvPad(cfg, W, H) {
     var pt = W / H < 1.2, rl = (cfg.legend && !pt ? .17 * W : 0), rr = (cfg.kpi && !pt ? .24 * W : 0), k = mpvK(W, H);
-    return { l: .06 * W + rl, r: .06 * W + rr, t: pt ? 145 * k : .17 * H, b: pt ? (100 + (cfg.kpi ? 75 : 0) + (cfg.legend ? 80 : 0) + 50) * k : .24 * H };
+    return { l: .06 * W + rl, r: .06 * W + rr, t: pt ? 145 * k : .17 * H, b: pt ? (100 + (cfg.kpi ? 75 : 0) + (cfg.legend ? 100 : 0) + 50) * k : .24 * H };
   }
   function mpvMk(W, H, pad, S, bcx, bcy) {
     var aw = W - pad.l - pad.r, ah = H - pad.t - pad.b, v = { W: W, H: H, S: S, z: Math.log(S / 256) / Math.LN2, bcx: bcx, bcy: bcy, sx: pad.l + aw / 2, sy: pad.t + ah / 2 };
@@ -10581,10 +10582,127 @@ var RC = (function () {
     c.fillStyle = o.col || MPVC.fg; c.fillText(s, x, y);
   }
   function mpvRR(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  function mpvPanel(c, x, y, w, h, k) { mpvRR(c, x, y, w, h, 14 * k); c.fillStyle = MPVC.panel; c.fill(); c.lineWidth = Math.max(1, k); c.strokeStyle = MPVC.line; c.stroke(); }
+  function mpvPanel(c, x, y, w, h, k) { if (MPV.dbg) MPV.dbg.push([x, y, w, h]); mpvRR(c, x, y, w, h, 14 * k); c.fillStyle = MPVC.panel; c.fill(); c.lineWidth = Math.max(1, k); c.strokeStyle = MPVC.line; c.stroke(); }
   function mpvFit(c, s, maxW) { if (c.measureText(s).width <= maxW) return s; while (s.length > 1 && c.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; }
   function mpvCnt(n) { return n > 999 ? Math.round(n / 100) / 10 + 'k' : String(Math.round(n)); }
 
+  /* ---------- دبابيس الفيديو بنفس منظومة الخريطة (map_premium.js): تدرّج + حد أبيض + أيقونة النوع (نفس مسارات MPGL) + ظل، بلا أرقام جوّاها ---------- */
+  var MPVGP = {};
+  function mpvGlyphPath(kind) { var d = MPGL[kind] || MPGL.other; return MPVGP[d] || (MPVGP[d] = new Path2D(d)); }
+  function mpvHex(h) { var n = parseInt(String(h).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mpvMix(h, t, al) { var a = mpvHex(h).map(function (v) { return Math.round(v + (255 - v) * t); }); return al == null ? 'rgb(' + a.join(',') + ')' : 'rgba(' + a.join(',') + ',' + al + ')'; }
+  function mpvRgba(h, al) { var a = mpvHex(h); return 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + al + ')'; }
+  /* o: {kind, glyph, idle, approx, ring (فقاعة تجميع), text (عدد داخل الفقاعة), flat (بدون ظل: الدليل), force (أيقونة حتى لو صغير)} */
+  function mpvPin(c, x, y, r, col, o, k) {
+    c.save(); var bw = 1.5 * k;
+    if (o.ring) { c.beginPath(); c.arc(x, y, r + 4 * k, 0, 7); c.fillStyle = mpvRgba(col, .22); c.fill(); }
+    if (!o.flat) { c.shadowColor = 'rgba(0,0,0,.42)'; c.shadowBlur = 9 * k; c.shadowOffsetY = 3 * k; }
+    c.beginPath(); c.arc(x, y, r, 0, 7);
+    if (o.idle) c.fillStyle = 'rgba(255,255,255,.88)';
+    else { var g = c.createRadialGradient(x - .36 * r, y - .48 * r, 0, x - .36 * r, y - .48 * r, 1.29 * r); g.addColorStop(0, mpvMix(col, .3)); g.addColorStop(1, col); c.fillStyle = g; }
+    c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.beginPath(); c.arc(x, y, r - bw / 2, 0, 7); c.lineWidth = bw; c.strokeStyle = o.idle ? col : 'rgba(255,255,255,.94)'; if (o.approx) c.setLineDash([3 * k, 2.4 * k]); c.stroke(); c.setLineDash([]);
+    if (o.approx) { c.beginPath(); c.arc(x, y, r + 2.75 * k, 0, 7); c.lineWidth = 1.5 * k; c.strokeStyle = col; c.setLineDash([3 * k, 2.4 * k]); c.stroke(); c.setLineDash([]); }
+    if (o.glyph && (o.force || r * 2 >= 18 * k)) { var gs = r * 2 * .54; c.translate(x - gs / 2, y - gs / 2); c.scale(gs / 24, gs / 24); c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = o.idle ? col : '#fff'; c.stroke(mpvGlyphPath(o.kind)); }
+    c.restore();
+    if (o.text) mpvTx(c, o.text, x, y + .5 * k, { size: 13 * k, w: 700, al: 'center', bl: 'middle', dir: 'ltr', col: '#fff' });
+  }
+  /* شارة «+N» على القائد في مجموعة الأماكن المتراكبة (نفس .mp-gp في الخريطة) */
+  function mpvBadgeBox(c, x, y, r, txt, k) {
+    c.font = '700 ' + Math.round(10 * k) + 'px ' + MPV.ff; c.direction = 'ltr'; var w = Math.max(17 * k, c.measureText(txt).width + 8 * k), h = 16 * k; return [x - r - 5 * k, y + r + 5 * k - h, w, h];
+  }
+  function mpvBadge(c, x, y, r, txt, col, k) {
+    var b = mpvBadgeBox(c, x, y, r, txt, k); c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 3 * k; c.shadowOffsetY = 1 * k; mpvRR(c, b[0], b[1], b[2], b[3], b[3] / 2); c.fillStyle = '#1b1436'; c.fill();
+    c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.lineWidth = 1.5 * k; c.strokeStyle = col; c.stroke(); c.restore();
+    mpvTx(c, txt, b[0] + b[2] / 2, b[1] + b[3] / 2 + .5 * k, { size: 10 * k, w: 700, al: 'center', bl: 'middle', dir: 'ltr', col: MPVC.fg });
+  }
+  /* ---------- الدليل: نفس رموز الخريطة (دبوس بأيقونة لكل نوع، شارة +N، موقع تقريبي) ---------- */
+  function mpvLegendItems(P) {
+    var ent = Object.keys(P.kinds).map(function (kk) { var d = MPKIND[kk] || MPKIND.other; return { t: d[0], c: d[1], s: 'pin', kind: kk }; });
+    ent.push({ t: 'مسار نقل (السُمك = الحجم)', c: MPVC.acc, s: 'line' }, { t: 'في الطريق (من الأوقات المسجّلة)', c: MPVC.hot, s: 'dash' }, { t: 'حركة حديثة', c: 'rgba(245,158,11,.5)', s: 'dot' });
+    ent.push({ t: 'أماكن متداخلة', c: MPVC.acc, s: 'badge' });
+    if (P.used.some(function (n) { return n.rec && n.rec.geoQ === 'approx'; })) ent.push({ t: 'موقع تقريبي', c: MPVC.mut, s: 'approx' });
+    return ent;
+  }
+  function mpvLegendIcon(c, e, x, y, k) {   /* (x,y) = مركز الأيقونة */
+    if (e.s === 'pin') mpvPin(c, x, y, 8 * k, e.c, { kind: e.kind, glyph: true, force: true, flat: true }, k);
+    else if (e.s === 'dot') { c.beginPath(); c.arc(x, y, 5.5 * k, 0, 7); c.fillStyle = e.c; c.fill(); }
+    else if (e.s === 'badge') { mpvRR(c, x - 10 * k, y - 7 * k, 20 * k, 14 * k, 7 * k); c.fillStyle = '#1b1436'; c.fill(); c.lineWidth = 1.3 * k; c.strokeStyle = e.c; c.stroke(); mpvTx(c, '+', x, y + .5 * k, { size: 10 * k, w: 700, al: 'center', bl: 'middle', dir: 'ltr', col: MPVC.fg }); }
+    else if (e.s === 'approx') { c.save(); c.setLineDash([3 * k, 2.4 * k]); c.lineWidth = 1.5 * k; c.strokeStyle = e.c; c.beginPath(); c.arc(x, y, 6 * k, 0, 7); c.stroke(); c.restore(); }
+    else { c.save(); if (e.s === 'dash') c.setLineDash([4 * k, 4 * k]); c.lineCap = 'round'; c.lineWidth = 3 * k; c.strokeStyle = e.c; c.beginPath(); c.moveTo(x + 8 * k, y); c.lineTo(x - 8 * k, y); c.stroke(); c.restore(); }
+  }
+  /* صفوف الدليل الأفقية للعمودي/المربع (نفس الحساب للرسم ولحجز المكان) */
+  function mpvLegendRows(c, ent, W, k, m) {
+    var fs = 12 * k, x0 = W - m - 14 * k, xl = m + 14 * k, rows = [[]], xr = x0; c.font = '500 ' + Math.round(fs) + 'px ' + MPV.ff; c.direction = 'rtl';
+    ent.forEach(function (e) { var tw = c.measureText(e.t).width, ew = 26 * k + tw + 16 * k; if (xr - ew < xl && rows[rows.length - 1].length) { rows.push([]); xr = x0; } rows[rows.length - 1].push({ e: e, x: xr, tw: tw }); xr -= ew; });
+    return rows;
+  }
+  /* ---------- مستطيلات اللوحات اللي مينفعش الأسماء تتحط تحتها (نفس هندسة mpvOverlays) + حدود الأسماء ---------- */
+  function mpvBoxes(c, st, M, W, H, k, m, fx) {
+    var P = st.P, cfg = P.cfg, M0 = P.M0, day = cfg.mode === 'day', portrait = W / H < 1.2, tlH = 46 * k, tlY = H - tlH - 12 * k, topY = m, u = [], bs = 42 * k;
+    var tw = function (s, size, wt) { c.font = (wt || 600) + ' ' + Math.round(size) + 'px ' + MPV.ff; c.direction = 'ltr'; return c.measureText(s).width; };
+    if (cfg.brand) { var bx = W - m - bs, bw = Math.max(tw('DALTEX', 22 * k, 800), tw('إدارة النقل · خريطة الحركة', 12 * k, 500)), x0 = bx - 10 * k - bw - 4 * k; u.push([x0, m - 2 * k, W - m - x0 + 2 * k, bs + 4 * k]); topY += bs + 12 * k; }
+    if (cfg.clock) u.push([m - 4 * k, m - 4 * k, Math.max(tw('0000-00-00', 36 * k, 800), 150 * k) + 12 * k, 96 * k]);
+    if (cfg.kpi) {
+      var n = M.cost > 0 ? 6 : 5;
+      if (portrait) u.push([m, tlY - 150 * k, W - 2 * m, 56 * k]);
+      else { var pw = 296 * k, top = mpvBoard(M, cfg.board, 5), rows = Math.ceil(n / 2), ph = 40 * k + rows * 58 * k + (top.length ? 26 * k + top.length * 27 * k : 0) + 10 * k; u.push([W - m - pw, topY, pw, ph]); }
+    }
+    if (cfg.counters) {
+      var cy = tlY - 44 * k, nw = tw(mpFmt(M.nTrips), 44 * k, 800), rw = Math.max(tw('رحلة' + (day ? '' : ' / ' + mpFmt(M0.nTrips)), 14 * k, 600), tw(mpFmt(M.tons) + ' طن', 16 * k, 700)), cx1 = W / 2 + 18 * k - nw - 6 * k, cx2 = W / 2 + 26 * k + rw + 6 * k;
+      u.push([cx1, cy - 42 * k, cx2 - cx1, 66 * k]);
+    }
+    if (cfg.legend) {
+      var ent = mpvLegendItems(P);
+      if (portrait) { var rr = mpvLegendRows(c, ent, W, k, m), lph = rr.length * 22 * k + 14 * k, by = tlY - (cfg.kpi ? 150 * k + 10 * k : 78 * k); u.push([m, by - lph, W - 2 * m, lph]); }
+      else { var lh = 30 * k + ent.length * 20 * k; u.push([m, tlY - lh - 8 * k, 244 * k, lh]); }
+    }
+    if (fx) { var bb = mpvBannerBox(c, st, W, H, k); if (bb) u.push([bb.x - 4 * k, bb.y - 4 * k, bb.w + 8 * k, bb.h + 8 * k]); }
+    u.push([0, tlY - 22 * k, W, H - tlY + 22 * k]);   /* ملاحظة الأمانة + الحقوق + الشريط الزمني */
+    return { u: u, b: { l: m, t: m, r: W - m, b: tlY - 22 * k } };
+  }
+  /* ---------- أسماء الأماكن (نسخة الفيديو من محرك أسماء الخريطة mpLbLayout) ----------
+     الأعلى قيمة أولًا · 8 اتجاهات حوالين الدبوس · وبعدين «كاليت» بخط ربط · بتتجنّب الدبابيس وشارات +N واللوحات وحواف الإطار.
+     الأسماء اللي ظهرت في الإطار اللي قبله (لما التصدير متتابع) بتاخد أولوية ومكانها (ثبات)، والجديد بيظهر بتلاشي قصير. القائد بس هو اللي ليه اسم في مجموعة المتراكب */
+  function mpvLabels(c, st, lbls, draws, M, W, H, k, m, fx) {
+    var P = st.P, bx = mpvBoxes(c, st, M, W, H, k, m, fx), fs = 13 * k, h = Math.round(fs * 1.45), pd = 7 * k, g = 3 * k, CELL = 56 * k, rects = [], grid = {}, pad = 1.5 * k, shown = 0, out = {}, info = [], lbFont = '600 ' + Math.round(fs) + 'px ' + MPV.ff;
+    var prev = !st.still && st.lb && st.lb.i === st.i - 1 ? st.lb.set : null, fade = Math.max(3, Math.round(.25 * P.fps));
+    function add(x, y, w, hh, owner) { var id = rects.length; rects.push([x, y, w, hh, owner]); for (var a = Math.floor(x / CELL); a <= Math.floor((x + w) / CELL); a++) for (var b = Math.floor(y / CELL); b <= Math.floor((y + hh) / CELL); b++) { var kk = a + ',' + b; (grid[kk] = grid[kk] || []).push(id); } }
+    function hit(x, y, w, hh, owner) {
+      var seen = {};
+      for (var a = Math.floor((x - pad) / CELL); a <= Math.floor((x + w + pad) / CELL); a++) for (var b = Math.floor((y - pad) / CELL); b <= Math.floor((y + hh + pad) / CELL); b++) {
+        var cc = grid[a + ',' + b]; if (!cc) continue;
+        for (var j = 0; j < cc.length; j++) { var id = cc[j]; if (seen[id]) continue; seen[id] = 1; var r = rects[id]; if (r[4] === owner) continue; if (!(x + w + pad <= r[0] || x - pad >= r[0] + r[2] || y + hh + pad <= r[1] || y - pad >= r[1] + r[3])) return true; }
+      }
+      return false;
+    }
+    function inb(x, y, w, hh) { return x >= bx.b.l && y >= bx.b.t && x + w <= bx.b.r && y + hh <= bx.b.b; }
+    bx.u.forEach(function (u) { add(u[0], u[1], u[2], u[3], -2); });
+    lbls.forEach(function (d, ix) { d.oid = ix; });
+    draws.forEach(function (d) { add(d.x - d.r - 1, d.y - d.r - 1, 2 * d.r + 2, 2 * d.r + 2, d.oid != null ? d.oid : -2); if (d.lead) { var bb = mpvBadgeBox(c, d.x, d.y, d.r, '+' + (d.og.length - 1), k); add(bb[0], bb[1], bb[2], bb[3], -2); } });
+    var order = lbls.map(function (d) { return { d: d, pri: (d.v || 0) + (prev && prev[d.n.name] ? 1e12 : 0) }; }).sort(function (a, b) { return b.pri - a.pri || (a.d.n.name < b.d.n.name ? -1 : a.d.n.name > b.d.n.name ? 1 : 0); });
+    order.forEach(function (o) {
+      if (shown >= 60) return; var d = o.d, nm = d.n.name, pv = prev && prev[nm], ks = MPCAND.slice(), got = null, q, pos, s, w;
+      c.font = lbFont; c.direction = 'rtl'; s = mpvFit(c, nm, 150 * k); w = Math.ceil(c.measureText(s).width) + 2 * pd;
+      if (pv && ks.indexOf(pv.k) > 0) { ks.splice(ks.indexOf(pv.k), 1); ks.unshift(pv.k); }
+      for (q = 0; q < ks.length && !got; q++) { pos = mpCandPos(ks[q], d.x, d.y, d.r, w, h, g); if (inb(pos[0], pos[1], w, h) && !hit(pos[0], pos[1], w, h, d.oid)) got = { k: ks[q], x: pos[0], y: pos[1], lead: null }; }
+      if (!got) {   /* مفيش مكان قريب فاضي → «كاليت» بعيد شوية بخط ربط */
+        var ds = [16 * k, 34 * k, 56 * k], di, ai;
+        outer: for (di = 0; di < ds.length; di++) for (ai = 0; ai < MPANG.length; ai++) {
+          var an = MPANG[ai] * Math.PI / 180, ca = Math.cos(an), sa = Math.sin(an), D = d.r + ds[di], x = d.x + ca * D - w / 2 + ca * w / 2, y = d.y + sa * D - h / 2 + sa * h / 2;
+          if (inb(x, y, w, h) && !hit(x, y, w, h, d.oid)) { got = { k: 'C' + MPANG[ai] + ':' + di, x: x, y: y, lead: [d.x + ca * d.r, d.y + sa * d.r, Math.max(x, Math.min(x + w, d.x)), Math.max(y, Math.min(y + h, d.y))] }; break outer; }
+        }
+      }
+      if (!got) return;
+      add(got.x, got.y, w, h, -1); shown++; var a = prev ? Math.min(1, (pv ? pv.a : 0) + 1 / fade) : 1; out[nm] = { k: got.k, a: a }; info.push({ name: nm, x: got.x, y: got.y, w: w, h: h, lead: got.lead, a: a });
+      c.save(); c.globalAlpha = a;
+      if (got.lead) { c.beginPath(); c.moveTo(got.lead[0], got.lead[1]); c.lineTo(got.lead[2], got.lead[3]); c.lineWidth = Math.max(1, k); c.strokeStyle = 'rgba(235,230,255,.7)'; c.stroke(); }
+      c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = 4 * k; c.shadowOffsetY = 1 * k; mpvRR(c, got.x, got.y, w, h, h / 2); c.fillStyle = 'rgba(255,255,255,.94)'; c.fill();
+      c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.lineWidth = Math.max(1, k); c.strokeStyle = 'rgba(0,0,0,.12)'; c.stroke();
+      mpvTx(c, s, got.x + w / 2, got.y + h / 2 + .5 * k, { size: fs, w: 600, al: 'center', bl: 'middle', col: '#1b1f24' }); c.restore();
+    });
+    st.lbInfo = info; if (!st.still) st.lb = { i: st.i, set: out };
+  }
   /* ---------- حركة وتأثيرات + لوحة الصدارة + الاستنتاجات الذكية ---------- */
   function mpvClamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
   function mpvEase(t) { t = mpvClamp(t); return 1 - Math.pow(1 - t, 3); }
@@ -10609,17 +10727,16 @@ var RC = (function () {
     ins.avg = ins.days ? M0.nTrips / ins.days : 0; ins.span = M0.t0 != null ? Math.round((M0.t1 - M0.t0) / 864e5) : 0; return (P.ins = ins);
   }
   function mpvTxF(c, s, x, y, maxW, o) { c.font = (o.w || 600) + ' ' + Math.round(o.size) + 'px ' + MPV.ff; c.direction = o.dir || 'rtl'; mpvTx(c, mpvFit(c, String(s), maxW), x, y, o); }
-  /* شريط إنجاز (500 رحلة…) + قصاصات ملوّنة صغيرة، حتمي من رقم الإطار */
+  /* شارة إنجاز محايدة (زي إشعار الخريطة: «N رحلة») — بلا نجمة ولا تدرّج ولا قصاصات. المستطيل بيتحسب في دالة واحدة للرسم ولتجنّب الأسماء */
+  function mpvMile(st) { var P = st.P, E = P.scan, i = st.i, L = Math.round(2.4 * P.fps); if (!E || !E.mile) return null; for (var q = E.mile.length - 1; q >= 0; q--) if (E.mile[q].i <= i && i < E.mile[q].i + L) return { ms: E.mile[q], t: (i - E.mile[q].i) / L }; return null; }
+  function mpvBannerBox(c, st, W, H, k) {
+    var mi = mpvMile(st); if (!mi) return null; c.font = '700 ' + Math.round(22 * k) + 'px ' + MPV.ff; c.direction = 'rtl';
+    var txt = mpFmt(mi.ms.n) + ' رحلة', bw = c.measureText(txt).width + 52 * k; return { txt: txt, t: mi.t, x: W / 2 - bw / 2, y: (W / H < 1.2 ? 100 : 18) * k, w: bw, h: 38 * k };
+  }
   function mpvBanner(c, st, W, H, k) {
-    var P = st.P, E = P.scan, i = st.i, L = Math.round(2.4 * P.fps), ms = null, q; if (!E || !E.mile) return;
-    for (q = E.mile.length - 1; q >= 0; q--) if (E.mile[q].i <= i && i < E.mile[q].i + L) { ms = E.mile[q]; break; }
-    if (!ms) return; var t = (i - ms.i) / L, inT = mpvBack(t / .14), outT = t > .8 ? (t - .8) / .2 : 0, sec = (i - ms.i) / P.fps, portrait = W / H < 1.2, txt = 'وصلنا ' + mpFmt(ms.n) + ' رحلة';
-    c.save(); c.font = '800 ' + Math.round(24 * k) + 'px ' + MPV.ff; c.direction = 'rtl'; var tw = c.measureText(txt).width, bw = tw + 96 * k, bh = 46 * k, bx = W / 2 - bw / 2, by = (portrait ? 100 : 18) * k - (1 - Math.min(1, inT)) * 80 * k - outT * 70 * k;
-    c.globalAlpha = 1 - outT; c.shadowColor = 'rgba(245,158,11,.55)'; c.shadowBlur = 24 * k; mpvRR(c, bx, by, bw, bh, bh / 2); var g = c.createLinearGradient(bx, by, bx + bw, by); g.addColorStop(0, '#7c3aed'); g.addColorStop(1, '#f59e0b'); c.fillStyle = g; c.fill(); c.shadowBlur = 0;
-    var sx = bx + bw - 30 * k, sy = by + bh / 2, r1 = 12 * k, r2 = 5 * k; c.beginPath(); for (q = 0; q < 10; q++) { var a = -Math.PI / 2 + q * Math.PI / 5, rr = q % 2 ? r2 : r1; c.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } c.closePath(); c.fillStyle = '#fff'; c.fill();
-    mpvTx(c, txt, bx + bw - 52 * k, by + bh / 2 + 1 * k, { size: 24 * k, w: 800, al: 'right', bl: 'middle', col: '#fff' });
-    if (sec < 1.5) { var cols = [MPVC.hot, MPVC.acc, '#ffffff', '#34d399']; for (q = 0; q < 20; q++) { var an = mpvHash(q * 3 + ms.i) * Math.PI * 2, sp = (90 + 190 * mpvHash(q * 7 + 1)) * k, px = W / 2 + Math.cos(an) * sp * sec * .75, py = by + bh / 2 + Math.sin(an) * sp * sec * .75 + 300 * k * sec * sec; c.globalAlpha = Math.max(0, 1 - sec / 1.5) * (1 - outT); c.fillStyle = cols[q % 4]; c.fillRect(px, py, 6 * k, 9 * k); } }
-    c.restore();
+    var b = mpvBannerBox(c, st, W, H, k); if (!b) return; var inT = mpvEase(b.t / .14), outT = b.t > .8 ? (b.t - .8) / .2 : 0, y = b.y - (1 - inT) * 10 * k;
+    c.save(); c.globalAlpha = inT * (1 - outT); mpvRR(c, b.x, y, b.w, b.h, b.h / 2); c.fillStyle = 'rgba(27,20,54,.92)'; c.fill(); c.lineWidth = Math.max(1, k); c.strokeStyle = MPVC.line; c.stroke();
+    mpvTx(c, b.txt, b.x + b.w / 2, y + b.h / 2 + 1 * k, { size: 22 * k, w: 700, al: 'center', bl: 'middle', col: MPVC.fg }); c.restore();
   }
   /* ---------- مقدمة وختام ---------- */
   function mpvTmp(st, idx, view) { var cams = []; cams[idx] = view; return { P: st.P, W: st.W, H: st.H, k: st.k, cams: cams, i: idx, bs: null, still: true }; }
@@ -10705,72 +10822,55 @@ var RC = (function () {
       M.acts.slice(0, 150).forEach(function (x) { if (!x.a.pt || !x.b.pt) return; c.beginPath(); for (var i = 0; i <= 20; i++) { var q = mpCurve(x.a.pt, x.b.pt, .14, i / 20), p = view.proj({ lat: q[0], lng: q[1] }); if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); } c.stroke(); });
       c.restore();
     }
-    /* الأماكن (+ تجميع ذكي ثابت: العضوية من حالة النهاية فمفيش تقافز) */
+    /* الأماكن: نفس شكل الخريطة (دبوس بتدرّج + حد أبيض + أيقونة النوع، حجم 20–36 بلا أرقام جوّاه).
+       الأماكن المتراكبة فعلًا على الشاشة (نفس mpOvGroups بتاعة الخريطة) = القائد فوق + شارة «+N»؛ والمتقاربة شوية = فقاعة بعدد (العضوية من حالة النهاية فمفيش تقافز) */
     var draws = [], lbls = [];
-    var nodeR = function (n) { return (n.n > 0 ? (16 + 26 * Math.sqrt(n.v / maxN)) : 11) * k / 2; };
-    var single = function (n) { var p = view.proj(n.pt), r = nodeR(n); draws.push({ x: p.x, y: p.y, r: r, n: n, v: n.v || 0 }); };
+    var nodeR = function (n) { return (n.n > 0 ? 20 + 16 * Math.sqrt(n.v / maxN) : 13) * k / 2; };
+    var single = function (n) { var p = view.proj(n.pt); draws.push({ x: p.x, y: p.y, r: nodeR(n), n: n, v: n.v || 0 }); };
     var act = M.nodes.filter(function (n) { return n.pt && n.n > 0; });
-    if (cfg.idle) M.nodes.forEach(function (n) { if (n.pt && !(n.n > 0)) { var p = view.proj(n.pt); draws.push({ x: p.x, y: p.y, r: 4 * k, n: n, v: -1, idle: true }); } });
+    if (cfg.idle) M.nodes.forEach(function (n) { if (n.pt && !(n.n > 0)) { var p = view.proj(n.pt); draws.push({ x: p.x, y: p.y, r: 6.5 * k, n: n, v: -1, idle: true }); } });
     if (cfg.cluster && act.length > 10) {
       var objs = act.map(function (n) { return { n: n, pt: n.pt, v: (M0.byName[n.name] || n).v || 0 }; });
       mpCluster(objs, 40 * k, view.proj).forEach(function (go) {
         var mem = go.map(function (o) { return o.n; }); if (mem.length === 1) { single(mem[0]); return; }
         var lead = mem[0], p = view.proj(lead.pt), kc = {}, tot = 0; mem.forEach(function (n) { kc[n.kind] = (kc[n.kind] || 0) + (n.v || 1); tot += n.v || 0; });
-        var tk = mpTop(kc, 1)[0]; draws.push({ x: p.x, y: p.y, r: (30 + 9 * Math.log(mem.length) / Math.LN2) * k / 2, cl: mem.length, col: (MPKIND[tk ? tk[0] : ''] || MPKIND.other)[1], v: tot, rec: Math.max.apply(null, mem.map(function (n) { return recent[n.name] || 0; })) });
+        var tk = mpTop(kc, 1)[0]; draws.push({ x: p.x, y: p.y, r: (30 + 8 * Math.log(mem.length) / Math.LN2) * k / 2, cl: mem.length, col: (MPKIND[tk ? tk[0] : ''] || MPKIND.other)[1], v: tot, rec: Math.max.apply(null, mem.map(function (n) { return recent[n.name] || 0; })) });
       });
     } else act.forEach(single);
     draws.sort(function (a, b) { return a.v - b.v; });
+    if (MPV.dbg) st.dd = draws.map(function (d) { return { x: d.x, y: d.y, r: d.r, cl: d.cl || 0, idle: !!d.idle, name: d.n ? d.n.name : '' }; });
+    var ovg = mpOvGroups(draws.filter(function (d) { return !d.cl && !d.idle; }).map(function (d) { return { name: d.n.name, x: d.x, y: d.y, r: d.r, v: d.v }; })); st.ovg = ovg;
+    draws.forEach(function (d) { var og = !d.cl && !d.idle && ovg.of[d.n.name]; if (og) { d.og = og; d.lead = og[0] === d.n.name; } });
     draws.forEach(function (d) {
       var col = d.cl ? d.col : (MPKIND[d.n.kind] || MPKIND.other)[1], rc = d.cl ? d.rec : (recent[d.n.name] || 0);
       if (rc > 0 && !d.idle) { var g = c.createRadialGradient(d.x, d.y, d.r, d.x, d.y, d.r * 2.4); g.addColorStop(0, 'rgba(245,158,11,' + (.55 * rc).toFixed(3) + ')'); g.addColorStop(1, 'rgba(245,158,11,0)'); c.fillStyle = g; c.beginPath(); c.arc(d.x, d.y, d.r * 2.4, 0, 7); c.fill(); }
-      c.beginPath(); c.arc(d.x, d.y, d.r, 0, 7); c.fillStyle = col; c.globalAlpha = d.idle ? .5 : 1; c.fill(); c.globalAlpha = 1; c.lineWidth = (d.idle ? 1 : 2) * k; c.strokeStyle = 'rgba(255,255,255,.92)'; c.stroke();
-      var tx = d.cl ? String(d.cl) : (!d.idle && d.r * 2 >= 24 * k ? mpvCnt(d.n.v) : '');
-      if (tx) mpvTx(c, tx, d.x, d.y, { size: Math.min(d.r * 1.05, 15 * k), w: 700, al: 'center', bl: 'middle', dir: 'ltr', col: '#fff' });
-      if (!d.cl && !d.idle) lbls.push(d);
+      mpvPin(c, d.x, d.y, d.r, col, { kind: d.cl ? null : d.n.kind, glyph: !d.cl, idle: !!d.idle, approx: !d.cl && !d.idle && !!(d.n.rec && d.n.rec.geoQ === 'approx'), ring: !!d.cl, text: d.cl ? String(d.cl) : '' }, k);
+      if (d.lead) mpvBadge(c, d.x, d.y, d.r, '+' + (d.og.length - 1), col, k);
+      if (!d.cl && !d.idle && (!d.og || d.lead)) lbls.push(d);
     });
-    /* نبضات الوصول: حلقة بتتوسّع حوالين المكان اللي وصلته رحلة جديدة (من نفس مسح الإطارات) */
+    /* نبضات الوصول: حلقة رفيعة واحدة بلون نوع المكان بتتوسّع حوالين المكان اللي وصلته رحلة جديدة (3 كحد أقصى في نفس اللحظة — زي الخريطة) */
     if (fx) {
       var RR = Math.max(6, Math.round(.9 * P.fps)), cntR = 0, seenR = {}; c.save();
-      for (var rj = gi; rj >= Math.max(1, gi - RR + 1) && cntR < 36; rj--) {
+      for (var rj = gi; rj >= Math.max(1, gi - RR + 1) && cntR < 3; rj--) {
         var ar = E.arr[rj]; if (!ar) continue; var rq = (gi - rj) / RR;
-        for (var ri = 0; ri < ar.length && ri < 4 && cntR < 36; ri++) {
-          var nd = M0.byName[ar[ri][0]]; if (!nd || !nd.pt || seenR[nd.name]) continue; seenR[nd.name] = 1; var pp = view.proj(nd.pt), rad = (12 + 44 * mpvEase(rq)) * k, ral = (1 - rq) * (1 - rq); cntR++;
-          c.beginPath(); c.arc(pp.x, pp.y, rad, 0, 7); c.lineWidth = (3.2 - 2.2 * rq) * k; c.strokeStyle = 'rgba(245,158,11,' + (.85 * ral).toFixed(3) + ')'; c.stroke();
-          if (rq < .5) { c.beginPath(); c.arc(pp.x, pp.y, rad * .62, 0, 7); c.lineWidth = 1.6 * k; c.strokeStyle = 'rgba(255,255,255,' + (.55 * (1 - rq * 2)).toFixed(3) + ')'; c.stroke(); }
+        for (var ri = 0; ri < ar.length && ri < 3 && cntR < 3; ri++) {
+          var nd = M0.byName[ar[ri][0]]; if (!nd || !nd.pt || seenR[nd.name]) continue; seenR[nd.name] = 1; var pp = view.proj(nd.pt), rad = (12 + 40 * mpvEase(rq)) * k, ral = (1 - rq) * (1 - rq); cntR++;
+          c.beginPath(); c.arc(pp.x, pp.y, rad, 0, 7); c.lineWidth = (2.2 - 1.2 * rq) * k; c.strokeStyle = mpvMix((MPKIND[nd.kind] || MPKIND.other)[1], .4, (.8 * ral).toFixed(3)); c.stroke();
         }
       }
-      c.restore();
-    }
-    /* أسماء الأماكن مع إزالة التزاحم (الأعلى قيمة أولًا) */
-    if (cfg.labels) {
-      var placed = [], fs = 13 * k; c.font = '600 ' + Math.round(fs) + 'px ' + MPV.ff; c.direction = 'rtl';
-      draws.forEach(function (d) { placed.push({ l: d.x - d.r, r: d.x + d.r, t: d.y - d.r, b: d.y + d.r }); });
-      lbls.sort(function (a, b) { return b.v - a.v; }).slice(0, 60).forEach(function (d) {
-        var s = mpvFit(c, d.n.name, 150 * k), w = c.measureText(s).width, x = d.x + d.r + 5 * k, y = d.y, box = { l: x - 2 * k, r: x + w + 2 * k, t: y - fs * .65, b: y + fs * .65 };
-        if (box.r > W - m) { x = d.x - d.r - 5 * k - w; box = { l: x - 2 * k, r: x + w + 2 * k, t: y - fs * .65, b: y + fs * .65 }; }
-        if (box.l < m || box.r > W - m || box.t < m || box.b > H - 70 * k) return;
-        if (placed.some(function (p) { return !(box.r < p.l || box.l > p.r || box.b < p.t || box.t > p.b); })) return;
-        placed.push(box); mpvTx(c, s, x, y, { size: fs, w: 600, al: 'left', bl: 'middle', stroke: 'rgba(9,6,26,.9)', col: '#f3f0fd' });
-      });
-    }
+      c.restore(); st.rings = cntR;
+    } else st.rings = 0;
+    /* أسماء الأماكن: محرك الأسماء الذكي (بدون تداخل، مع كاليت بخط ربط) */
+    if (cfg.labels) mpvLabels(c, st, lbls, draws, M, W, H, k, m, fx); else { st.lb = null; st.lbInfo = []; }
     mpvOverlays(c, st, cu, M, W, H, k, m);
     if (fx) mpvBanner(c, st, W, H, k);
   }
   /* دليل مضغوط للعمودي/المربع: صفوف أفقية فوق شريط المؤشرات (بدل اللوحة الطويلة اللي كانت بتغطي المؤشرات) */
-  function mpvLegendRow(c, P, baseY, W, k, m, ks) {
-    var ent = ks.map(function (kk) { var d = MPKIND[kk] || MPKIND.other; return { t: d[0], c: d[1], s: 'dot' }; });
-    ent.push({ t: 'مسار نقل (السُمك = الحجم)', c: MPVC.acc, s: 'line' }, { t: 'في الطريق (من الأوقات المسجّلة)', c: MPVC.hot, s: 'dash' }, { t: 'حركة حديثة', c: 'rgba(245,158,11,.5)', s: 'dot' });
-    var fs = 12 * k, rowH = 22 * k, x0 = W - m - 14 * k, xl = m + 14 * k, rows = [[]], xr = x0; c.font = '500 ' + Math.round(fs) + 'px ' + MPV.ff;
-    ent.forEach(function (e) { var tw = c.measureText(e.t).width, ew = 24 * k + tw + 16 * k; if (xr - ew < xl && rows[rows.length - 1].length) { rows.push([]); xr = x0; } rows[rows.length - 1].push({ e: e, x: xr, tw: tw }); xr -= ew; });
-    var ph = rows.length * rowH + 14 * k, py = baseY - ph; mpvPanel(c, m, py, W - 2 * m, ph, k);
+  function mpvLegendRow(c, P, baseY, W, k, m, ent) {
+    var rows = mpvLegendRows(c, ent, W, k, m), rowH = 22 * k, fs = 12 * k, ph = rows.length * rowH + 14 * k, py = baseY - ph; mpvPanel(c, m, py, W - 2 * m, ph, k);
     rows.forEach(function (r, ri) {
       var yy = py + 7 * k + ri * rowH + rowH / 2;
-      r.forEach(function (o) {
-        var e = o.e, mx = o.x - 8 * k;
-        if (e.s === 'dot') { c.beginPath(); c.arc(mx, yy, 5.5 * k, 0, 7); c.fillStyle = e.c; c.fill(); }
-        else { c.save(); if (e.s === 'dash') c.setLineDash([4 * k, 4 * k]); c.lineCap = 'round'; c.lineWidth = 3 * k; c.strokeStyle = e.c; c.beginPath(); c.moveTo(mx + 8 * k, yy); c.lineTo(mx - 8 * k, yy); c.stroke(); c.restore(); }
-        mpvTx(c, e.t, o.x - 22 * k, yy + 4 * k, { size: fs, w: 500 });
-      });
+      r.forEach(function (o) { mpvLegendIcon(c, o.e, o.x - 10 * k, yy, k); mpvTx(c, o.e.t, o.x - 24 * k, yy + 4 * k, { size: fs, w: 500 }); });
     });
   }
   function mpvOverlays(c, st, cu, M, W, H, k, m) {
@@ -10811,20 +10911,17 @@ var RC = (function () {
     }
     /* العدّادات الكبيرة */
     if (cfg.counters) {
-      var cy = tlY - 44 * k, cx0 = W / 2, tot = M0.nTrips, E2 = P.scan, pop = 0; if (E2 && E2.done && !st.still && cfg.fx !== false) for (var pj = Math.max(0, st.i - 5); pj <= st.i; pj++) if (E2.dn[pj] > 0) pop = Math.max(pop, 1 - (st.i - pj) / 6);
-      mpvTx(c, mpFmt(M.nTrips), cx0 + 18 * k, cy, { size: 44 * k * (1 + .1 * pop), w: 800, al: 'right', dir: 'ltr', stroke: 'rgba(9,6,26,.85)' });
+      var cy = tlY - 44 * k, cx0 = W / 2, tot = M0.nTrips;
+      mpvTx(c, mpFmt(M.nTrips), cx0 + 18 * k, cy, { size: 44 * k, w: 800, al: 'right', dir: 'ltr', stroke: 'rgba(9,6,26,.85)' });
       mpvTx(c, 'رحلة' + (day ? '' : ' / ' + mpFmt(tot)), cx0 + 26 * k, cy - 6 * k, { size: 14 * k, w: 600, al: 'left', col: MPVC.mut, stroke: 'rgba(9,6,26,.85)' });
       mpvTx(c, mpFmt(M.tons) + ' طن', cx0 + 26 * k, cy + 14 * k, { size: 16 * k, w: 700, al: 'left', col: MPVC.fg, stroke: 'rgba(9,6,26,.85)' });
     }
     /* الدليل */
     if (cfg.legend) {
-      var ks = Object.keys(P.kinds), lw = 214 * k, rowH = 20 * k, lh = 30 * k + (ks.length + 3) * rowH, lx = m, ly = tlY - lh - 8 * k;
-      if (portrait) { mpvLegendRow(c, P, tlY - (cfg.kpi ? 150 * k + 10 * k : 78 * k), W, k, m, ks); } else {
-      mpvPanel(c, lx, ly, lw, lh, k); mpvTx(c, 'الدليل', lx + lw - 14 * k, ly + 21 * k, { size: 13 * k, w: 800, col: MPVC.acc });
-      var yy = ly + 40 * k; ks.forEach(function (kk) { c.beginPath(); c.arc(lx + lw - 20 * k, yy - 4 * k, 6 * k, 0, 7); c.fillStyle = (MPKIND[kk] || MPKIND.other)[1]; c.fill(); mpvTx(c, (MPKIND[kk] || MPKIND.other)[0], lx + lw - 34 * k, yy, { size: 12 * k, w: 500 }); yy += rowH; });
-      c.lineCap = 'round'; c.lineWidth = 3 * k; c.strokeStyle = MPVC.acc; c.beginPath(); c.moveTo(lx + lw - 28 * k, yy - 4 * k); c.lineTo(lx + lw - 14 * k, yy - 4 * k); c.stroke(); mpvTx(c, 'مسار نقل (السُمك = الحجم)', lx + lw - 34 * k, yy, { size: 12 * k, w: 500 }); yy += rowH;
-      c.save(); c.setLineDash([4 * k, 5 * k]); c.strokeStyle = MPVC.hot; c.beginPath(); c.moveTo(lx + lw - 28 * k, yy - 4 * k); c.lineTo(lx + lw - 14 * k, yy - 4 * k); c.stroke(); c.restore(); mpvTx(c, 'في الطريق (من الأوقات المسجّلة)', lx + lw - 34 * k, yy, { size: 12 * k, w: 500 }); yy += rowH;
-      c.beginPath(); c.arc(lx + lw - 21 * k, yy - 4 * k, 6 * k, 0, 7); c.fillStyle = 'rgba(245,158,11,.5)'; c.fill(); mpvTx(c, 'حركة حديثة', lx + lw - 34 * k, yy, { size: 12 * k, w: 500 });
+      var ent = mpvLegendItems(P), lw = 244 * k, rowH = 20 * k, lh = 30 * k + ent.length * rowH, lx = m, ly = tlY - lh - 8 * k;
+      if (portrait) { mpvLegendRow(c, P, tlY - (cfg.kpi ? 150 * k + 10 * k : 78 * k), W, k, m, ent); } else {
+        mpvPanel(c, lx, ly, lw, lh, k); mpvTx(c, 'الدليل', lx + lw - 14 * k, ly + 21 * k, { size: 13 * k, w: 800, col: MPVC.acc });
+        var yy = ly + 40 * k; ent.forEach(function (e) { mpvLegendIcon(c, e, lx + lw - 22 * k, yy - 4 * k, k); mpvTxF(c, e.t, lx + lw - 38 * k, yy, lw - 48 * k, { size: 12 * k, w: 500 }); yy += rowH; });
       }
     }
     /* ملاحظة الأمانة + مصدر الخريطة */
@@ -10987,7 +11084,7 @@ var RC = (function () {
       fld('رقم السيارة', '<input type="search" data-mpv-f="plate" data-mpv="f" value="' + attr(cfg.plate) + '" placeholder="جزء من اللوحة">') +
       '</div><p class="sub" style="margin:4px 0 0">المحاكاة الحية للحركة مش متاحة: مفيش بيانات GPS.</p></fieldset>' +
       '<fieldset class="mpv-sec"><legend>عناصر الفيديو</legend><div class="mpv-chk">' + mpvChk('kpi', 'لوحة المؤشرات') + mpvChk('counters', 'عدّادات الرحلات والأطنان') + mpvChk('labels', 'أسماء الأماكن') + mpvChk('legend', 'الدليل') + mpvChk('clock', 'التاريخ والوقت') + mpvChk('brand', 'هوية DALTEX') + mpvChk('acts', 'في الطريق (من الأوقات المسجّلة)') + mpvChk('cluster', 'تجميع الأماكن المتقاربة') + mpvChk('idle', 'أماكن بلا حركة') + mpvChk('showDone', 'إبقاء المسارات المنتهية') + mpvChk('skip', 'تسريع الأيام الفاضية') + '</div></fieldset>' +
-      '<fieldset class="mpv-sec"><legend>المقدمة والصوت والتأثيرات</legend><div class="mpv-chk">' + mpvChk('intro', 'مقدمة DALTEX') + mpvChk('outro', 'ختام بملخص ذكي') + mpvChk('fx', 'تأثيرات (نبضات الوصول، رسم المسارات، إنجازات)') + mpvChk('sound', '🔊 صوت') + mpvChk('sfx', 'مؤثرات الأحداث') + '</div><div class="mpv-g2" style="margin-top:8px">' +
+      '<fieldset class="mpv-sec"><legend>المقدمة والصوت والتأثيرات</legend><div class="mpv-chk">' + mpvChk('intro', 'مقدمة DALTEX') + mpvChk('outro', 'ختام بملخص ذكي') + mpvChk('fx', 'تأثيرات هادئة (نبضة وصول رفيعة، رسم المسارات، شارة إنجاز)') + mpvChk('sound', '🔊 صوت') + mpvChk('sfx', 'مؤثرات الأحداث') + '</div><div class="mpv-g2" style="margin-top:8px">' +
       fld('الموسيقى', mpvSelH('music', SFXSTYLES, cfg.music)) + fld('مستوى الصوت', mpvSelH('vol', [[1, 'عالي'], [.8, 'متوسط (موصى به)'], [.55, 'هادئ']], cfg.vol)) + fld('لوحة الصدارة', mpvSelH('board', MPVBOARDS, cfg.board)) +
       '</div><p class="sub" style="margin:4px 0 0">الصوت متولّد داخل المتصفح (من غير ملفات ولا حقوق). الختام بيعرض أرقام الفترة الحقيقية بس.</p></fieldset>' +
       '<fieldset class="mpv-sec"><legend>الإخراج</legend><div class="mpv-g2">' +
@@ -11003,14 +11100,16 @@ var RC = (function () {
   }
   function mpvOpen() {
     var M = MP.model; if (!M || !M.t0) { if (typeof toast === 'function') toast('مفيش رحلات في الفترة/الفلاتر الحالية للتصدير'); return; }
-    mpStop(); MPV.cfg = mpvDefaults(); MPV.open = true; MPV.pv = null;
+    mpStop(); MPV.cfg = mpvDefaults(); MPV.open = true; MPV.pv = null; MPV.back = document.activeElement;
+    var pm = document.getElementById('p-map'); if (pm) pm.inert = true;   /* الخريطة ووراها (شريط الأدوات/الدليل/القوائم) تتقفل أثناء النافذة: مفيش ضغط ولا Tab ولا اختصارات من تحتها */
     var ov = document.getElementById('mpvOv');
     if (!ov) { ov = document.createElement('div'); ov.id = 'mpvOv'; ov.className = 'ov mpv-ov'; document.body.appendChild(ov); ov.addEventListener('click', mpvClick); ov.addEventListener('change', mpvChange); ov.addEventListener('input', mpvInput); }
     ov.hidden = false; ov.innerHTML = mpvHtml(); mpvPrepSoon(10);
   }
   function mpvClose() {
     if (MPV.busy) { if (!window.confirm('التصدير شغّال. تلغيه وتقفل؟')) return; MPV.cancel = true; }
-    mpvPreviewStop(); MPV.open = false; clearTimeout(MPV.tm); var ov = document.getElementById('mpvOv'); if (ov) ov.hidden = true; if (MPV.url) { mpvResult(null); URL.revokeObjectURL(MPV.url); MPV.url = ''; MPV.last = null; }   /* نشيل عنصر الفيديو قبل إلغاء الرابط عشان المتصفح ما يحاولش يحمّله تاني */
+    mpvPreviewStop(); MPV.open = false; clearTimeout(MPV.tm); var ov = document.getElementById('mpvOv'); if (ov) ov.hidden = true;
+    var pm = document.getElementById('p-map'); if (pm) pm.inert = false; try { if (MPV.back && MPV.back.focus && document.contains(MPV.back)) MPV.back.focus({ preventScroll: true }); } catch (e) { } MPV.back = null; if (MPV.url) { mpvResult(null); URL.revokeObjectURL(MPV.url); MPV.url = ''; MPV.last = null; }   /* نشيل عنصر الفيديو قبل إلغاء الرابط عشان المتصفح ما يحاولش يحمّله تاني */
   }
   function mpvClick(e) {
     var t = e.target; if (t.id === 'mpvOv') { mpvClose(); return; } var b = t.closest('[data-mpv]'); if (!b) return; var a = b.dataset.mpv;
@@ -11037,7 +11136,7 @@ var RC = (function () {
     var el = e.target; if (el.dataset.mpv === 'sl' && MPV.pv) { mpvPreviewStop(); MPV.pv.i = +el.value; mpvPreviewDraw(); }
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && MPV.open && !MPV.busy) { var ov = document.getElementById('mpvOv'); if (ov && !ov.hidden) mpvClose(); } });
-  MPV.api = { tl: mpvTl, frameAt: mpvFrameAt, scan: mpvScanAll, plan: mpvAudioPlan, audio: mpvAudioFor, soundOn: mpvSoundOn, board: mpvBoard, insights: mpvInsights, prep: mpvPrep, model: mpvModel, cursor: mpvCursor, setup: mpvSetup, frame: mpvFrame, defaults: mpvDefaults, cams: mpvCams, F: mpvF, support: mpvSupport, exportNow: mpvExport, pad: mpvPad };
+  MPV.api = { tl: mpvTl, frameAt: mpvFrameAt, scan: mpvScanAll, plan: mpvAudioPlan, audio: mpvAudioFor, soundOn: mpvSoundOn, board: mpvBoard, insights: mpvInsights, prep: mpvPrep, model: mpvModel, cursor: mpvCursor, setup: mpvSetup, frame: mpvFrame, defaults: mpvDefaults, cams: mpvCams, F: mpvF, support: mpvSupport, exportNow: mpvExport, pad: mpvPad, boxes: mpvBoxes, legend: mpvLegendItems };
 
     /* ================= تصدير وطباعة الرحلات =================
      نافذة تحكم كاملة بمعاينة حيّة: النطاق (أيام/مقاول/حالة/بحث) · الأعمدة (ترتيب وأسماء وعروض) · الشكل (جدول، مجمّع بإجماليات، كروت، قائمة، ملخص)
