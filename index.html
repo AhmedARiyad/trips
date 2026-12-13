@@ -2487,6 +2487,93 @@ body.no-glass .em-toast,body.no-glass .runbar #runmsg,body.no-glass .list .trip.
   .top,.side,.savebar,.dlg,.list,.box,.hk,.hc{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 }
 
+/* =====================================================================
+   لوحة الأداء (.pf-*) — أسطح صلبة، ألوان من المتغيرات فقط (تعمل في الفاتح والداكن)، خصائص منطقية للـ RTL
+   اللون لا يحمل المعنى وحده: كل حالة معها نص (قوي/متوسط/ضعيف) وكل تغيّر معه سهم.
+   ===================================================================== */
+.pf-top{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:flex-end;justify-content:space-between}
+.pf-top h2{margin-block-end:2px}
+.pf-tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.pf-dt{display:inline-flex;gap:6px;align-items:center;font-size:var(--t-sm);color:var(--muted)}
+.pf-dt input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--fg)}
+.pf-range{margin-block:var(--s2) var(--s3)}
+.pf-root{container:pfroot/inline-size}
+.pf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:var(--s3);margin-block-end:var(--s4)}
+.pf-kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px;min-width:0}
+.pf-kpi small{color:var(--muted);font-size:var(--t-xs)}
+.pf-kpi b{font-size:var(--t-2xl);line-height:1.15;font-variant-numeric:tabular-nums}
+.pf-kpi em{font-style:normal;color:var(--muted);font-size:var(--t-xs)}
+.pf-d{font-size:var(--t-xs);font-weight:700;font-variant-numeric:tabular-nums}
+.pf-up{color:var(--done)} .pf-dw{color:var(--review)} .pf-dn{color:var(--muted)}
+.pf-tabs{display:flex;gap:var(--s1);border-block-end:1px solid var(--line);margin-block:var(--s3) var(--s4);overflow-x:auto}
+.pf-tabs button{font:inherit;font-weight:600;background:none;border:0;border-block-end:3px solid transparent;color:var(--muted);padding:var(--s2) var(--s4);cursor:pointer;white-space:nowrap}
+.pf-tabs button[aria-selected="true"]{color:var(--accent);border-block-end-color:var(--accent)}
+.pf-tabs button:focus-visible,.pf-row:focus-visible,.pf-lg:focus-visible,.pf-fold:focus-visible{outline:none;box-shadow:var(--ring)}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:start}
+.pf-main,.pf-side{min-width:0}
+@container pfroot (min-width:1040px){ .pf-grid{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr)} .pf-side .box{position:sticky;inset-block-start:var(--s3)} }
+.pf-tw{max-height:560px}
+.pf-tbl td small{display:block;color:var(--muted);font-size:var(--t-xs)}
+.pf-tbl td{white-space:nowrap}
+.pf-tbl th{font-size:var(--t-xs);line-height:1.35}
+.pf-side .tbl th{white-space:nowrap}
+.pf-row{cursor:pointer}
+.pf-row:hover{background:var(--surface2)}
+.pf-row.on{background:var(--accent-soft)}
+.pf-rk{color:var(--muted);font-variant-numeric:tabular-nums;width:2.2em}
+.pf-sc{display:flex;align-items:center;gap:var(--s2);min-width:130px}
+.pf-sc b{min-width:2ch;font-variant-numeric:tabular-nums}
+.pf-bar{display:block;flex:1;min-width:60px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.pf-bar i{display:block;height:100%;border-radius:99px;background:currentColor}
+.pf-s-strong{color:var(--done)} .pf-s-mid{color:var(--wait)} .pf-s-weak{color:var(--review)} .pf-s-insufficient{color:var(--muted)}
+.pf-na{color:var(--muted)}
+.pf-sc b,.pf-comp b{color:var(--fg)}
+.pf-spark{display:block;overflow:visible}
+.pf-dh{display:flex;gap:var(--s4);align-items:center;margin-block-end:var(--s3)}
+.pf-dh h3{margin:0 0 4px}
+.pf-dh small{display:block;color:var(--muted);margin-block-start:4px}
+.pf-ring{flex:none}
+.pf-ringn{font-size:26px;font-weight:700;fill:var(--fg);font-variant-numeric:tabular-nums}
+.pf-side h4{margin:var(--s4) 0 var(--s2);font-size:var(--t-sm);color:var(--muted)}
+.pf-comps{display:flex;flex-direction:column;gap:var(--s2)}
+.pf-comp{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr 4ch;align-items:center;gap:var(--s2);font-size:var(--t-sm)}
+.pf-comp>span:first-child small{color:var(--muted)}
+.pf-comp .pf-bar{color:var(--accent)}
+.pf-comp .pf-lostbar{color:var(--review)}
+.pf-comp b{text-align:end;font-variant-numeric:tabular-nums}
+.pf-ul{margin:0;padding-inline-start:1.2em;display:flex;flex-direction:column;gap:4px;font-size:var(--t-sm)}
+.pf-ul.pf-good li::marker{color:var(--done)} .pf-ul.pf-bad li::marker{color:var(--review)}
+.pf-side .abtn.pri{margin-block-start:var(--s4)}
+.pf-chart{width:100%;height:auto;display:block;overflow:visible}
+.pf-ax{font-size:10px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.pf-av{font-size:10px;font-weight:700;fill:var(--fg)}
+.pf-fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin-block-end:var(--s3)}
+.pf-fbar select,.pf-q{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--fg);min-width:150px}
+.pf-q{flex:1 1 200px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-block-end:var(--s2)}
+.pf-chips .chip b{margin-inline-start:4px;font-variant-numeric:tabular-nums}
+.pf-more{text-align:center;padding-block:var(--s3)}
+.pf-sm{color:var(--muted)}
+.pf-kv{margin-block:var(--s3)}
+.pf-dist{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--surface2);margin-block-end:var(--s3)}
+.pf-dist i{display:block;height:100%}
+.pf-leg{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.pf-lg{font:inherit;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--fg);cursor:pointer;padding:2px 4px;border-radius:var(--r-xs)}
+.pf-lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.pf-lg b{font-variant-numeric:tabular-nums}
+.pf-dk-active{background:var(--done)} .pf-dk-anomaly{background:var(--wait)} .pf-dk-low{background:var(--inbound)} .pf-dk-idle{background:var(--review)} .pf-dk-none{background:color-mix(in srgb,var(--muted) 50%,transparent)}
+.pf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s4)}
+.pf-fold{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--fg);cursor:pointer;padding:2px 4px;border-radius:var(--r-xs)}
+.pf-fold[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.pf-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s3);margin-block:var(--s3)}
+@media (max-width:900px){
+  .pf-comp{grid-template-columns:minmax(96px,1fr) 1.5fr 4ch}
+}
+@media (prefers-reduced-motion:reduce){ .pf-fold .ic{transition:none} }
+@media print{ .pf-tools,.pf-tabs,.pf-fbar,.pf-chips,.pf-more{display:none} .pf-side .box{position:static} }
+.pf-tysum{margin-block-end:var(--s3);font-size:var(--t-sm)}
+.pf-tysum b{color:var(--accent)}
+
 </style>
 
 <div class="wrap app" dir="rtl" lang="ar">
@@ -3868,13 +3955,13 @@ function ecApplyPatch(q, patch, S) {
   var SECGROUPS=[
     ['الطلبات والخطة',[['reqs','طلبات النقل'],['plan','خطة التوزيع'],['review','مراجعة يدوية'],['accts','الحسابات والروابط']]],
     ['المقاولون والمالية',[['cxin','بيانات المقاولين'],['cxup','استيراد ملفات'],['contractors','قائمة المقاولين'],['settle','مستخلص المقاول'],['invoice','مطابقة الفاتورة'],['expenses','مصروفات وغرامات'],['pricing','الأسعار'],['contract','قواعد العقد'],['book','دفتر الأسعار']]],
-    ['التحليل والمتابعة',[['ask','اسأل البيانات'],['alerts','مركز المتابعة'],['insights','الرؤى والتنبيهات'],['lanes','مقارنة المسارات'],['wait','الانتظار والازدحام'],['dq','جودة البيانات'],['docs','قراءة المستندات']]],
+    ['التحليل والمتابعة',[['ask','اسأل البيانات'],['alerts','مركز المتابعة'],['perf','لوحة الأداء'],['insights','الرؤى والتنبيهات'],['lanes','مقارنة المسارات'],['wait','الانتظار والازدحام'],['dq','جودة البيانات'],['docs','قراءة المستندات']]],
     ['قواعد المعالجة',[['rcenter','مركز القواعد'],['ladder','سلم القواعد'],['test','اختبار فوري'],['layers','طبقات الرفض'],['places','الأماكن'],['loading','مكان التحميل'],['live','الرحلات الجارية']]],
     ['الربط الخارجي',[['extlink','ملفات الربط'],['extset','محرك الربط']]],
     ['الإيميل',[['emview','العرض والحسابات'],['emmsg','الرسالة'],['emreply','الردود الجاهزة'],['emact','الإجراءات'],['eminfer','الاستنتاج والاقتراح']]],
     ['النظام',[['schedule','الجدولة'],['drivebk','النسخ والأمان'],['access','الوصول والأمان'],['general','السائق والعام'],['ui','المظهر واللغة']]]
   ];
-  var NAVI={reqs:'clipboard',plan:'map',accts:'user',cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',access:'user',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
+  var NAVI={reqs:'clipboard',plan:'map',accts:'user',cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',perf:'chart',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',access:'user',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
   var SECS=[]; SECGROUPS.forEach(function(g){ g[1].forEach(function(x){ SECS.push(x); }); });
   var LAYER_LABEL={cancelled:'ملغاة',blockedContractor:'مقاول خارج التشغيل',container:'حاوية/كونتينر'};
   function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -4239,8 +4326,8 @@ function ecApplyPatch(q, patch, S) {
   function rGeneral(){
     var S=A.S, h='<h2>السائق والإعدادات العامة</h2>';
     h+='<div class="box"><h3>اسم السائق</h3><p class="sub">يظهر الاسم مختصرًا، والاسم الكامل محفوظ في عمود التفاصيل ويُبحث به.</p><div class="row" style="align-items:flex-end"><label class="fld">عدد أجزاء الاسم<select data-a="numsel" data-p="driver.words">'+[1,2,3,4].map(function(n){return '<option value="'+n+'"'+(S.driver.words===n?' selected':'')+'>'+n+(n===2?' (ثنائي)':'')+'</option>'}).join('')+'</select></label></div><div class="fld" style="margin-top:10px">بادئات تُدمج مع الكلمة التالية (عبد العزيز، أبو بكر…)'+tagEd('driver.compoundPrefixes')+'</div></div>';
-    var cn=D.counts||{}, dp=Object.assign({maxTrips:2500,maxLive:600,maxRejected:6000,maxEmails:200},S.display||{}), ar=Object.assign({enabled:true,afterDays:45,keepDays:730},S.archive||{}), as=D.archive||{rows:0}, dx=Object.assign({enabled:false,folderId:'',everyMin:30},S.dailyExport||{}), dm=Object.assign({enabled:false,to:'',cc:'',time:'17:00',subject:'بيانات/تقارير/ نظام النقل — {date}',greeting:'السلام عليكم،',uiUrl:'',sheetLink:true,skipEmpty:false},S.dailyMail||{});
-    h+='<div class="box"><h3>حدود العرض في الصفحة</h3><p class="sub">أقصى عدد يُحمَّل ويُعرض في الصفحة (الشيت نفسه يحتفظ بكل الرحلات). الأحدث أولًا. رفع الأرقام كثيرًا يبطّئ تحميل الصفحة. بعد التغيير اضغط «حفظ» ثم حدّث الصفحة.</p><div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap"><label class="fld" style="max-width:200px">الرحلات المعروضة<input type="number" min="100" max="30000" step="100" data-a="numdisp" data-k="maxTrips" value="'+dp.maxTrips+'"></label><label class="fld" style="max-width:200px">الرحلات الجارية<input type="number" min="50" max="5000" step="50" data-a="numdisp" data-k="maxLive" value="'+dp.maxLive+'"></label><label class="fld" style="max-width:200px">الكارتات المرفوضة<input type="number" min="100" max="30000" step="100" data-a="numdisp" data-k="maxRejected" value="'+dp.maxRejected+'"></label><label class="fld" style="max-width:200px">الإيميلات المعروضة<input type="number" min="10" max="5000" step="10" data-a="numdisp" data-k="maxEmails" value="'+dp.maxEmails+'"></label></div><p class="sub" style="margin-top:8px">الموجود فعليًا في الشيت: رحلات <b>'+(cn.trips||0)+'</b> · جارية <b>'+(cn.live||0)+'</b> · مرفوضة <b>'+(cn.rejected||0)+'</b>'+(cn.trips>(D.trips||[]).length?' — معروض الآن <b>'+(D.trips||[]).length+'</b> من الرحلات فقط':'')+'</p></div>';
+    var cn=D.counts||{}, dp=Object.assign({maxTrips:0,maxLive:600,maxRejected:6000,maxEmails:200},S.display||{}), ar=Object.assign({enabled:true,afterDays:45,keepDays:730},S.archive||{}), as=D.archive||{rows:0}, dx=Object.assign({enabled:false,folderId:'',everyMin:30},S.dailyExport||{}), dm=Object.assign({enabled:false,to:'',cc:'',time:'17:00',subject:'بيانات/تقارير/ نظام النقل — {date}',greeting:'السلام عليكم،',uiUrl:'',sheetLink:true,skipEmpty:false},S.dailyMail||{});
+    h+='<div class="box"><h3>حدود العرض في الصفحة</h3><p class="sub">أقصى عدد يُحمَّل ويُعرض في الصفحة (الشيت نفسه يحتفظ بكل الرحلات). الأحدث أولًا. «الرحلات المعروضة» = 0 يعني كل الرحلات بدون حد (الافتراضي، وتشمل الرحلات الجاية من ملفات خارجية). أي رقم أكبر من صفر يخفي الأقدم. بعد التغيير اضغط «حفظ» ثم حدّث الصفحة.</p><div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap"><label class="fld" style="max-width:200px">الرحلات المعروضة (0 = كلها)<input type="number" min="0" max="100000" step="100" data-a="numdisp" data-k="maxTrips" value="'+dp.maxTrips+'"></label><label class="fld" style="max-width:200px">الرحلات الجارية<input type="number" min="50" max="5000" step="50" data-a="numdisp" data-k="maxLive" value="'+dp.maxLive+'"></label><label class="fld" style="max-width:200px">الكارتات المرفوضة<input type="number" min="100" max="30000" step="100" data-a="numdisp" data-k="maxRejected" value="'+dp.maxRejected+'"></label><label class="fld" style="max-width:200px">الإيميلات المعروضة<input type="number" min="10" max="5000" step="10" data-a="numdisp" data-k="maxEmails" value="'+dp.maxEmails+'"></label></div><p class="sub" style="margin-top:8px">الموجود فعليًا في الشيت: رحلات <b>'+(cn.trips||0)+'</b> · جارية <b>'+(cn.live||0)+'</b> · مرفوضة <b>'+(cn.rejected||0)+'</b>'+(cn.trips>(D.trips||[]).length?' — معروض الآن <b>'+(D.trips||[]).length+'</b> من الرحلات فقط':'')+'</p></div>';
     h+=rDaily();
     h+='<div class="box"><h3>الاحتفاظ والأرشيف</h3><p class="sub">صفوف JDE بتتحذف من المخزن بعد المدة دي (والرحلات المبنية منها بتختفي من الشيت). الأرشيف بينسخ الرحلات المكتملة القديمة لورقة <b>Trip_Archive</b> قبل ما تختفي، وتفضل فيها المدة اللي تحددها. القيمة 0 = للأبد. بعد التغيير اضغط «حفظ».</p><div class="row" style="align-items:flex-end;gap:14px;flex-wrap:wrap">'+
       '<label class="fld" style="max-width:220px">أيام الاحتفاظ بصفوف JDE (7–1095)<input type="number" min="7" max="1095" data-a="numret" data-k="retentionDays" value="'+S.retentionDays+'"></label>'+
@@ -4272,7 +4359,7 @@ function ecApplyPatch(q, patch, S) {
     var ncol=UI.ncol||[];
     var nav='<input class="nvq" data-a="navq" value="'+attr(A.lad.navq)+'" placeholder="ابحث عن قسم…" aria-label="بحث في الأقسام">'+SECGROUPS.map(function(g,gi){ var items=g[1].filter(function(x){ return !nq||nz(x[1]).indexOf(nq)>=0; }); if(!items.length) return ''; var has=g[1].some(function(x){ return x[0]===A.sec; }), col=!nq&&!has&&ncol.indexOf(gi)>=0; return '<div class="ngrp" role="button" tabindex="0" data-a="ngt" data-g="'+gi+'" aria-expanded="'+(!col)+'"><span>'+g[0]+'</span>'+ico('chev')+'</div><div class="ngi"'+(col?' data-col="1"':'')+'>'+items.map(navBtn).join('')+'</div>'; }).join('');
     document.getElementById('anav').innerHTML=nav;
-    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,reqs:rPnReqs,plan:rPnPlan,accts:rPnAccts,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,access:rAccess,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
+    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,perf:rPerf,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,reqs:rPnReqs,plan:rPnPlan,accts:rPnAccts,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,access:rAccess,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
     document.getElementById('asec').innerHTML=(A.sec==='ladder'?'':ladBanner(A.sec))+f();
     sbRender();
     if(A.focus){ var el=document.querySelector(A.focus.sel); if(el){ el.focus(); try{ var v=el.value; el.setSelectionRange(v.length,v.length);}catch(e){} } A.focus=null; }
@@ -4627,6 +4714,9 @@ function ecApplyPatch(q, patch, S) {
   function renderMeta(){
     var st=D.status||{}, lf=st.lastFile, imp=st.lastImport||{}, sc=D.schedule&&D.schedule.schedule;
     var h='<span class="m1">آخر نشاط: '+esc(fullStamp(latestAct())||'—')+'</span><span class="mrow"><span>'+D.trips.length+' مكتملة الوزن · '+D.live.length+' جارية</span>';
+    var nXt=D.trips.filter(function(t){return t.kind==='من ملف خارجي'}).length, nShT=D.trips.filter(function(t){return t.kind!=='مضافة من المقاول'}).length, nAllT=(D.counts&&D.counts.trips)||0;
+    if(nXt) h+='<span class="mchip" title="رحلات كاملة جاءت من ملفات خارجية وغير موجودة في JDE — بتتميز بعلامة ◈ وفلتر «من ملف خارجي»"><span class="sw xt"></span>منها '+nXt+' من ملفات خارجية</span>';
+    if(nAllT>nShT) h+='<span class="mchip off" title="حد العرض في إعدادات «حدود العرض» بيخفي الرحلات الأقدم. اجعل «الرحلات المعروضة» = 0 لعرض كل الرحلات">معروض '+nShT+' من '+nAllT+' رحلة (الأقدم مخفية بسبب حد العرض)</span>';
     var at=(lf&&lf.imported)||imp.at; if(at) h+='<span class="mchip" title="وقت آخر استيراد لملف JDE">آخر استيراد: '+esc(fullStamp(at))+'</span>';
     if(lf&&lf.by) h+='<span class="mchip" title="'+attr(lf.email||'')+'">رفعه: '+esc(lf.by)+(lf.uploaded?' ('+esc(h12(lf.uploaded))+')':'')+'</span>';
     if(lf&&lf.name) h+='<span class="mchip" title="'+attr(lf.name)+'">'+esc(String(lf.name).replace(/\.(xlsx|xls)$/i,''))+'</span>';
@@ -4694,7 +4784,7 @@ function ecApplyPatch(q, patch, S) {
     if(a==='saveRebuild'){ aSave(true); return; }
     if(a==='revert'){ A.S=clone(D.settings); A.dirty=false; A.msg=''; aRender(); return; }
     if(a==='reset'){ if(confirm('استعادة كل الإعدادات والقواميس للقيم الافتراضية؟ (لن تُحفظ إلا بعد الضغط على حفظ)')){ A.S=clone(D.defaults); touch(); aRender(); } return; }
-    if(bookAct(a)||alAct(a,t)||invAct(a,t)||stAct(a,t)||dcAct(a,t)||xpAct(a,t)||askAct(a,t)) return;
+    if(bookAct(a)||alAct(a,t)||invAct(a,t)||stAct(a,t)||dcAct(a,t)||xpAct(a,t)||askAct(a,t)||pfAct(a,t)) return;
     if(a==='acc-refresh'){ A.acc.loaded=false; A.acc.msg=''; accLoad(true); return; }
     if(a==='acc-new'){ var lb=(document.getElementById('accLb')||{}).value||''; A.acc.f={lb:lb}; if(!lb.trim()){ A.acc.msg='اكتب اسم صاحب الرابط.'; aRender(); return; } accCall('api_accessCreateToken',[lb,pinVal()],function(r){ A.acc.tok=r; return '✓ تم إصدار الرابط لـ «'+r.label+'». انسخه الآن.'; }); return; }
     if(a==='acc-rev'){ if(confirm('إلغاء رابط «'+t.dataset.n+'»؟ يتوقف فورًا.')) accCall('api_accessRevoke',[t.dataset.id,pinVal()],'✓ تم الإلغاء'); return; }
@@ -4754,6 +4844,7 @@ function ecApplyPatch(q, patch, S) {
     if(a.indexOf('ui-')===0&&uiChange(t,a)) return;
     if(a.indexOf('plx-')===0&&plChange(t,a,A.S)) return;
     if(a==='ln-min'&&lnAct(a,t)) return;
+    if(a.indexOf('pf-')===0&&pfChange(t,a)) return;
     if(a==='cxu-role'&&cxuAct(a,t)) return;
     if(/^wt-/.test(a)&&wtAct(a,t)) return;
     if(a.indexOf('ask-')===0&&askChange(t,a)) return;
@@ -4779,7 +4870,7 @@ function ecApplyPatch(q, patch, S) {
     else if(a==='numret'){ var kk=t.dataset.k, R={retentionDays:[7,1095,60],'archive.afterDays':[7,1095,45],'archive.keepDays':[0,3650,730],emailKeepDays:[0,3650,0]}[kk], v=+t.value; if(!isFinite(v)) v=R[2]; v=Math.max(R[0],Math.min(R[1],Math.round(v))); if(kk.indexOf('archive.')===0){ A.S.archive=A.S.archive||{enabled:true,afterDays:45,keepDays:730}; A.S.archive[kk.slice(8)]=v; } else A.S[kk]=v; touch(); aRender(); }
     else if(a==='st-arc'){ A.st.arc=t.checked; stLoadArc(); }
     else if(a==='arc-on'){ A.S.archive=A.S.archive||{enabled:true,afterDays:45,keepDays:730}; A.S.archive.enabled=t.checked; touch(); aRender(); }
-    else if(a==='numdisp'){ var lim={maxTrips:[100,30000],maxLive:[50,5000],maxRejected:[100,30000],maxEmails:[10,5000]}[t.dataset.k]; A.S.display=A.S.display||{}; A.S.display[t.dataset.k]=Math.max(lim[0],Math.min(lim[1],+t.value||lim[0])); touch(); aRender(); }
+    else if(a==='numdisp'){ var lim={maxTrips:[0,100000],maxLive:[50,5000],maxRejected:[100,30000],maxEmails:[10,5000]}[t.dataset.k]; A.S.display=A.S.display||{}; A.S.display.logicVersion=2; A.S.display[t.dataset.k]=Math.max(lim[0],Math.min(lim[1],+t.value||lim[0])); touch(); aRender(); }
     else if(a==='numint'){ sp(t.dataset.p,Math.max(7,Math.min(365,+t.value||60))); touch(); aRender(); }
     else if(a==='txt'){ sp(t.dataset.p,t.value.trim()||A.S.contractors.noContractorLabel); touch(); aRender(); }
     else if(a==='txt2'){ sp(t.dataset.p,t.value.trim()); touch(); aRender(); }
@@ -4791,6 +4882,7 @@ function ecApplyPatch(q, patch, S) {
   function adminKey(e){
     var t=e.target;
     if(t.dataset&&t.dataset.a==='tg-add'&&e.key==='Enter'){ e.preventDefault(); addTag(t); }
+    if(t.classList&&t.classList.contains('pf-row')&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); adminClick({target:t}); }
   }
   function adminInput(e){
     var t=e.target;
@@ -4800,6 +4892,7 @@ function ecApplyPatch(q, patch, S) {
     if(t.dataset&&t.dataset.a==='navq'){ A.lad.navq=t.value; A.focus={sel:'[data-a="navq"]'}; aRender(); return; }
     if(t.dataset&&t.dataset.a==='plx-q'){ A.pl.q=t.value; A.pl.page=1; A.focus={sel:'[data-a="plx-q"]'}; aRender(); return; }
     if(t.dataset&&(t.dataset.a==='st-from'||t.dataset.a==='st-to')){ var iso=t.value.trim(); if(iso&&!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return; if(t.dataset.a==='st-from') A.st.from=iso; else A.st.to=iso; if(A.st.arc&&/^\d{4}-\d{2}-\d{2}$|^$/.test(iso)) stLoadArc(); A.focus={sel:'[data-a="'+t.dataset.a+'"]'}; aRender(); return; }
+    if(t.dataset&&t.dataset.a==='pf-vq'){ A.pf.vq=t.value; A.pf.vlim=100; A.focus={sel:'[data-a="pf-vq"]'}; aRender(); return; }
     if(t.dataset&&t.dataset.a==='ins-tol'){ var v=Math.max(5,Math.min(90,+t.value||25)); A.ins.tol=v; A.focus={sel:'[data-a="ins-tol"]'}; aRender(); return; }
     if(t.id==='rvName'){ saveName(t.value); return; }
     if(t.id==='rvLearn'){ A.learn=t.checked; return; }
@@ -6177,6 +6270,412 @@ function computePriceAnomalies_(trips, opts) {
 }
 
   /**
+ * ============================================================
+ * 47 · الأداء: درجة المقاول + أداء كل سيارة + الأسطول (دالة نقية بلا اعتماد على Apps Script)
+ *
+ * تعمل على نفس بيانات اللوحة (الرحلات + المرفوضات) داخل الواجهة، فلا طلبات إضافية للسيرفر ولا تغيّر أي رحلة.
+ * كل رقم قابل للشرح ويُحسب من الرحلات الفعلية فقط — لا تقدير ولا بيانات مخترعة:
+ *   الدرجة (من 100) = متوسط مرجّح لأربعة بنود (الأوزان من الإعدادات، الافتراضي 30/25/25/20):
+ *     الالتزام      = الرحلات المكتملة ÷ (المكتملة + تحميل بلا تفريغ بعد مهلة + تعارض + كارتات مرفوضة)
+ *     جودة البيانات = الرحلات بلا نقص في (الوزن · السيارة · مكان التحميل/التفريغ) ÷ كل الرحلات
+ *     الإنتاجية     = طن ÷ (سيارة×يوم عليه وزن) لكل نوع سيارة على حدة (التريلا مع التريلا، الجامبو مع الجامبو …) مقارنةً بالشريحة 90 بين المقاولين لنفس النوع (= 100)؛
+ *                      نوع بأقل من 3 مقاولين مؤهلين لا مرجع له فيُستبعد من هذا البند ويُذكر. لا يُحسب أي متوسط يخلط أنواعًا مختلفة
+ *     التكلفة       = تكلفة الطن الفعلية ÷ المتوقعة بوسيط سعر الطن لنفس (تحميل ← تفريغ + نوع السيارة + تقاوي) ؛ 1.00 فأقل = 100 وكل +1٪ = −4
+ *   بند لا يمكن حسابه (بيانات غير كافية) يُسقَط وتُعاد موازنة الأوزان، ويُذكر ذلك صراحة. المقاول بأقل من الحد الأدنى للرحلات بلا درجة.
+ * ============================================================
+ */
+
+var PERF_DEFAULTS = {
+  weights: { reliability: 30, quality: 25, productivity: 25, cost: 20 },
+  minTrips: 10,        // أقل عدد رحلات في الفترة لتُحسب درجة
+  idleDays: 14,        // سيارة بلا رحلة منذ هذا العدد من الأيام = خاملة
+  lowTrips: 5,         // «قليلة النشاط» = أقل من هذا العدد لكل 30 يومًا (يتناسب مع طول الفترة)
+  tolPct: 25,          // انحراف وزن الرحلة عن وسيط نفس السيارة ليُعدّ شاذًا (نفس حد قسم الرؤى)
+  minPerPlate: 5,      // أقل عدد رحلات موزونة للسيارة ليُحسب لها وسيط
+  graceDays: 1,        // مهلة «تحميل فقط» قبل أن تُحتسب رحلة ناقصة
+  minGroup: 4,         // أقل رحلات في مجموعة المسار لحساب وسيط السعر
+  trendMinTrips: 3,    // أقل رحلات للمقاول في الأسبوع لنقطة اتجاه
+  minTypeDays: 3,      // أقل أيام (سيارة×يوم عليها وزن) من نوع معيّن ليدخل المقاول في مرجع هذا النوع
+  minTypeContractors: 3, // أقل عدد مقاولين مؤهلين في نوع معيّن ليكون له مرجع إنتاجية
+  minTypeVehicles: 3,  // أقل عدد سيارات في نوع معيّن لتُحسب مقارنة السيارة بوسيط نوعها
+  strongFrom: 80, weakBelow: 60
+};
+var PERF_OK_KINDS_ = { 'كاملة': 1, 'من ملف خارجي': 1, 'مضافة من المقاول': 1 };
+
+function perfNum_(v) { var n = Number(v); return v !== '' && v !== null && v !== undefined && isFinite(n) ? n : null; }
+function perfR1_(n) { return Math.round(n * 10) / 10; }
+function perfR2_(n) { return Math.round(n * 100) / 100; }
+function perfClamp_(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function perfDay_(t) { return String(t.lastAt || t.loadAt || t.unloadAt || '').slice(0, 10); }
+function perfDayNum_(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null;
+  var ms = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isFinite(ms) ? Math.floor(ms / 864e5) : null;
+}
+function perfDayStr_(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+function perfMedian_(arr) {
+  var a = arr.slice().sort(function (x, y) { return x - y; }), n = a.length;
+  if (!n) return 0; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+}
+function perfQuantile_(arr, q) {
+  var a = arr.slice().sort(function (x, y) { return x - y; }), n = a.length;
+  if (!n) return 0; if (n === 1) return a[0];
+  var pos = (n - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return a[lo] + (a[hi] - a[lo]) * (pos - lo);
+}
+function perfMode_(counts) {
+  var best = '', bn = 0; Object.keys(counts).sort().forEach(function (k) { if (counts[k] > bn) { bn = counts[k]; best = k; } }); return best;   // التعادل ← الأبجدي الأول (حتمي)
+}
+var PERF_NO_TYPE_ = 'غير محدد';
+function perfType_(v) { var s = String(v === null || v === undefined ? '' : v).replace(/\s+/g, ' ').trim(); return s || PERF_NO_TYPE_; }
+function perfPlate_(t) { return String(t.plate || '').replace(/\s+/g, ''); }
+function perfPct_(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }
+
+/** أوزان معقولة: أرقام ≥ 0 مجموعها > 0 وإلا الافتراضي */
+function perfWeights_(w) {
+  var d = PERF_DEFAULTS.weights, o = {}, sum = 0;
+  Object.keys(d).forEach(function (k) { var v = Number(w && w[k]); o[k] = isFinite(v) && v >= 0 ? v : d[k]; sum += o[k]; });
+  return sum > 0 ? o : { reliability: d.reliability, quality: d.quality, productivity: d.productivity, cost: d.cost };
+}
+
+/** نقص بيانات الرحلة: مصفوفة من weight | plate | place (المقاول يُعالج منفصلًا لأنه مفتاح التجميع) */
+function perfMissing_(t, REV) {
+  var m = [];
+  if (!(perfNum_(t.weight) > 0)) m.push('weight');
+  if (!String(t.plate || '').replace(/\s+/g, '')) m.push('plate');
+  if (!t.loadPlace || !t.unloadPlace || t.loadPlace === REV || t.unloadPlace === REV) m.push('place');
+  return m;
+}
+
+/**
+ * opts: { now: ms, to: 'yyyy-MM-dd', from: 'yyyy-MM-dd', days: 30, review, noContractor: [..], weights, minTrips, idleDays, lowTrips, tolPct, ... }
+ * يرجع {period, weights, ref, contractors[], vehicles[], fleet{}, kpi{}, prev{}, alerts[]}
+ */
+function computePerformance_(trips, rejected, opts) {
+  opts = opts || {};
+  var D0 = PERF_DEFAULTS, REV = opts.review || 'تحتاج مراجعة', W = perfWeights_(opts.weights);
+  var P = {};
+  Object.keys(D0).forEach(function (k) { if (k !== 'weights') { var v = Number(opts[k]); P[k] = isFinite(v) && v >= 0 && opts[k] !== '' && opts[k] !== null && opts[k] !== undefined ? v : D0[k]; } });
+  var NOCO = { '': 1, '—': 1 }; NOCO[REV] = 1; (opts.noContractor || ['بدون مقاول']).forEach(function (x) { NOCO[String(x)] = 1; });
+
+  /* ---- الفترة ---- */
+  var toN = perfDayNum_(opts.to); if (toN === null) toN = Math.floor(((opts.now || Date.now()) + 2 * 36e5) / 864e5);
+  var fromN = perfDayNum_(opts.from), days;
+  if (fromN !== null && fromN <= toN) days = toN - fromN + 1; else { days = Math.round(perfClamp_(Number(opts.days) || 30, 1, 366)); fromN = toN - days + 1; }
+  var prevFrom = fromN - days, prevTo = fromN - 1;
+  var refDays = Math.max(days, 28), refFrom = toN - refDays + 1;
+
+  /* ---- صفوف الرحلات المعتمدة (بتاريخ صالح وبلا ملغاة/مرفوضة/جارية) ---- */
+  var rows = [];
+  (trips || []).forEach(function (t) {
+    if (!t || t.live || t.kind === 'ملغاة' || t.kind === 'مرفوضة') return;
+    var d = perfDayNum_(perfDay_(t)); if (d === null || d > toN) return;
+    var c = String(t.contractor || '').trim(), w = perfNum_(t.weight), p = perfNum_(t.price);
+    rows.push({ t: t, d: d, c: NOCO[c] ? '' : c, p: perfPlate_(t), w: w > 0 ? w : 0, price: p !== null && p > 0 ? p : 0, kind: String(t.kind || ''),
+      miss: perfMissing_(t, REV), est: /^تقدير/.test(String(t.priceRule || '')), exp: 0, an: null });
+  });
+
+  /* ---- نوع كل سيارة = النوع الأكثر تسجيلًا لها في كل رحلاتها (المتوسطات تُحسب لكل نوع على حدة) ---- */
+  var ptc = {};
+  rows.forEach(function (r) { if (!r.p) return; var ty = perfType_(r.t.vehicleType); if (ty === PERF_NO_TYPE_) return; var o = ptc[r.p] = ptc[r.p] || {}; o[ty] = (o[ty] || 0) + 1; });
+  var plateType = {}; Object.keys(ptc).forEach(function (k) { plateType[k] = perfMode_(ptc[k]); });
+  rows.forEach(function (r) { r.ty = r.p ? (plateType[r.p] || PERF_NO_TYPE_) : perfType_(r.t.vehicleType); });
+
+  /* ---- وسيط الوزن لكل سيارة (كل الرحلات المحمّلة) + الرحلات الشاذة ---- */
+  var wByPlate = {};
+  rows.forEach(function (r) { if (r.w > 0 && r.p) (wByPlate[r.p] = wByPlate[r.p] || []).push(r.w); });
+  var medPlate = {};
+  Object.keys(wByPlate).forEach(function (k) { if (wByPlate[k].length >= P.minPerPlate) medPlate[k] = perfMedian_(wByPlate[k]); });
+  rows.forEach(function (r) {
+    if (!(r.w > 0) || medPlate[r.p] === undefined) return;
+    var dev = (r.w - medPlate[r.p]) * 100 / medPlate[r.p];
+    if (Math.abs(dev) >= P.tolPct) r.an = Math.round(dev);
+  });
+
+  /* ---- وسيط سعر الطن لكل (تحميل ← تفريغ + نوع السيارة + تقاوي) → التكلفة المتوقعة لكل رحلة ---- */
+  var grp = {};
+  function gkey(r) { var t = r.t; return [t.loadPlace, t.unloadPlace, t.vehicleType || '', /تقاوي|تقاوى/.test(String(t.itemType || '')) ? 1 : 0].join('|'); }
+  function priced(r) { return r.price > 0 && r.w > 0 && !r.est && r.t.loadPlace && r.t.unloadPlace && r.t.loadPlace !== REV && r.t.unloadPlace !== REV; }
+  rows.forEach(function (r) { if (priced(r)) (grp[gkey(r)] = grp[gkey(r)] || []).push(r.price / r.w); });
+  var gmed = {}; Object.keys(grp).forEach(function (k) { if (grp[k].length >= P.minGroup) gmed[k] = perfMedian_(grp[k]); });
+  rows.forEach(function (r) { if (priced(r)) { var m = gmed[gkey(r)]; if (m) r.exp = m * r.w; } });
+
+  /* ---- المرفوضات بالتاريخ ---- */
+  var rejBy = {};   // مقاول ← أرقام أيام الكارتات المرفوضة (الكارتة بلا تاريخ صالح لا تُحسب في أي فترة)
+  (rejected || []).forEach(function (x) {
+    var d = perfDayNum_(String((x && x.date) || '').slice(0, 10)), c = String((x && x.contractor) || '').trim();
+    if (d === null || NOCO[c]) return;
+    (rejBy[c] = rejBy[c] || []).push(d);
+  });
+  function rejCount(c, a, b) { var n = 0; (rejBy[c] || []).forEach(function (d) { if (d >= a && d <= b) n++; }); return n; }
+
+  function inWin(a, b) { return rows.filter(function (r) { return r.d >= a && r.d <= b; }); }
+  var cur = inWin(fromN, toN), prev = inWin(prevFrom, prevTo), ref = inWin(refFrom, toN);
+
+  /* ---- مجمّع المقاول في نافذة: الأعداد الخام لكل بند ---- */
+  function agg(rs, rejN, endN) {
+    var o = { trips: rs.length, tons: 0, ok: 0, stale: 0, conflict: 0, rejected: rejN, clean: 0, miss: { weight: 0, plate: 0, place: 0 }, incomplete: 0, vd: {}, vdN: 0, vdTons: 0, vdT: {}, actual: 0, expected: 0, costN: 0, anomalies: 0, plates: {} };
+    rs.forEach(function (r) {
+      o.tons += r.w;
+      if (PERF_OK_KINDS_[r.kind]) o.ok++;
+      else if (r.kind === 'تحميل فقط') { if (r.d < endN - P.graceDays) o.stale++; }
+      else if (r.kind === 'تعارض') o.conflict++;
+      if (!r.miss.length) o.clean++; else { o.incomplete++; r.miss.forEach(function (m) { o.miss[m]++; }); }
+      if (r.w > 0 && r.p) {
+        var k = r.p + '|' + r.d, vt = o.vdT[r.ty] = o.vdT[r.ty] || { n: 0, tons: 0 };
+        if (!o.vd[k]) { o.vd[k] = 1; o.vdN++; vt.n++; } o.vdTons += r.w; vt.tons += r.w;
+      }
+      if (r.exp > 0) { o.actual += r.price; o.expected += r.exp; o.costN++; }
+      if (r.an !== null) o.anomalies++;
+      if (r.p) o.plates[r.p] = 1;
+    });
+    return o;
+  }
+  /* ---- مرجع الإنتاجية: الشريحة 90 لإنتاجية المقاولين المؤهلين في نافذة المرجع (٣ مقاولين على الأقل) ---- */
+  var refByC = {}; ref.forEach(function (r) { if (r.c) (refByC[r.c] = refByC[r.c] || []).push(r); });
+  var refT = {};   // نوع ← إنتاجية كل مقاول مؤهل (طن ÷ سيارة×يوم) من هذا النوع فقط
+  Object.keys(refByC).forEach(function (c) {
+    var a = agg(refByC[c], 0, toN); if (a.trips < P.minTrips) return;
+    Object.keys(a.vdT).forEach(function (t) { if (a.vdT[t].n >= P.minTypeDays) (refT[t] = refT[t] || []).push(a.vdT[t].tons / a.vdT[t].n); });
+  });
+  var prodRefT = {}, prodMedT = {}, refInfo = {};
+  Object.keys(refT).forEach(function (t) {
+    var ok = refT[t].length >= P.minTypeContractors;
+    if (ok) { prodRefT[t] = perfQuantile_(refT[t], 0.9); prodMedT[t] = perfMedian_(refT[t]); }
+    refInfo[t] = { ref: ok ? perfR1_(prodRefT[t]) : null, median: ok ? perfR1_(prodMedT[t]) : null, contractors: refT[t].length };
+  });
+  /* مجاميع كل نوع في الفترة (كل المقاولين) — أساس «متوسط الأسطول لنفس النوع» */
+  var fleetT = {};
+  cur.forEach(function (r) {
+    var g = fleetT[r.ty] = fleetT[r.ty] || { type: r.ty, trips: 0, tons: 0, weighedTrips: 0, vd: {}, vdN: 0, vdTons: 0 };
+    g.trips++;
+    if (r.w > 0) { g.tons += r.w; g.weighedTrips++; if (r.p) { var k = r.p + '|' + r.d; if (!g.vd[k]) { g.vd[k] = 1; g.vdN++; } g.vdTons += r.w; } }
+  });
+
+  /* ---- درجة من مجمّع ---- */
+  function scoreOf(a, minT) {
+    var den = a.ok + a.stale + a.conflict + a.rejected, c = {};
+    c.reliability = den > 0 ? 100 * a.ok / den : null;
+    c.quality = a.trips ? 100 * a.clean / a.trips : null;
+    var pn = 0, pd = 0, pm = 0, covN = 0;   // الإنتاجية لكل نوع على حدة: أطنان فعلية ÷ (أيام عمل النوع × مرجع النوع)
+    Object.keys(a.vdT).forEach(function (t) { if (prodRefT[t] > 0) { pn += a.vdT[t].tons; pd += a.vdT[t].n * prodRefT[t]; pm += a.vdT[t].n * prodMedT[t]; covN += a.vdT[t].n; } });
+    var prodIdx = pd > 0 ? 100 * pn / pd : null, prodVsMed = pm > 0 ? pn / pm : null, cover = a.vdN > 0 ? 100 * covN / a.vdN : null;
+    c.productivity = prodIdx !== null ? perfClamp_(prodIdx, 0, 100) : null;
+    var idx = a.expected > 0 && a.costN >= 5 ? a.actual / a.expected : null;
+    c.cost = idx !== null ? perfClamp_(100 - 400 * (idx - 1), 0, 100) : null;
+    var sw = 0, sv = 0, dropped = [];
+    Object.keys(W).forEach(function (k) { if (c[k] === null) dropped.push(k); else { sw += W[k]; sv += W[k] * c[k]; } });
+    var enough = a.trips >= minT && sw > 0;
+    return { comps: c, prodIdx: prodIdx, prodVsMed: prodVsMed, cover: cover, costIndex: idx, score: enough ? sv / sw : null, dropped: dropped, enough: enough };
+  }
+  function statusOf(s) { return s === null ? 'insufficient' : s >= P.strongFrom ? 'strong' : s >= P.weakBelow ? 'mid' : 'weak'; }
+
+  /* ---- المقاولون ---- */
+  var curByC = {}; cur.forEach(function (r) { if (r.c) (curByC[r.c] = curByC[r.c] || []).push(r); });
+  var prevByC = {}; prev.forEach(function (r) { if (r.c) (prevByC[r.c] = prevByC[r.c] || []).push(r); });
+  var allC = {}; Object.keys(curByC).forEach(function (c) { allC[c] = 1; });
+  Object.keys(rejBy).forEach(function (c) { if (rejCount(c, fromN, toN) > 0) allC[c] = 1; });
+  var weeks = 8;
+  function weekWin(k) { return [toN - 7 * k - 6, toN - 7 * k]; }
+  var wkFrom = toN - 7 * weeks + 1, wkByC = {}, wkCache = {};
+  rows.forEach(function (r) { if (r.c && r.d >= wkFrom) (wkByC[r.c] = wkByC[r.c] || []).push(r); });
+  function weekScore(c, k) {
+    var key = c + '\u0001' + k; if (wkCache[key] !== undefined) return wkCache[key];
+    var wv = weekWin(k), rs = (wkByC[c] || []).filter(function (r) { return r.d >= wv[0] && r.d <= wv[1]; });
+    var s = scoreOf(agg(rs, rejCount(c, wv[0], wv[1]), wv[1]), P.trendMinTrips);
+    return (wkCache[key] = s.score === null ? null : Math.round(s.score));
+  }
+  var contractors = Object.keys(allC).map(function (c) {
+    var rs = curByC[c] || [], a = agg(rs, rejCount(c, fromN, toN), toN), s = scoreOf(a, P.minTrips);
+    var pa = agg(prevByC[c] || [], rejCount(c, prevFrom, prevTo), prevTo), ps = scoreOf(pa, P.minTrips);
+    var trend = []; for (var k = 3; k >= 0; k--) trend.push(weekScore(c, k));
+    var weekDelta = trend[3] !== null && trend[2] !== null ? trend[3] - trend[2] : null;
+    return {
+      name: c, trips: a.trips, tons: perfR2_(a.tons), avgTons: a.trips ? perfR2_(a.tons / a.trips) : 0,
+      score: s.score === null ? null : Math.round(s.score), scoreRaw: s.score === null ? null : perfR1_(s.score), status: statusOf(s.score === null ? null : Math.round(s.score)),
+      reliability: s.comps.reliability === null ? null : perfR1_(s.comps.reliability), quality: s.comps.quality === null ? null : perfR1_(s.comps.quality),
+      productivityScore: s.comps.productivity === null ? null : perfR1_(s.comps.productivity), costScore: s.comps.cost === null ? null : perfR1_(s.comps.cost),
+      prodIndex: s.prodIdx === null ? null : perfR1_(s.prodIdx), prodVsMedian: s.prodVsMed === null ? null : perfR2_(s.prodVsMed), prodCover: s.cover === null ? null : Math.round(s.cover), byType: [], costIndex: s.costIndex === null ? null : perfR2_(s.costIndex),
+      costPerTon: null, pricedTrips: 0,
+      dropped: s.dropped, enough: s.enough,
+      ok: a.ok, stale: a.stale, conflict: a.conflict, rejected: a.rejected, rejectedPct: perfPct_(a.rejected, a.trips + a.rejected),
+      incomplete: a.incomplete, missing: a.miss, anomalies: a.anomalies, vehicles: Object.keys(a.plates).length,
+      prevScore: ps.score === null ? null : Math.round(ps.score), trend: trend, weekDelta: weekDelta,
+      idleVehicles: 0, strengths: [], weaknesses: []
+    };
+  });
+  /* تكلفة الطن الفعلية للرحلات المسعّرة (للعرض): إجمالي السعر ÷ أطنان الرحلات المسعّرة */
+  contractors.forEach(function (c) {
+    var pt = 0, pc = 0; (curByC[c.name] || []).forEach(function (r) { if (r.price > 0 && r.w > 0) { pt += r.w; pc += r.price; } });
+    c.costPerTon = pt > 0 ? perfR1_(pc / pt) : null; c.pricedTrips = (curByC[c.name] || []).filter(function (r) { return r.price > 0 && r.w > 0; }).length;
+  });
+  /* تفصيل كل مقاول حسب نوع السيارة (كل نوع على حدة، مقارنًا بمتوسط الأسطول ومرجع نفس النوع) */
+  contractors.forEach(function (c) {
+    var a = agg(curByC[c.name] || [], 0, toN), bt = {};
+    (curByC[c.name] || []).forEach(function (r) { var g = bt[r.ty] = bt[r.ty] || { plates: {}, trips: 0, tons: 0 }; g.trips++; g.tons += r.w; if (r.p) g.plates[r.p] = 1; });
+    c.byType = Object.keys(bt).map(function (t) {
+      var g = bt[t], v = a.vdT[t], prod = v && v.n ? v.tons / v.n : null, ft = fleetT[t], fa = ft && ft.vdN ? ft.vdTons / ft.vdN : null;
+      return { type: t, vehicles: Object.keys(g.plates).length, trips: g.trips, tons: perfR2_(g.tons), days: v ? v.n : 0, prod: prod === null ? null : perfR1_(prod), fleetAvg: fa === null ? null : perfR1_(fa),
+        vsFleet: prod !== null && fa > 0 ? Math.round((prod - fa) * 100 / fa) : null, ref: prodRefT[t] > 0 ? perfR1_(prodRefT[t]) : null, benchmarked: prodRefT[t] > 0 };
+    }).sort(function (x, y) { return y.tons - x.tons || y.trips - x.trips; });
+  });
+
+  /* ---- السيارات ---- */
+  var vm = {};
+  rows.forEach(function (r) {
+    if (!r.p) return;
+    var v = vm[r.p] = vm[r.p] || { plate: String(r.t.plate || '').trim(), key: r.p, last: 0, cur: [], cos: {}, allCos: {} };
+    if (r.d > v.last) v.last = r.d;
+    if (r.c) v.allCos[r.c] = (v.allCos[r.c] || 0) + 1;
+    if (r.d >= fromN) {
+      v.cur.push(r);
+      if (r.c) v.cos[r.c] = (v.cos[r.c] || 0) + 1;
+    }
+  });
+  var lowThr = Math.max(1, Math.ceil(P.lowTrips * days / 30));
+  var vehicles = Object.keys(vm).map(function (k) {
+    var v = vm[k], rs = v.cur, n = rs.length, tons = 0, wd = {}, wdN = 0, wn = 0, days_ = {}, an = [];
+    rs.forEach(function (r) {
+      days_[r.d] = 1;
+      if (r.w > 0) { tons += r.w; wn++; if (!wd[r.d]) { wd[r.d] = 1; wdN++; } }
+      if (r.an !== null) an.push({ card: r.t.card, date: perfDayStr_(r.d), weight: r.w, median: perfR2_(medPlate[k]), devPct: r.an });
+    });
+    an.sort(function (a, b) { return Math.abs(b.devPct) - Math.abs(a.devPct); });
+    var dl = Object.keys(days_).map(Number).sort(function (a, b) { return a - b; }), gap = 0, gapFrom = '', gapTo = '';
+    for (var i = 1; i < dl.length; i++) if (dl[i] - dl[i - 1] - 1 > gap) { gap = dl[i] - dl[i - 1] - 1; gapFrom = perfDayStr_(dl[i - 1] + 1); gapTo = perfDayStr_(dl[i] - 1); }
+    var idleSince = toN - v.last, status;
+    if (!n) status = 'none'; else if (idleSince >= P.idleDays) status = 'idle'; else if (an.length) status = 'anomaly'; else if (n < lowThr) status = 'low'; else status = 'active';
+    var wk = []; for (var q = 0; q < weeks; q++) wk.push(0);
+    return {
+      plate: v.plate, key: k, vehicleType: plateType[k] || PERF_NO_TYPE_, contractor: perfMode_(v.cos) || perfMode_(v.allCos), trips: n, activeDays: dl.length, weighedDays: wdN,
+      tons: perfR2_(tons), prod: wdN ? perfR1_(tons / wdN) : null, avgLoad: wn ? perfR2_(tons / wn) : null, weighed: wn, last: v.last ? perfDayStr_(v.last) : '', idleDays: v.last ? idleSince : null,
+      anomalies: an.length, anomalyList: an.slice(0, 8), gapDays: gap, gapFrom: gapFrom, gapTo: gapTo, status: status, weekly: wk, loadVsType: null, prodVsType: null
+    };
+  });
+  /* رحلات كل سيارة أسبوعيًا (آخر 8 أسابيع، الأقدم أولًا) من كل الرحلات */
+  var vIdx = {}; vehicles.forEach(function (v) { vIdx[v.key] = v; });
+  rows.forEach(function (r) {
+    var v = r.p && vIdx[r.p]; if (!v) return;
+    var k = Math.floor((toN - r.d) / 7); if (k >= 0 && k < weeks) v.weekly[weeks - 1 - k]++;
+  });
+  /* متوسط حمولة النوع (وسيط ≥ 3 سيارات) */
+  var byType = {}; vehicles.forEach(function (v) { if (v.vehicleType && v.avgLoad !== null && v.weighed >= 3) (byType[v.vehicleType] = byType[v.vehicleType] || []).push(v.avgLoad); });
+  var typeMed = {}; Object.keys(byType).forEach(function (t) { if (byType[t].length >= 3) typeMed[t] = perfMedian_(byType[t]); });
+  vehicles.forEach(function (v) { if (typeMed[v.vehicleType] && v.avgLoad !== null) v.loadVsType = Math.round((v.avgLoad - typeMed[v.vehicleType]) * 100 / typeMed[v.vehicleType]); });
+  /* إنتاجية السيارة (طن/يوم) مقابل وسيط سيارات نوعها فقط */
+  var pbT = {}; vehicles.forEach(function (v) { if (v.prod !== null && v.trips > 0) (pbT[v.vehicleType] = pbT[v.vehicleType] || []).push(v.prod); });
+  var pMedT = {}; Object.keys(pbT).forEach(function (t) { if (pbT[t].length >= P.minTypeVehicles) pMedT[t] = perfMedian_(pbT[t]); });
+  vehicles.forEach(function (v) { if (pMedT[v.vehicleType] > 0 && v.prod !== null && v.trips > 0) v.prodVsType = Math.round((v.prod - pMedT[v.vehicleType]) * 100 / pMedT[v.vehicleType]); });
+  /* الترتيب الافتراضي: النوع أولًا ثم الإنتاجية داخل النوع (لا ترتيب يخلط أنواعًا مختلفة) */
+  vehicles.sort(function (a, b) { return (a.vehicleType < b.vehicleType ? -1 : a.vehicleType > b.vehicleType ? 1 : 0) || (b.prod === null ? -1 : b.prod) - (a.prod === null ? -1 : a.prod) || b.trips - a.trips || (a.key < b.key ? -1 : 1); });
+  var idleByC = {}; vehicles.forEach(function (v) { if (v.status === 'idle' && v.contractor) idleByC[v.contractor] = (idleByC[v.contractor] || 0) + 1; });
+  contractors.forEach(function (c) { c.idleVehicles = idleByC[c.name] || 0; });
+
+  /* ---- الأسطول ---- */
+  var cnt = { active: 0, anomaly: 0, low: 0, idle: 0, none: 0 };
+  vehicles.forEach(function (v) { cnt[v.status]++; });
+  var dTrips = {}, dTons = {};
+  cur.forEach(function (r) { dTrips[r.d] = (dTrips[r.d] || 0) + 1; dTons[r.d] = (dTons[r.d] || 0) + r.w; });
+  var daily = [], shown = Math.min(days, 60);
+  for (var dn = toN - shown + 1; dn <= toN; dn++) daily.push({ date: perfDayStr_(dn), trips: dTrips[dn] || 0, tons: perfR2_(dTons[dn] || 0), friday: new Date(dn * 864e5).getUTCDay() === 5 });
+  var curAgg = agg(cur, 0, toN), prevAgg = agg(prev, 0, prevTo);
+  var rt = {};
+  cur.forEach(function (r) {
+    if (!(r.price > 0 && r.w > 0) || r.est || !r.t.loadPlace || !r.t.unloadPlace || r.t.loadPlace === REV || r.t.unloadPlace === REV) return;
+    var k = r.t.loadPlace + ' ← ' + r.t.unloadPlace, g = rt[k] = rt[k] || { route: k, trips: 0, tons: 0, cost: 0 }; g.trips++; g.tons += r.w; g.cost += r.price;
+  });
+  var routes = Object.keys(rt).map(function (k) { var g = rt[k]; return { route: g.route, trips: g.trips, tons: perfR2_(g.tons), cost: perfR2_(g.cost), perTon: perfR1_(g.cost / g.tons) }; })
+    .filter(function (g) { return g.trips >= 3; }).sort(function (a, b) { return b.perTon - a.perTon; });
+  /* حسب نوع السيارة: كل نوع له أرقامه (سيارات، رحلات، أطنان، متوسط الحمولة، طن/سيارة/يوم، الحالات) وترتيبه الخاص */
+  var tcnt = {};
+  vehicles.forEach(function (v) {
+    var g = tcnt[v.vehicleType] = tcnt[v.vehicleType] || { counts: { active: 0, anomaly: 0, low: 0, idle: 0, none: 0 }, vehicles: 0, used: 0, prods: [], cos: {} };
+    g.counts[v.status]++; g.vehicles++; if (v.status !== 'none') g.used++; if (v.prod !== null && v.trips > 0) g.prods.push(v.prod); if (v.contractor) g.cos[v.contractor] = 1;
+  });
+  var typeNames = Object.keys(fleetT); Object.keys(tcnt).forEach(function (t) { if (!fleetT[t]) typeNames.push(t); });
+  var typesOut = typeNames.map(function (t) {
+    var f = fleetT[t] || { trips: 0, tons: 0, weighedTrips: 0, vdN: 0, vdTons: 0 }, g = tcnt[t] || { counts: { active: 0, anomaly: 0, low: 0, idle: 0, none: 0 }, vehicles: 0, used: 0, prods: [], cos: {} }, ri = refInfo[t];
+    return { type: t, vehicles: g.vehicles, used: g.used, trips: f.trips, tons: perfR2_(f.tons), avgLoad: f.weighedTrips ? perfR2_(f.tons / f.weighedTrips) : null, prod: f.vdN ? perfR1_(f.vdTons / f.vdN) : null,
+      medianProd: g.prods.length >= P.minTypeVehicles ? perfR1_(perfMedian_(g.prods)) : null, counts: g.counts, contractors: Object.keys(g.cos).length, ref: ri ? ri.ref : null, refContractors: ri ? ri.contractors : 0 };
+  }).sort(function (a, b) { return b.trips - a.trips || b.vehicles - a.vehicles || (a.type < b.type ? -1 : 1); });
+  var rankByType = {};
+  Object.keys(tcnt).forEach(function (t) {
+    var rk = vehicles.filter(function (v) { return v.vehicleType === t && (v.status === 'active' || v.status === 'anomaly') && v.prod !== null; });
+    if (rk.length < 2) return;
+    var asc = rk.slice().sort(function (a, b) { return a.prod - b.prod || (a.key < b.key ? -1 : 1); }), k = Math.min(5, Math.floor(rk.length / 2));
+    rankByType[t] = { n: rk.length, best: asc.slice(asc.length - k).reverse(), weakest: asc.slice(0, k) };
+  });
+  var unassigned = cur.filter(function (r) { return !r.c; }).length;
+  var fleet = {
+    universe: vehicles.length, used: vehicles.length - cnt.none, counts: cnt, daily: daily, avgDaily: perfR1_(cur.length / days),
+    types: typesOut, rankByType: rankByType, quality: curAgg.trips ? perfR1_(100 * curAgg.clean / curAgg.trips) : null,
+    tons: perfR2_(curAgg.tons), trips: cur.length, unassigned: unassigned, routes: routes.slice(0, 5),
+    anomalyVehicles: vehicles.filter(function (v) { return v.anomalies > 0; }).length
+  };
+
+  /* ---- اتجاه الأسبوع للأسطول: متوسط درجات المقاولين المؤهلين أسبوعيًا (آخر 8 أسابيع، الأقدم أولًا) ---- */
+  var cNames = Object.keys(allC), weeklyScore = [];
+  for (var wk2 = weeks - 1; wk2 >= 0; wk2--) {
+    var wv2 = weekWin(wk2), sum = 0, n2 = 0;
+    cNames.forEach(function (c) { var s = weekScore(c, wk2); if (s !== null) { sum += s; n2++; } });
+    weeklyScore.push({ from: perfDayStr_(wv2[0]), to: perfDayStr_(wv2[1]), avg: n2 ? Math.round(sum / n2) : null, n: n2 });
+  }
+
+  /* ---- المؤشرات العامة + مقارنة بالفترة السابقة ---- */
+  function avgScore(list) { var v = list.filter(function (c) { return c.score !== null; }).map(function (c) { return c.score; }); return v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : null; }
+  var kpi = {
+    trips: cur.length, tons: perfR2_(curAgg.tons),
+    quality: curAgg.trips ? perfR1_(100 * curAgg.clean / curAgg.trips) : null, avgScore: avgScore(contractors), scored: contractors.filter(function (c) { return c.score !== null; }).length
+  };
+  var pk = {
+    trips: prev.length, tons: perfR2_(prevAgg.tons),
+    quality: prevAgg.trips ? perfR1_(100 * prevAgg.clean / prevAgg.trips) : null, avgScore: avgScore(contractors.map(function (c) { return { score: c.prevScore }; }))
+  };
+
+  /* ---- نقاط القوة والضعف تلقائيًا (كل جملة بمعطيات المقاول نفسها) ---- */
+  function f1(n) { return String(perfR1_(n)); }
+  contractors.forEach(function (c) {
+    var S = c.strengths, Wk = c.weaknesses;
+    if (!c.enough) return;
+    if (c.prodVsMedian !== null && c.prodVsMedian >= 1.05) S.push('إنتاجيته أعلى من وسيط المقاولين لنفس أنواع سياراته بنحو ' + Math.round((c.prodVsMedian - 1) * 100) + '٪');
+    if (c.reliability !== null && c.reliability >= 90) S.push(f1(c.reliability) + '٪ من رحلاته مكتملة');
+    if (c.quality !== null && c.quality >= 90) S.push('بياناته كاملة في ' + f1(c.quality) + '٪ من رحلاته');
+    if (c.costIndex !== null && c.costIndex <= 0.97) S.push('تكلفة الطن أقل من المعتاد لنفس المسارات بنحو ' + Math.round((1 - c.costIndex) * 100) + '٪');
+    if (c.weekDelta !== null && c.weekDelta >= 3) S.push('درجته تحسّنت ' + c.weekDelta + ' نقطة عن الأسبوع الماضي');
+    if (c.quality !== null && c.quality < 80) Wk.push(f1(100 - c.quality) + '٪ من رحلاته ناقصة (وزن أو مكان أو سيارة) — ' + c.incomplete + ' رحلة');
+    if (c.reliability !== null && c.reliability < 80) Wk.push('نسبة الرحلات المكتملة ' + f1(c.reliability) + '٪ (تحميل بلا تفريغ أو تعارض أو كارتات مرفوضة)');
+    if (c.prodVsMedian !== null && c.prodVsMedian <= 0.9) Wk.push('إنتاجيته أقل من وسيط المقاولين لنفس أنواع سياراته بنحو ' + Math.round((1 - c.prodVsMedian) * 100) + '٪');
+    if (c.costIndex !== null && c.costIndex >= 1.05) Wk.push('تكلفة الطن أعلى من المعتاد لنفس المسارات بنحو ' + Math.round((c.costIndex - 1) * 100) + '٪');
+    if (c.anomalies > 0) Wk.push(c.anomalies + ' رحلة بوزن بعيد عن المعتاد لنفس السيارة');
+    if (c.weekDelta !== null && c.weekDelta <= -3) Wk.push('درجته نزلت ' + Math.abs(c.weekDelta) + ' نقطة عن الأسبوع الماضي');
+    if (c.rejected >= 3 && c.rejectedPct >= 20) Wk.push(f1(c.rejectedPct) + '٪ من كارتاته مرفوضة (' + c.rejected + ')');
+    if (c.idleVehicles >= 2) Wk.push(c.idleVehicles + ' سيارات بلا رحلة منذ ' + P.idleDays + ' يومًا أو أكثر');
+  });
+  contractors.sort(function (a, b) { return (b.score === null ? -1 : b.score) - (a.score === null ? -1 : a.score) || b.trips - a.trips; });
+
+  /* ---- تنبيهات الأداء (كل تنبيه: مستوى + نوع + نص + القسم الذي يُعالج فيه) ---- */
+  var alerts = [];
+  function add(level, kind, text, sec, who) { alerts.push({ level: level, kind: kind, text: text, sec: sec || '', who: who || '' }); }
+  contractors.forEach(function (c) {
+    var t = c.trend;
+    if (t.length === 4 && t.every(function (x) { return x !== null; }) && t[0] > t[1] && t[1] > t[2] && t[2] > t[3]) add('err', 'declining', 'مقاول «' + c.name + '» درجته نزلت 3 أسابيع ورا بعض (' + t[0] + ' ← ' + t[3] + ')', 'perf', c.name);
+    if (c.enough && c.incomplete >= 10 && c.quality !== null && c.quality < 80) add('warn', 'datagap', 'مقاول «' + c.name + '»: ' + c.incomplete + ' رحلة ناقصة بيانات — بتقلّل درجته', 'cmpl', c.name);
+    if (c.idleVehicles >= 2) add('info', 'idle', c.idleVehicles + ' سيارات تابعة لمقاول «' + c.name + '» بلا أي رحلة منذ ' + P.idleDays + ' يومًا أو أكثر', 'perf', c.name);
+    if (t.length === 4 && t.every(function (x) { return x !== null; }) && t[0] < t[1] && t[1] < t[2] && t[2] < t[3]) add('ok', 'improving', 'مقاول «' + c.name + '» في تحسّن 3 أسابيع ورا بعض (' + t[0] + ' ← ' + t[3] + ')', 'perf', c.name);
+  });
+  vehicles.forEach(function (v) { if (v.anomalies >= 3) add('warn', 'weights', 'سيارة ' + v.plate + ': ' + v.anomalies + ' رحلات بوزن بعيد عن المعتاد لنفس السيارة', 'perf', v.plate); });
+  var extNoC = cur.filter(function (r) { return r.kind === 'من ملف خارجي' && !r.c; }).length;
+  if (extNoC) add('warn', 'extmatch', extNoC + ' رحلة من ملف خارجي بلا مقاول معروف — تحتاج مطابقة', 'cmpl');
+  var lvl = { err: 0, warn: 1, info: 2, ok: 3 };
+  alerts.sort(function (a, b) { return lvl[a.level] - lvl[b.level]; });
+
+  return {
+    period: { from: perfDayStr_(fromN), to: perfDayStr_(toN), days: days, prevFrom: perfDayStr_(prevFrom), prevTo: perfDayStr_(prevTo) },
+    weights: W, params: P, ref: { byType: refInfo, lowThreshold: lowThr },
+    contractors: contractors, vehicles: vehicles, fleet: fleet, kpi: kpi, prev: pk, weeklyScore: weeklyScore, alerts: alerts
+  };
+}
+
+  /**
  * 23 · رسالة حالة رحلة جاهزة للنسخ (دالة نقية). لا إرسال ولا ربط واتساب: الموظف ينسخها ويبعتها بنفسه.
  */
 function tripStatusMsg_(t) {
@@ -6624,6 +7123,314 @@ function api_expenseDelete(id, pin) {
     h+='<div class="box"><h3>سجل التعديلات اليدوية ('+cl.length+')</h3><p class="sub">كل تعديل من «مراجعة وتعديل يدوي»: القيمة القديمة والجديدة ومن عدّل.</p>'+
       insTbl(['الوقت','بواسطة','كارتة','الحقل','من','إلى','السبب'],cl.slice(0,60).map(function(c){ return '<tr><td class="ph">'+esc(c.at)+'</td><td>'+esc(c.by||'—')+'</td><td class="ph">'+esc(c.card)+'</td><td>'+esc(c.field)+'</td><td>'+esc(c.oldV||'—')+'</td><td>'+esc(c.newV||'—')+'</td><td>'+esc(String(c.reason||'').slice(0,80))+'</td></tr>'; }))+'</div>';
     return h;
+  }
+
+    /* ================= لوحة الأداء: المقاولون · السيارات · الأسطول (قراءة فقط — computePerformance_) =================
+     كل رقم يُحسب من الرحلات والمرفوضات المحمّلة في الصفحة ولا يغيّر أي رحلة. التعريفات الكاملة في 47_Perf.gs وتظهر للمستخدم في «كيف تُحسب الدرجة». */
+  A.pf={tab:'co',per:'30',from:'',to:'',sel:'',vsel:'',vq:'',vty:'',vco:'',vst:'all',vlim:100,rk:'',cache:null,key:'',setOpen:false};
+  var PF_COMP=[['reliability','الالتزام','نسبة الرحلات المكتملة من (المكتملة + تحميل بلا تفريغ بعد مهلة يوم + تعارض + كارتات مرفوضة)'],
+    ['quality','جودة البيانات','نسبة الرحلات التي ليس فيها نقص في الوزن أو السيارة أو مكان التحميل/التفريغ'],
+    ['productivity','الإنتاجية','أطنان لكل سيارة في اليوم لكل نوع سيارة على حدة (التريلا مع التريلا والجامبو مع الجامبو وهكذا)، مقارنةً بالشريحة 90 بين المقاولين لنفس النوع (تساوي 100). نوع بأقل من 3 مقاولين مؤهلين لا مرجع له فيُستبعد ويُذكر'],
+    ['cost','التكلفة','تكلفة الطن الفعلية مقابل المتوقعة لنفس المسار ونوع السيارة (المتوقعة = وسيط الأسعار الفعلية؛ 1.00 فأقل = 100 وكل زيادة 1٪ تخصم 4)']];
+  var PF_CSC={reliability:'reliability',quality:'quality',productivity:'productivityScore',cost:'costScore'};
+  var PF_ST={strong:['قوي','good'],mid:['متوسط','warn'],weak:['ضعيف','bad'],insufficient:['بيانات غير كافية','info']};
+  var PF_VST=[['all','الكل'],['active','نشطة'],['anomaly','أوزان شاذة'],['low','قليلة النشاط'],['idle','خاملة'],['none','بلا رحلات بالفترة']];
+  var PF_VCH={active:'good',anomaly:'warn',low:'info',idle:'bad',none:'info'};
+  function pfEnsure(){
+    var S=A.S; if(!S) return {weights:{reliability:30,quality:25,productivity:25,cost:20},minTrips:10,idleDays:14,lowTrips:5,tolPct:25};
+    var P=S.perf=S.perf||{}; P.weights=P.weights||{};
+    [['reliability',30],['quality',25],['productivity',25],['cost',20]].forEach(function(x){ if(typeof P.weights[x[0]]!=='number') P.weights[x[0]]=x[1]; });
+    [['minTrips',10],['idleDays',14],['lowTrips',5],['tolPct',25]].forEach(function(x){ if(typeof P[x[0]]!=='number') P[x[0]]=x[1]; });
+    return P;
+  }
+  function pfN(n){ return n===null||n===undefined||n===''||!isFinite(n)?'—':Number(n).toLocaleString('en-US'); }
+  function pfD(n,k){ return n===null||n===undefined||!isFinite(n)?'—':Number(Number(n).toFixed(k===undefined?1:k)).toLocaleString('en-US'); }
+  function pfPct(n){ return n===null||n===undefined||!isFinite(n)?'—':pfD(n,1)+'٪'; }
+  function pfDm(iso){ var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(iso||''); return m?m[2]+'/'+m[1]:'—'; }
+  function pfIso(ms){ return new Date(ms).toISOString().slice(0,10); }
+  function pfLatest(){ var best=''; (D.trips||[]).forEach(function(t){ if(t.live||t.kind==='ملغاة') return; var d=String(t.lastAt||t.loadAt||t.unloadAt||'').slice(0,10); if(d>best&&/^\d{4}-\d{2}-\d{2}$/.test(d)) best=d; }); return best; }
+  function pfPeriod(){
+    var f=A.pf, today=pfIso(Date.now()+2*36e5);
+    if(f.per==='7') return {days:7,to:today};
+    if(f.per==='month') return {from:today.slice(0,8)+'01',to:today};
+    if(f.per==='custom'&&/^\d{4}-\d{2}-\d{2}$/.test(f.from)&&/^\d{4}-\d{2}-\d{2}$/.test(f.to)&&f.from<=f.to) return {from:f.from,to:f.to};
+    return {days:30,to:today};
+  }
+  function pfData(){
+    var f=A.pf, P=pfEnsure(), per=pfPeriod(), sc=((A.S&&A.S.contractors&&A.S.contractors.noContractorLabel)||'بدون مقاول');
+    var key=[(D.trips||[]).length,(D.rejected||[]).length,f.per,f.from,f.to,JSON.stringify(P),sc,((D.status&&D.status.lastImport&&D.status.lastImport.at)||''),Math.floor(Date.now()/36e5)].join('|');
+    if(f.key===key&&f.cache) return f.cache;
+    var o={now:Date.now(),review:NEEDS_REVIEW_UI,noContractor:[sc],weights:P.weights,minTrips:P.minTrips,idleDays:P.idleDays,lowTrips:P.lowTrips,tolPct:P.tolPct,to:per.to};
+    if(per.from) o.from=per.from; else o.days=per.days;
+    f.cache=computePerformance_(D.trips||[],D.rejected||[],o); f.key=key; return f.cache;
+  }
+  function pfStChip(st){ var x=PF_ST[st]||PF_ST.insufficient; return '<span class="chip2 '+x[1]+'">'+x[0]+'</span>'; }
+  function pfSpark(vals){
+    var pts=[], n=vals.length, W=72, H=22, ok=vals.filter(function(v){ return v!==null; }).length;
+    if(ok<2) return '<span class="pf-na" title="أسبوعان على الأقل بعدد رحلات كافٍ">—</span>';
+    var segs=[], cur=[]; vals.forEach(function(v,i){ if(v===null){ if(cur.length) segs.push(cur); cur=[]; return; } cur.push([n>1?i*(W-6)/(n-1)+3:W/2,H-3-(H-6)*v/100]); }); if(cur.length) segs.push(cur);
+    var last=null; vals.forEach(function(v,i){ if(v!==null) last=[n>1?i*(W-6)/(n-1)+3:W/2,H-3-(H-6)*v/100]; });
+    return '<svg class="pf-spark" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="اتجاه آخر 4 أسابيع: '+vals.map(function(v){ return v===null?'—':v; }).join('، ')+'">'+segs.map(function(s){ return '<polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+s.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'"/>'; }).join('')+(last?'<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.4" fill="currentColor"/>':'')+'</svg>';
+  }
+  function pfRing(score,st){
+    var r=34, c=2*Math.PI*r, off=score===null?c:c*(1-score/100);
+    return '<svg class="pf-ring pf-s-'+st+'" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="'+(score===null?'لا توجد درجة':'الدرجة '+score+' من 100')+'"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="8"/>'+(score===null?'':'<circle cx="42" cy="42" r="'+r+'" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 42 42)"/>')+'<text x="42" y="48" text-anchor="middle" class="pf-ringn">'+(score===null?'—':score)+'</text></svg>';
+  }
+  function pfDelta(cur,prev,kind){
+    if(cur===null||cur===undefined||prev===null||prev===undefined||!isFinite(cur)||!isFinite(prev)) return '<span class="pf-d pf-dn" title="لا توجد بيانات للفترة السابقة">—</span>';
+    var d=cur-prev; if(kind==='pts'){ if(Math.abs(d)<0.05) return '<span class="pf-d pf-dn">= بلا تغيير</span>'; return '<span class="pf-d '+(d>0?'pf-up':'pf-dw')+'">'+(d>0?'▲ ':'▼ ')+pfD(Math.abs(d),1)+' نقطة</span>'; }
+    if(!prev) return '<span class="pf-d pf-dn">—</span>';
+    var p=d*100/prev; if(Math.abs(p)<0.05) return '<span class="pf-d pf-dn">= بلا تغيير</span>';
+    return '<span class="pf-d '+(kind==='vol'?'pf-dn':(p>0?'pf-up':'pf-dw'))+'">'+(p>0?'▲ ':'▼ ')+pfD(Math.abs(p),1)+'٪</span>';
+  }
+  function pfKpi(label,val,delta,hint){ return '<div class="pf-kpi"><small>'+label+'</small><b>'+val+'</b>'+(delta||'')+(hint?'<em>'+hint+'</em>':'')+'</div>'; }
+  function pfCsvCell(v){ if(v===null||v===undefined) return ''; var s=String(v); if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s)) s="'"+s; return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+  function pfDownload(name,rows){
+    var txt=rows.map(function(r){ return r.map(pfCsvCell).join(','); }).join('\r\n');
+    try{ var b=new Blob(['﻿'+txt],{type:'text/csv;charset=utf-8'}), u=URL.createObjectURL(b), el=document.createElement('a'); el.href=u; el.download=name; document.body.appendChild(el); el.click(); setTimeout(function(){ URL.revokeObjectURL(u); el.remove(); },600); }catch(e){}
+  }
+  function pfTarget(){ return SECS.some(function(x){ return x[0]==='cmpl'; })?'cmpl':'review'; }
+
+  /* ---------- أعلى الصفحة: الفترة + التبويبات + المؤشرات ---------- */
+  function pfHead(P){
+    var f=A.pf, h='<div class="pf-top"><div><h2>لوحة الأداء</h2><p class="lead">أداء المقاولين والسيارات والأسطول من رحلاتك الفعلية. قراءة فقط — لا تغيّر أي رحلة.</p></div>';
+    h+='<div class="pf-tools"><span class="seg" role="group" aria-label="الفترة">'+[['7','آخر 7 أيام'],['30','آخر 30 يومًا'],['month','هذا الشهر'],['custom','مخصّص']].map(function(x){ return '<button data-a="pf-per" data-v="'+x[0]+'" aria-pressed="'+(f.per===x[0])+'">'+x[1]+'</button>'; }).join('')+'</span>';
+    if(f.per==='custom') h+='<label class="pf-dt">من <input type="date" data-a="pf-from" value="'+attr(f.from)+'" aria-label="من تاريخ"></label><label class="pf-dt">إلى <input type="date" data-a="pf-to" value="'+attr(f.to)+'" aria-label="إلى تاريخ"></label>';
+    h+='<button class="abtn sm" data-a="pf-csv">'+ico('download')+' تنزيل CSV</button></div></div>';
+    h+='<p class="sub pf-range">الفترة: <b>'+pfDm(P.period.from)+'</b> ← <b>'+pfDm(P.period.to)+'</b> ('+P.period.days+' يومًا) · مقارنة بـ '+pfDm(P.period.prevFrom)+' ← '+pfDm(P.period.prevTo)+'</p>';
+    if(f.per==='custom'&&!(/^\d{4}-\d{2}-\d{2}$/.test(f.from)&&/^\d{4}-\d{2}-\d{2}$/.test(f.to)&&f.from<=f.to)) h+='<div class="lint warn"><span>⚠</span><span class="grow">اختار تاريخ البداية والنهاية (البداية قبل النهاية أو تساويها). معروض الآن آخر 30 يومًا.</span></div>';
+    return h;
+  }
+  function pfKpis(P){
+    var k=P.kpi, p=P.prev, F=P.fleet;
+    return '<div class="pf-kpis">'+
+      pfKpi('متوسط درجة المقاولين',k.avgScore===null?'—':k.avgScore,pfDelta(k.avgScore,p.avgScore,'pts'),k.scored+' مقاول مؤهل')+
+      pfKpi('الرحلات',pfN(k.trips),pfDelta(k.trips,p.trips,'vol'),'')+
+      pfKpi('الأطنان',pfD(k.tons,1),pfDelta(k.tons,p.tons,'vol'),pfN(F.types.length)+' نوع سيارة (متوسط كل نوع على حدة)')+
+      pfKpi('جودة البيانات',pfPct(k.quality),pfDelta(k.quality,p.quality,'pts'),'رحلات بلا نقص')+
+      pfKpi('سيارات عملت',pfN(F.used)+' / '+pfN(F.universe),'','من سيارات ظهرت في الرحلات')+'</div>';
+  }
+  function pfEmpty(P){
+    var lt=pfLatest(); if(P.kpi.trips>0) return '';
+    return '<div class="box"><div class="empty">لا توجد رحلات في هذه الفترة.'+(lt?'<div style="margin-top:10px"><button class="abtn pri" data-a="pf-latest" data-v="'+lt+'">اعرض 30 يومًا تنتهي عند آخر رحلة مسجّلة ('+pfDm(lt)+')</button></div>':'')+'</div></div>';
+  }
+
+  /* ---------- تبويب المقاولين ---------- */
+  function pfContractors(P){
+    var f=A.pf, list=P.contractors, scored=0, h='';
+    if(!list.length) return '<div class="box"><div class="empty">لا يوجد مقاولون في هذه الفترة.</div></div>';
+    if(!f.sel||!list.some(function(c){ return c.name===f.sel; })) f.sel=list[0].name;
+    var rows=list.map(function(c){
+      var rank=c.score===null?'—':(++scored);
+      return '<tr class="pf-row'+(c.name===f.sel?' on':'')+'" data-a="pf-sel" data-v="'+attr(c.name)+'" tabindex="0" role="button" aria-pressed="'+(c.name===f.sel)+'"><td class="pf-rk">'+rank+'</td><td><b>'+esc(c.name)+'</b><small>'+pfN(c.trips)+' رحلة</small></td>'+
+        '<td>'+(c.score===null?'<span class="pf-na">—</span>':'<div class="pf-sc pf-s-'+c.status+'"><span class="pf-bar"><i style="width:'+c.score+'%"></i></span><b>'+c.score+'</b></div>')+'</td>'+
+        '<td>'+(c.enough?pfPct(c.reliability):'—')+'</td><td>'+(c.enough?pfPct(c.quality):'—')+'</td><td>'+(c.enough&&c.prodIndex!==null?pfD(c.prodIndex,1)+'٪':'—')+'</td>'+
+        '<td>'+(c.enough&&c.costIndex!==null?(c.costIndex>1?'+':c.costIndex<1?'−':'')+Math.abs(Math.round((c.costIndex-1)*100))+'٪':'—')+'</td>'+
+        '<td class="pf-s-'+c.status+'">'+pfSpark(c.trend)+'</td><td>'+pfStChip(c.status)+'</td></tr>';
+    }).join('');
+    h+='<div class="pf-grid"><div class="box pf-main"><h3>درجة كل مقاول</h3><p class="sub">اضغط على صف لعرض التفاصيل. المقاول بأقل من '+P.params.minTrips+' رحلات في الفترة بلا درجة. «التكلفة» = الفرق عن المتوقع لنفس المسارات (سالب = أرخص من المعتاد).</p>'+
+      '<div class="tblwrap pf-tw"><table class="tbl pf-tbl"><thead><tr><th>#</th><th>المقاول</th><th>الدرجة</th><th>الالتزام</th><th>جودة البيانات</th><th title="أطنان لكل سيارة في اليوم، كل نوع سيارة مقابل مرجع نوعه">الإنتاجية (٪ من مرجع النوع)</th><th>التكلفة</th><th>آخر 4 أسابيع</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+    h+='<div class="pf-side">'+pfCoDetail(P,list.filter(function(c){ return c.name===f.sel; })[0])+'</div></div>';
+    h+=pfWeekly(P)+pfAlerts(P);
+    return h;
+  }
+  function pfCoDetail(P,c){
+    if(!c) return '';
+    var Wt=P.weights, sw=0; PF_COMP.forEach(function(x){ if(c.dropped.indexOf(x[0])<0) sw+=Wt[x[0]]; });
+    var h='<div class="box"><div class="pf-dh">'+pfRing(c.score,c.status)+'<div><h3>'+esc(c.name)+'</h3>'+pfStChip(c.status)+(c.prevScore!==null&&c.score!==null?'<small>الفترة السابقة: '+c.prevScore+'</small>':'')+'</div></div>';
+    if(!c.enough){
+      h+='<div class="lint info"><span>ℹ</span><span class="grow">بيانات غير كافية: '+pfN(c.trips)+' رحلة فقط في الفترة (الحد الأدنى '+P.params.minTrips+'). لا تُحسب درجة حتى لا تُبنى حكم على عدد صغير.</span></div></div>';
+      return h;
+    }
+    h+='<h4>مكوّنات الدرجة</h4><div class="pf-comps">';
+    PF_COMP.forEach(function(x){
+      var v=c[PF_CSC[x[0]]], dr=c.dropped.indexOf(x[0])>=0, w=dr||!sw?0:Wt[x[0]]*100/sw;
+      h+='<div class="pf-comp" title="'+attr(x[2])+'"><span>'+x[1]+' <small>'+(dr?'غير محسوب':pfD(w,0)+'٪')+'</small></span>'+(dr?'<span class="pf-na">بيانات غير كافية</span>':'<span class="pf-bar"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></span><b>'+pfD(v,1)+'</b>')+'</div>';
+    });
+    h+='</div>';
+    if(c.dropped.length) h+='<p class="sub">البنود غير المحسوبة سقطت من الدرجة وتمّت إعادة موازنة الأوزان على الباقي.</p>';
+    h+='<h4>الإنتاجية حسب نوع السيارة (كل نوع على حدة)</h4>'+insTbl(['النوع','سيارات','رحلات','أطنان','طن/سيارة/يوم','متوسط الأسطول لنوعه','الفرق','مرجع النوع'],c.byType.map(function(b){
+      return '<tr><td>'+esc(b.type)+'</td><td>'+pfN(b.vehicles)+'</td><td>'+pfN(b.trips)+'</td><td>'+pfD(b.tons,1)+'</td><td><b>'+(b.prod===null?'—':pfD(b.prod,1))+'</b></td><td>'+(b.fleetAvg===null?'—':pfD(b.fleetAvg,1))+'</td><td>'+(b.vsFleet===null?'—':(b.vsFleet>0?'+':b.vsFleet<0?'−':'')+Math.abs(b.vsFleet)+'٪')+'</td><td>'+(b.benchmarked?pfD(b.ref,1):'<span class="pf-na" title="أقل من 3 مقاولين مؤهلين في هذا النوع، فلا مرجع له">غير متاح</span>')+'</td></tr>';
+    }));
+    if(c.prodCover!==null&&c.prodCover<100) h+='<p class="sub">درجة الإنتاجية محسوبة على '+c.prodCover+'٪ من أيام عمل سياراته؛ الباقي أنواع بلا مرجع (غير متاح).</p>';
+    h+='<h4>نقاط خُصمت من 100</h4><div class="pf-comps">';
+    PF_COMP.forEach(function(x){
+      if(c.dropped.indexOf(x[0])>=0||!sw) return; var v=c[PF_CSC[x[0]]], lost=Wt[x[0]]/sw*(100-v);
+      h+='<div class="pf-comp"><span>'+x[1]+'</span><span class="pf-bar pf-lostbar"><i style="width:'+Math.min(100,lost*100/Math.max(1,100-(c.scoreRaw||0))).toFixed(1)+'%"></i></span><b>−'+pfD(lost,1)+'</b></div>';
+    });
+    h+='</div>';
+    h+='<h4>نقاط القوة</h4>'+(c.strengths.length?'<ul class="pf-ul pf-good">'+c.strengths.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>':'<p class="sub">لا توجد نقطة بارزة محسوبة في هذه الفترة.</p>');
+    h+='<h4>نقاط الضعف</h4>'+(c.weaknesses.length?'<ul class="pf-ul pf-bad">'+c.weaknesses.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>':'<p class="sub">لا توجد نقاط ضعف محسوبة.</p>');
+    if(c.incomplete) h+='<button class="abtn pri" data-a="pf-open" data-co="'+attr(c.name)+'">افتح رحلاته الناقصة ('+pfN(c.incomplete)+')</button>';
+    return h+'</div>';
+  }
+  function pfWeekly(P){
+    var ws=P.weeklyScore, W=560, H=150, L=30, R=10, T=10, B=26, n=ws.length, ok=ws.filter(function(x){ return x.avg!==null; }).length;
+    var h='<div class="box"><h3>متوسط درجة المقاولين أسبوعيًا</h3><p class="sub">متوسط درجات المقاولين المؤهلين (بعدد رحلات كافٍ) في كل أسبوع، آخر 8 أسابيع.</p>';
+    if(ok<2) return h+'<div class="empty">لا توجد بيانات أسبوعية كافية للرسم.</div></div>';
+    function X(i){ return L+(W-L-R)*i/(n-1); } function Y(v){ return T+(H-T-B)*(1-v/100); }
+    var svg='<svg class="pf-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="متوسط الدرجة الأسبوعي: '+ws.map(function(x){ return pfDm(x.to)+' = '+(x.avg===null?'—':x.avg); }).join('، ')+'">';
+    [0,50,100].forEach(function(g){ svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" class="pf-ax">'+g+'</text>'; });
+    var seg=[], cur=[]; ws.forEach(function(x,i){ if(x.avg===null){ if(cur.length) seg.push(cur); cur=[]; } else cur.push([X(i),Y(x.avg)]); }); if(cur.length) seg.push(cur);
+    seg.forEach(function(s){ svg+='<polyline fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="'+s.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'"/>'; });
+    ws.forEach(function(x,i){ svg+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="pf-ax">'+pfDm(x.to)+'</text>'; if(x.avg!==null) svg+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x.avg).toFixed(1)+'" r="3.4" fill="var(--accent)"><title>'+pfDm(x.from)+' ← '+pfDm(x.to)+': '+x.avg+' ('+x.n+' مقاول)</title></circle><text x="'+X(i).toFixed(1)+'" y="'+(Y(x.avg)-8).toFixed(1)+'" text-anchor="middle" class="pf-av">'+x.avg+'</text>'; });
+    return h+svg+'</svg></div>';
+  }
+  function pfAlerts(P){
+    var h='<div class="box"><h3>تنبيهات الأداء ('+P.alerts.length+')</h3>';
+    if(!P.alerts.length) return h+'<div class="lint info"><span class="grow">✓ لا توجد تنبيهات أداء في هذه الفترة.</span></div></div>';
+    P.alerts.slice(0,30).forEach(function(x){
+      h+='<div class="lint '+(x.level==='ok'?'info':x.level)+'"><span>'+(x.level==='err'?'⛔':x.level==='warn'?'⚠':x.level==='ok'?'✓':'ℹ')+'</span><span class="grow">'+esc(x.text)+'</span>'+
+        (x.sec==='cmpl'?'<button class="abtn sm" data-a="pf-open" data-co="'+attr(x.who)+'">افتح</button>':x.who?'<button class="abtn sm" data-a="pf-goto" data-who="'+attr(x.who)+'" data-k="'+attr(x.kind)+'">عرض</button>':'')+'</div>';
+    });
+    return h+'</div>';
+  }
+
+  /* ---------- تبويب السيارات ---------- */
+  function pfVehicles(P){
+    var f=A.pf, V=P.vehicles, types={}, cos={}, cnt={all:V.length,active:0,anomaly:0,low:0,idle:0,none:0};
+    V.forEach(function(v){ cnt[v.status]++; if(v.vehicleType) types[v.vehicleType]=1; if(v.contractor) cos[v.contractor]=1; });
+    var q=nz(f.vq), list=V.filter(function(v){ return (f.vst==='all'||v.status===f.vst)&&(!f.vty||v.vehicleType===f.vty)&&(!f.vco||v.contractor===f.vco)&&(!q||nz(v.plate).indexOf(q)>=0); });
+    if(!V.length) return '<div class="box"><div class="empty">لا توجد سيارات برقم لوحة في الرحلات.</div></div>';
+    if(!f.vsel||!V.some(function(v){ return v.key===f.vsel; })) f.vsel=(list[0]||V[0]).key;
+    var h='<div class="box"><div class="pf-fbar"><input type="search" class="pf-q" data-a="pf-vq" value="'+attr(f.vq)+'" placeholder="ابحث برقم اللوحة…" aria-label="بحث برقم اللوحة" autocomplete="off">'+
+      '<select data-a="pf-vty" aria-label="نوع السيارة"><option value="">كل الأنواع</option>'+Object.keys(types).sort().map(function(t){ return '<option value="'+attr(t)+'"'+(f.vty===t?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select>'+
+      '<select data-a="pf-vco" aria-label="المقاول"><option value="">كل المقاولين</option>'+Object.keys(cos).sort().map(function(t){ return '<option value="'+attr(t)+'"'+(f.vco===t?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select></div>'+
+      '<div class="chips pf-chips" role="group" aria-label="حالة السيارة">'+PF_VST.map(function(x){ return '<button class="chip" data-a="pf-vst" data-v="'+x[0]+'" aria-pressed="'+(f.vst===x[0])+'">'+x[1]+' <b>'+cnt[x[0]]+'</b></button>'; }).join('')+'</div>'+
+      '<p class="sub">«خاملة» = آخر رحلة قبل '+P.params.idleDays+' يومًا أو أكثر · «قليلة النشاط» = أقل من '+P.ref.lowThreshold+' رحلات في هذه الفترة · «أوزان شاذة» = رحلة أو أكثر وزنها يبعد '+P.params.tolPct+'٪ فأكثر عن وسيط نفس السيارة (٥ رحلات موزونة فأكثر).</p></div>';
+    var sel=f.vty&&P.fleet.types.filter(function(x){ return x.type===f.vty; })[0];
+    if(sel) h+='<div class="box pf-tysum"><b>'+esc(sel.type)+'</b> — متوسط هذا النوع وحده: '+(sel.prod===null?'—':pfD(sel.prod,1))+' طن/سيارة/يوم · متوسط الحمولة '+(sel.avgLoad===null?'—':pfD(sel.avgLoad,2))+' طن · '+pfN(sel.used)+' سيارة عملت من '+pfN(sel.vehicles)+(sel.medianProd!==null?' · وسيط السيارات '+pfD(sel.medianProd,1):'')+'</div>';
+    var lim=Math.max(100,f.vlim), shown=list.slice(0,lim);
+    var rows=shown.map(function(v){
+      return '<tr class="pf-row'+(v.key===f.vsel?' on':'')+'" data-a="pf-vsel" data-v="'+attr(v.key)+'" tabindex="0" role="button" aria-pressed="'+(v.key===f.vsel)+'"><td class="ph">'+esc(v.plate)+'</td><td>'+esc(v.vehicleType||'—')+'</td><td>'+esc(v.contractor||'—')+'</td><td>'+pfN(v.trips)+'</td><td>'+pfN(v.activeDays)+'</td><td>'+pfD(v.tons,1)+'</td><td>'+(v.prod===null?'—':pfD(v.prod,1)+(v.prodVsType!==null&&Math.abs(v.prodVsType)>=10?' <small>('+(v.prodVsType>0?'+':'−')+Math.abs(v.prodVsType)+'٪ عن نوعها)</small>':''))+'</td><td>'+(v.avgLoad===null?'—':pfD(v.avgLoad,2)+(v.loadVsType!==null&&Math.abs(v.loadVsType)>=10?' <small>('+(v.loadVsType>0?'+':'−')+Math.abs(v.loadVsType)+'٪ عن النوع)</small>':''))+'</td><td>'+(v.last?pfDm(v.last)+(v.idleDays!==null?' <small>(قبل '+v.idleDays+' يوم)</small>':''):'—')+'</td><td><span class="chip2 '+PF_VCH[v.status]+'">'+(PF_VST.filter(function(x){ return x[0]===v.status; })[0]||['','—'])[1]+'</span></td></tr>';
+    }).join('');
+    h+='<div class="pf-grid"><div class="box pf-main"><h3>السيارات ('+pfN(list.length)+')</h3>'+(list.length?'<div class="tblwrap pf-tw"><table class="tbl pf-tbl"><thead><tr><th>السيارة</th><th>النوع</th><th>المقاول</th><th>رحلات</th><th>أيام عمل</th><th>أطنان</th><th title="أطنان لكل يوم عمل، ومقارنة السيارة بوسيط سيارات نوعها فقط">طن/يوم</th><th>متوسط الحمولة</th><th>آخر رحلة</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(list.length>shown.length?'<div class="pf-more"><button class="abtn sm" data-a="pf-more">عرض 100 أخرى (المعروض '+pfN(shown.length)+' من '+pfN(list.length)+')</button></div>':''):'<div class="empty">لا توجد سيارات بهذه الفلاتر.</div>')+'</div>';
+    h+='<div class="pf-side">'+pfVeDetail(P,V.filter(function(v){ return v.key===f.vsel; })[0])+'</div></div>';
+    return h;
+  }
+  function pfVeDetail(P,v){
+    if(!v) return '';
+    var st=(PF_VST.filter(function(x){ return x[0]===v.status; })[0]||['','—'])[1];
+    var h='<div class="box"><h3 class="ph">'+esc(v.plate)+'</h3><span class="chip2 '+PF_VCH[v.status]+'">'+st+'</span><small class="pf-sm"> '+esc(v.vehicleType||'نوع غير محدد')+' · '+esc(v.contractor||'بلا مقاول')+'</small>';
+    var mx=Math.max(1,Math.max.apply(null,v.weekly)), W=300, H=90, bw=W/v.weekly.length;
+    h+='<h4>رحلات كل أسبوع (آخر 8 أسابيع)</h4><svg class="pf-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="رحلات أسبوعية: '+v.weekly.join('، ')+'">'+v.weekly.map(function(n,i){ var bh=(H-22)*n/mx; return '<rect x="'+(i*bw+5).toFixed(1)+'" y="'+(H-16-bh).toFixed(1)+'" width="'+(bw-10).toFixed(1)+'" height="'+Math.max(bh,n?2:0).toFixed(1)+'" rx="3" fill="var(--accent)"><title>'+n+' رحلة</title></rect><text x="'+(i*bw+bw/2).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" class="pf-ax">'+(n||'')+'</text>'; }).join('')+'</svg>';
+    h+='<div class="kvg pf-kv"><div><small>رحلات بالفترة</small><b>'+pfN(v.trips)+'</b></div><div><small>أطنان</small><b>'+pfD(v.tons,1)+'</b></div><div><small>متوسط الحمولة</small><b>'+(v.avgLoad===null?'—':pfD(v.avgLoad,2))+'</b></div><div><small>أيام عمل</small><b>'+pfN(v.activeDays)+'</b></div></div>';
+    var tyr=P.fleet.types.filter(function(x){ return x.type===v.vehicleType; })[0], sum=[];
+    if(tyr&&v.prod!==null) sum.push('مقارنةً بنوعها ('+tyr.type+'): متوسط النوع '+(tyr.prod===null?'—':pfD(tyr.prod,1))+' طن/يوم'+(tyr.medianProd!==null?' ووسيط السيارات '+pfD(tyr.medianProd,1):'')+(v.prodVsType!==null?'، والسيارة '+(v.prodVsType>=0?'+':'−')+Math.abs(v.prodVsType)+'٪ عن الوسيط':'')+'.');
+    if(v.last) sum.push('آخر رحلة '+pfDm(v.last)+(v.idleDays?' (قبل '+v.idleDays+' يوم)':' (اليوم)')+'.'); if(v.gapDays>=3) sum.push('أطول فجوة بلا رحلات داخل الفترة: '+v.gapDays+' يوم ('+pfDm(v.gapFrom)+' ← '+pfDm(v.gapTo)+').'); if(v.loadVsType!==null&&Math.abs(v.loadVsType)>=10) sum.push('متوسط حمولتها '+(v.loadVsType>0?'أعلى':'أقل')+' من وسيط نوعها بنحو '+Math.abs(v.loadVsType)+'٪.');
+    if(sum.length) h+='<p class="sub">'+esc(sum.join(' '))+'</p>';
+    h+='<h4>رحلات وزنها بعيد عن المعتاد ('+v.anomalies+')</h4>';
+    h+=v.anomalyList.length?insTbl(['كارتة','التاريخ','الوزن','المعتاد','الانحراف'],v.anomalyList.map(function(a){ return '<tr><td class="ph">'+esc(a.card)+'</td><td>'+pfDm(a.date)+'</td><td>'+pfD(a.weight,2)+'</td><td>'+pfD(a.median,2)+'</td><td>'+(a.devPct>0?'+':'−')+Math.abs(a.devPct)+'٪</td></tr>'; })):'<p class="sub">لا توجد رحلات شاذة في الفترة.</p>';
+    return h+'</div>';
+  }
+
+  /* ---------- تبويب الأسطول ---------- */
+  function pfFleet(P){
+    var f=A.pf;
+    var F=P.fleet, C=F.counts, h='<div class="pf-kpis">'+
+      pfKpi('متوسط الرحلات يوميًا',pfD(F.avgDaily,1),'','على أيام الفترة كلها')+
+      pfKpi('أنواع السيارات',pfN(F.types.length),'','كل نوع له متوسطه أدناه ولا يُخلط بغيره')+
+      pfKpi('رحلات بلا مقاول',pfN(F.unassigned),'',F.trips?pfPct(F.unassigned*100/F.trips)+' من الرحلات':'')+'</div>';
+    /* رحلات يوميًا */
+    var d=F.daily, W=620, H=170, L=34, R=8, T=10, B=26, n=d.length, mx=Math.max(1,Math.max.apply(null,d.map(function(x){ return x.trips; }))), bw=(W-L-R)/Math.max(1,n);
+    var svg='<svg class="pf-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="الرحلات يوميًا: '+d.length+' يومًا، المتوسط '+pfD(F.avgDaily,1)+'">';
+    [0,mx/2,mx].forEach(function(g){ var y=T+(H-T-B)*(1-g/mx); svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" class="pf-ax">'+pfD(g,0)+'</text>'; });
+    d.forEach(function(x,i){ var bh=(H-T-B)*x.trips/mx; svg+='<rect x="'+(L+i*bw+1).toFixed(1)+'" y="'+(H-B-bh).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+Math.max(bh,x.trips?1.5:0).toFixed(1)+'" rx="2" fill="var(--accent)"'+(x.friday?' opacity=".42"':'')+'><title>'+pfDm(x.date)+(x.friday?' (جمعة)':'')+': '+x.trips+' رحلة · '+pfD(x.tons,1)+' طن</title></rect>'; if(n<=31||i%Math.ceil(n/15)===0) svg+='<text x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" class="pf-ax">'+x.date.slice(8)+'</text>'; });
+    var ay=T+(H-T-B)*(1-F.avgDaily/mx); svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ay.toFixed(1)+'" y2="'+ay.toFixed(1)+'" stroke="var(--review)" stroke-width="1.4" stroke-dasharray="5 4"/></svg>';
+    h+='<div class="box"><h3>الرحلات يوميًا</h3><p class="sub">الجمعة بلون أخف · الخط المتقطع = المتوسط ('+pfD(F.avgDaily,1)+' رحلة/يوم)'+(P.period.days>d.length?' · معروض آخر '+d.length+' يومًا من الفترة':'')+'.</p>'+svg+'</div>';
+    /* توزيع الأسطول */
+    var tot=Math.max(1,F.universe), keys=['active','anomaly','low','idle','none'];
+    h+='<div class="box"><h3>توزيع الأسطول</h3><div class="pf-dist" role="img" aria-label="'+keys.map(function(k){ return (PF_VST.filter(function(x){ return x[0]===k; })[0][1])+' '+C[k]; }).join('، ')+'">'+keys.map(function(k){ return C[k]?'<i class="pf-dk-'+k+'" style="width:'+(C[k]*100/tot).toFixed(2)+'%"></i>':''; }).join('')+'</div><div class="pf-leg">'+keys.map(function(k){ return '<button class="pf-lg" data-a="pf-vgo" data-v="'+k+'"><i class="pf-dk-'+k+'"></i>'+PF_VST.filter(function(x){ return x[0]===k; })[0][1]+' <b>'+C[k]+'</b></button>'; }).join('')+'</div></div>';
+    /* المسارات الأغلى + أفضل/أضعف سيارات */
+    /* متوسطات كل نوع سيارة على حدة */
+    h+='<div class="box"><h3>الأسطول حسب نوع السيارة</h3><p class="sub">كل صف نوع واحد فقط — لا يُحسب أي متوسط يخلط التريلا بالجامبو أو الدبابة. اضغط على نوع لعرض سياراته.</p>'+(F.types.length?'<div class="tblwrap"><table class="tbl pf-tbl"><thead><tr><th>النوع</th><th>سيارات (عملت / الكل)</th><th>رحلات</th><th>أطنان</th><th>متوسط الحمولة</th><th>طن/سيارة/يوم</th><th>وسيط السيارات</th><th>مرجع المقاولين</th><th>خاملة</th><th>قليلة</th><th>أوزان شاذة</th></tr></thead><tbody>'+F.types.map(function(x){
+      return '<tr class="pf-row" data-a="pf-tygo" data-v="'+attr(x.type)+'" tabindex="0" role="button"><td><b>'+esc(x.type)+'</b></td><td>'+pfN(x.used)+' / '+pfN(x.vehicles)+'</td><td>'+pfN(x.trips)+'</td><td>'+pfD(x.tons,1)+'</td><td>'+(x.avgLoad===null?'—':pfD(x.avgLoad,2))+'</td><td><b>'+(x.prod===null?'—':pfD(x.prod,1))+'</b></td><td>'+(x.medianProd===null?'—':pfD(x.medianProd,1))+'</td><td>'+(x.ref===null?'<span class="pf-na" title="أقل من 3 مقاولين مؤهلين في هذا النوع">غير متاح</span>':pfD(x.ref,1))+'</td><td>'+pfN(x.counts.idle)+'</td><td>'+pfN(x.counts.low)+'</td><td>'+pfN(x.counts.anomaly)+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'<div class="empty">لا توجد رحلات في الفترة.</div>')+'</div>';
+    /* أفضل/أضعف داخل نوع واحد */
+    var rkT=Object.keys(F.rankByType).sort(function(a,b){ return (F.types.filter(function(x){ return x.type===b; })[0]||{trips:0}).trips-(F.types.filter(function(x){ return x.type===a; })[0]||{trips:0}).trips; });
+    if(rkT.length&&rkT.indexOf(f.rk)<0) f.rk=rkT[0];
+    function vt(title,list){ return '<div class="box"><h3>'+title+'</h3>'+insTbl(['السيارة','المقاول','طن/يوم','رحلات'],list.map(function(v){ return '<tr class="pf-row" data-a="pf-vgo2" data-v="'+attr(v.key)+'" tabindex="0" role="button"><td class="ph">'+esc(v.plate)+'</td><td>'+esc(v.contractor||'—')+'</td><td><b>'+pfD(v.prod,1)+'</b></td><td>'+v.trips+'</td></tr>'; }))+'</div>'; }
+    if(rkT.length){
+      var rg=F.rankByType[f.rk];
+      h+='<div class="box"><h3>أفضل وأضعف السيارات داخل النوع الواحد</h3><div class="chips pf-chips" role="group" aria-label="نوع السيارة للترتيب">'+rkT.map(function(t){ return '<button class="chip" data-a="pf-rk" data-v="'+attr(t)+'" aria-pressed="'+(f.rk===t)+'">'+esc(t)+' <b>'+F.rankByType[t].n+'</b></button>'; }).join('')+'</div><p class="sub">الترتيب بين سيارات '+esc(f.rk)+' فقط ('+rg.n+' سيارة نشطة أو بأوزان شاذة). السيارات الخاملة وقليلة النشاط لا تدخل الترتيب.</p></div>';
+      h+='<div class="pf-cols">'+vt('أفضل '+rg.best.length+' — '+esc(f.rk),rg.best)+vt('أضعف '+rg.weakest.length+' — '+esc(f.rk),rg.weakest)+'</div>';
+    } else h+='<div class="box"><h3>أفضل وأضعف السيارات داخل النوع الواحد</h3><div class="empty">لا يوجد نوع فيه سيارتان نشطتان على الأقل للترتيب في هذه الفترة.</div></div>';
+    h+='<div class="box"><h3>أغلى 5 مسارات (تكلفة الطن)</h3><p class="sub">رحلات مسعّرة بسعر فعلي فقط (بدون التقديري)، 3 رحلات فأكثر لكل مسار.</p>'+insTbl(['المسار','رحلات','أطنان','تكلفة الطن'],F.routes.map(function(r){ return '<tr><td>'+esc(r.route)+'</td><td>'+r.trips+'</td><td>'+pfD(r.tons,1)+'</td><td><b>'+pfD(r.perTon,1)+'</b></td></tr>'; }))+'</div>';
+    return h;
+  }
+
+  /* ---------- كيف تُحسب الدرجة + الإعدادات ---------- */
+  function pfSettings(P){
+    var S=pfEnsure(), f=A.pf, W=S.weights, sum=W.reliability+W.quality+W.productivity+W.cost;
+    var h='<div class="box"><h3><button class="pf-fold" data-a="pf-set" aria-expanded="'+f.setOpen+'">'+ico('chev')+' كيف تُحسب الدرجة + الإعدادات</button></h3>';
+    if(!f.setOpen) return h+'</div>';
+    h+='<p class="sub">الدرجة من 100 = متوسط مرجّح لأربعة بنود. كل بند يُحسب من رحلاتك الفعلية، ولو بند ما أمكنش حسابه (بيانات غير كافية) بيتشال وتتوزّع أوزانه على الباقي.</p><ul class="pf-ul">'+PF_COMP.map(function(x){ return '<li><b>'+x[1]+'</b> — '+esc(x[2])+'</li>'; }).join('')+'</ul>';
+    h+='<div class="pf-set"><label class="fld">وزن الالتزام<input type="number" min="0" max="100" data-a="set" data-t="n" data-re="1" data-p="perf.weights.reliability" value="'+W.reliability+'"></label>'+
+      '<label class="fld">وزن جودة البيانات<input type="number" min="0" max="100" data-a="set" data-t="n" data-re="1" data-p="perf.weights.quality" value="'+W.quality+'"></label>'+
+      '<label class="fld">وزن الإنتاجية<input type="number" min="0" max="100" data-a="set" data-t="n" data-re="1" data-p="perf.weights.productivity" value="'+W.productivity+'"></label>'+
+      '<label class="fld">وزن التكلفة<input type="number" min="0" max="100" data-a="set" data-t="n" data-re="1" data-p="perf.weights.cost" value="'+W.cost+'"></label>'+
+      '<label class="fld">أقل عدد رحلات لتُحسب درجة<input type="number" min="3" max="200" data-a="set" data-t="n" data-re="1" data-p="perf.minTrips" value="'+S.minTrips+'"></label>'+
+      '<label class="fld">سيارة خاملة بعد (يوم بلا رحلة)<input type="number" min="3" max="180" data-a="set" data-t="n" data-re="1" data-p="perf.idleDays" value="'+S.idleDays+'"></label>'+
+      '<label class="fld">قليلة النشاط: أقل من (رحلة لكل 30 يوم)<input type="number" min="1" max="100" data-a="set" data-t="n" data-re="1" data-p="perf.lowTrips" value="'+S.lowTrips+'"></label>'+
+      '<label class="fld">انحراف الوزن الشاذ (٪)<input type="number" min="5" max="90" data-a="set" data-t="n" data-re="1" data-p="perf.tolPct" value="'+S.tolPct+'"></label></div>';
+    h+='<p class="sub">مجموع الأوزان الحالي '+sum+' (النسبة الفعلية = وزن البند ÷ المجموع، فلا يلزم أن يكون 100). التغيير يظهر في الشاشة فورًا، ويُحفظ بزر «حفظ» أسفل الصفحة.</p></div>';
+    return h;
+  }
+
+  function rPerf(){
+    var f=A.pf, P=pfData(), h=pfHead(P)+pfKpis(P)+pfEmpty(P);
+    h+='<div class="pf-tabs" role="tablist" aria-label="أقسام الأداء">'+[['co','المقاولون'],['ve','السيارات'],['fl','الأسطول']].map(function(x){ return '<button role="tab" data-a="pf-tab" data-v="'+x[0]+'" aria-selected="'+(f.tab===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>';
+    h+=f.tab==='ve'?pfVehicles(P):f.tab==='fl'?pfFleet(P):pfContractors(P);
+    return '<div class="pf-root">'+h+pfSettings(P)+'</div>';
+  }
+
+  /* ---------- التصدير ---------- */
+  function pfExport(){
+    var P=pfData(), f=A.pf, per=P.period.from+'_'+P.period.to;
+    if(f.tab==='ve'){
+      var rows=[['اللوحة','النوع','المقاول','رحلات','أيام عمل','أطنان','طن/يوم','الفرق عن وسيط نوعها ٪','متوسط الحمولة','آخر رحلة','أيام منذ آخر رحلة','رحلات شاذة','الحالة']];
+      P.vehicles.forEach(function(v){ rows.push([v.plate,v.vehicleType,v.contractor,v.trips,v.activeDays,v.tons,v.prod,v.prodVsType,v.avgLoad,v.last,v.idleDays,v.anomalies,(PF_VST.filter(function(x){ return x[0]===v.status; })[0]||['',''])[1]]); });
+      pfDownload('اداء-السيارات-'+per+'.csv',rows);
+    } else if(f.tab==='fl'){
+      var r2=[['النوع','سيارات عملت','كل السيارات','مقاولون','رحلات','أطنان','متوسط الحمولة','طن/سيارة/يوم','وسيط السيارات','مرجع المقاولين','خاملة','قليلة النشاط','أوزان شاذة','نشطة','بلا رحلات بالفترة']];
+      P.fleet.types.forEach(function(x){ r2.push([x.type,x.used,x.vehicles,x.contractors,x.trips,x.tons,x.avgLoad,x.prod,x.medianProd,x.ref,x.counts.idle,x.counts.low,x.counts.anomaly,x.counts.active,x.counts.none]); });
+      pfDownload('اداء-الاسطول-حسب-النوع-'+per+'.csv',r2);
+    } else {
+      var r3=[['المقاول','رحلات','أطنان','الدرجة','الحالة','الالتزام','جودة البيانات','الإنتاجية ٪ من مرجع النوع','مؤشر التكلفة','رحلات ناقصة','كارتات مرفوضة','رحلات شاذة الوزن','الدرجة السابقة']];
+      P.contractors.forEach(function(c){ r3.push([c.name,c.trips,c.tons,c.score,(PF_ST[c.status]||['',''])[0],c.enough?c.reliability:null,c.enough?c.quality:null,c.enough?c.prodIndex:null,c.enough?c.costIndex:null,c.incomplete,c.rejected,c.anomalies,c.prevScore]); });
+      pfDownload('اداء-المقاولين-'+per+'.csv',r3);
+    }
+  }
+
+  /* ---------- الأحداث ---------- */
+  function pfShow(){ try{ var el=document.querySelector('.pf-side'); if(el&&getComputedStyle(el.parentNode).gridTemplateColumns.split(' ').length===1) el.scrollIntoView({block:'nearest'}); }catch(e){} }
+  function pfFocus(a,v){ A.focus={sel:'[data-a="'+a+'"][data-v="'+String(v).replace(/["\\]/g,'\\$&')+'"]'}; }
+  function pfAct(a,t){
+    if(a.indexOf('pf-')!==0) return false; var f=A.pf;
+    if(a==='pf-per'||a==='pf-tab'||a==='pf-sel'||a==='pf-vsel'||a==='pf-vst'||a==='pf-rk') pfFocus(a,t.dataset.v);
+    if(a==='pf-per'){ f.per=t.dataset.v; if(f.per==='custom'&&!f.from){ var P0=pfData(); f.from=P0.period.from; f.to=P0.period.to; } aRender(); return true; }
+    if(a==='pf-tab'){ f.tab=t.dataset.v; aRender(); return true; }
+    if(a==='pf-sel'){ f.sel=t.dataset.v; aRender(); pfShow(); return true; }
+    if(a==='pf-vsel'){ f.vsel=t.dataset.v; aRender(); pfShow(); return true; }
+    if(a==='pf-rk'){ f.rk=t.dataset.v; aRender(); return true; }
+    if(a==='pf-tygo'){ f.tab='ve'; f.vty=t.dataset.v; f.vst='all'; f.vq=''; f.vco=''; f.vlim=100; aRender(); return true; }
+    if(a==='pf-vst'){ f.vst=t.dataset.v; f.vlim=100; aRender(); return true; }
+    if(a==='pf-more'){ f.vlim+=100; aRender(); return true; }
+    if(a==='pf-set'){ f.setOpen=!f.setOpen; aRender(); return true; }
+    if(a==='pf-csv'){ pfExport(); return true; }
+    if(a==='pf-latest'){ var e=t.dataset.v, s=new Date(Date.UTC(+e.slice(0,4),+e.slice(5,7)-1,+e.slice(8,10))-29*864e5).toISOString().slice(0,10); f.per='custom'; f.from=s; f.to=e; aRender(); return true; }
+    if(a==='pf-vgo'){ f.tab='ve'; f.vst=t.dataset.v; f.vq=''; f.vty=''; f.vco=''; f.vlim=100; aRender(); return true; }
+    if(a==='pf-vgo2'){ f.tab='ve'; f.vsel=t.dataset.v; f.vst='all'; f.vq=''; f.vty=''; f.vco=''; aRender(); return true; }
+    if(a==='pf-goto'){ var k=t.dataset.k, who=t.dataset.who; if(k==='weights'||k==='idle'&&false){ f.tab='ve'; f.vq=who; f.vst='all'; f.vty=''; f.vco=''; f.vsel=who.replace(/\s+/g,''); } else { f.tab='co'; f.sel=who; } aRender(); return true; }
+    if(a==='pf-open'){ A.sec=pfTarget(); UI.sec=A.sec; uiSave(); if(A.sec==='cmpl'&&A.cm) A.cm.co=t.dataset.co||''; aRender(); return true; }
+    return false;
+  }
+  function pfChange(t,a){
+    var f=A.pf;
+    if(a==='pf-from'||a==='pf-to'){ var v=t.value; if(a==='pf-from') f.from=v; else f.to=v; aRender(); return true; }
+    if(a==='pf-vty'){ f.vty=t.value; f.vlim=100; aRender(); return true; }
+    if(a==='pf-vco'){ f.vco=t.value; f.vlim=100; aRender(); return true; }
+    return false;
   }
 
   /**
