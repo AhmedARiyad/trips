@@ -319,10 +319,6 @@ body.dens-wide .rbox,body.dens-wide .box{margin-block:14px}
 .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--muted)}
 .cdot.ok{background:#1f9d6b}.cdot.skip{background:#b8860b}.cdot.bad{background:#c0392b}
 .tag.ext{background:#d9f0ec;color:#146a5c}
-/* بوابة بيانات المقاولين */
-.cx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.cx-tab{flex:1 1 auto;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
-.cx-tab.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .cx-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 12px;border:2px dashed var(--line);border-radius:16px;text-align:center;cursor:pointer;background:var(--surface2)}
 .cx-drop:hover{border-color:var(--accent)}.cx-drop>span{font-size:2rem}.cx-drop small{color:var(--muted)}
 .cx-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:10px 0}
@@ -332,11 +328,7 @@ body.dens-wide .rbox,body.dens-wide .box{margin-block:14px}
 .cx-tw{overflow:auto;max-width:100%;margin:8px 0}
 .cx-r.new td:nth-child(2){color:var(--inbound);font-weight:600}.cx-r.conf{background:var(--wait-soft)}.cx-r.dup{opacity:.55}.cx-r.fill td:nth-child(2){color:var(--internal);font-weight:600}.cx-r.ok td:nth-child(2){color:var(--done)}
 .cx-m{font-size:.82rem;min-width:200px;white-space:normal!important}
-.cx-t td,.cx-t th,.cp-t td,.cp-t th{white-space:nowrap}
-.cx-in{width:100%;min-width:84px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
-.cx-x{border:0;background:var(--surface2);color:var(--fg);width:28px;height:28px;border-radius:50%;cursor:pointer}
-.cx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.cx-okb{background:var(--done-soft);color:var(--done);font-weight:600}
+.cx-t td,.cx-t th{white-space:nowrap}
 .cx-map{margin:8px 0}.cx-map summary{cursor:pointer;color:var(--muted)}.cx-sh{margin:8px 0}.cx-cols{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}.cx-cols label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:2px}
 .cx-cols select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
 /* اسأل البيانات v2 */
@@ -1520,31 +1512,6 @@ select{padding-left:32px!important}
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent)}
 .mp-lay label,.mp-lay{font-size:.82rem}
 @media (max-width:700px){.mp-note,.mp-banner{top:98px}.runbar{padding:8px 10px}}
-/* ---- صفحة التتبع (السائق/المقاول) ---- */
-body.trk{background:var(--bg)} body.trk .wrap.app,body.trk .sr-only{display:none!important}
-#trackPage{max-width:460px;margin:0 auto;padding:18px 16px 40px;min-height:100vh}
-.trk-top{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 16px}
-.trk-logo{font-weight:700;letter-spacing:.16em;color:var(--fg);font-size:1.05rem;display:inline-flex;align-items:center;gap:8px}
-.trk-logo::before{content:"";width:12px;height:12px;border-radius:4px;background:linear-gradient(145deg,#f7b733,#e8890c)}
-.trk-sub{color:var(--muted);font-size:.85rem;font-weight:500}
-.trk-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
-.trk-no{color:var(--muted);font-size:.95rem}.trk-no b{color:var(--fg);font-size:1.3rem;letter-spacing:.02em;margin-inline-start:4px}
-.trk-st{margin:12px 0 20px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:1.1rem;line-height:1.4}
-.trk-st.road{background:var(--today);color:var(--today-fg);border:1px solid color-mix(in srgb,var(--amber) 50%,var(--line))}
-.trk-st.done{background:var(--done-soft);color:var(--done)} .trk-st.err{background:var(--review-soft);color:var(--review)}
-.trk-steps{list-style:none;margin:0 0 18px;padding:0;position:relative}
-.trk-steps li{position:relative;display:flex;gap:14px;padding:0 0 20px;color:var(--muted)}
-.trk-steps li:last-child{padding-bottom:0}
-.trk-steps li::before{content:"";position:absolute;inset-inline-start:8px;top:20px;bottom:-2px;width:2px;background:var(--line)}
-.trk-steps li:last-child::before{display:none}
-.trk-steps .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--surface);margin-top:2px;z-index:1}
-.trk-steps li b{color:var(--fg);font-size:1rem}.trk-steps .p{font-size:.92rem;margin-top:2px}.trk-steps .t{font-size:.85rem;margin-top:1px}
-.trk-steps li.on .dot,.trk-steps li.pass .dot{background:var(--done);border-color:var(--done)} .trk-steps li.on::before,.trk-steps li.pass::before{background:var(--done)}
-.trk-steps li.now .dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px color-mix(in srgb,var(--amber) 25%,transparent)}
-.trk-eta{background:var(--surface2);border-radius:14px;padding:12px 14px;margin:0 0 16px;display:flex;flex-direction:column;gap:2px}
-.trk-eta small{color:var(--muted);font-size:.8rem}.trk-eta b{font-size:1.25rem}.trk-eta span{color:var(--muted);font-size:.78rem;line-height:1.5}
-.trk-kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px;font-size:.92rem}.trk-kv dt{color:var(--muted)}.trk-kv dd{margin:0;font-weight:600}
-.trk-rf{width:100%;padding:13px;font-size:1rem}.trk-fine{color:var(--muted);font-size:.76rem;text-align:center;margin:12px 0 0;line-height:1.6}
 /* ---- لوحة توزيع الطلبات ---- */
 .bd-note{color:var(--muted);font-size:.82rem;margin:0 0 10px}
 .bd-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;align-items:start}
@@ -1566,7 +1533,6 @@ body.trk{background:var(--bg)} body.trk .wrap.app,body.trk .sr-only{display:none
 .wt-col i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--accent) 55%,transparent)}
 .wt-col i.pk{background:var(--amber)}
 .wt-col span{font-size:.64rem;color:var(--muted);height:14px;line-height:14px}
-.cp-t{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}.cp-t th,.cp-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.cp-t th{color:var(--muted);font-weight:600}
 
 /* ===== الخريطة: تحسينات التصميم v3 ===== */
 .mp-tools{backdrop-filter:blur(6px)}
@@ -1590,10 +1556,6 @@ button.mp-ai-i{cursor:pointer}button.mp-ai-i:hover{background:var(--accent-soft)
 @media (prefers-reduced-motion:reduce){.mp-drv.fresh{animation:none}}
 @media (max-width:700px){.mp-sm{grid-template-columns:repeat(2,1fr)}.mp-help{top:58px}.mp-note,.mp-banner{top:58px}.mp-camchip{top:58px}.mp-tools{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;max-width:calc(100% - 62px);padding-bottom:2px}.mp-tools::-webkit-scrollbar{display:none}.mp-tools>*{flex:none}}
 
-.trk-sug{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:.92rem}
-.trk-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.trk-ph{cursor:pointer;flex:1;text-align:center}.trk-x{flex:none}
-.trk-warn{width:100%;background:var(--review-soft);color:var(--review);border:1px solid var(--line);margin-top:4px}
-.trk-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.trk-rs{padding:14px 8px;font-size:1rem}.trk-rs.on{background:var(--accent);color:var(--accent-fg,#fff)}
 
 /* ===== الخطة والطلبات ===== */
 .pn-wrap{max-width:760px;margin:0 auto}.pn-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -1781,9 +1743,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
 .mp-stage{border-radius:var(--r);box-shadow:none}
 .mp-tg,.mp-legend,.mp-meas{border-radius:var(--r-sm)}
 .mp-sm div,.mp-kp .kpi{background:var(--surface2);border-radius:var(--r-sm)}
-/* ---- بوابة المقاول ---- */
-.trk-logo::before{background:var(--accent)}
-.trk-card{border-radius:16px;box-shadow:none}
 .cx-tile{border-radius:var(--r-sm)}
 /* ---- موبايل ---- */
 @media (max-width:1000px){
@@ -2573,6 +2532,31 @@ body.no-glass .em-toast,body.no-glass .runbar #runmsg,body.no-glass .list .trip.
 @media print{ .pf-tools,.pf-tabs,.pf-fbar,.pf-chips,.pf-more{display:none} .pf-side .box{position:static} }
 .pf-tysum{margin-block-end:var(--s3);font-size:var(--t-sm)}
 .pf-tysum b{color:var(--accent)}
+
+/* ===== مركز استكمال البيانات (cmpl) — يعيد استخدام .pf-root/.pf-kpis/.cx-tile؛ هنا الفروق فقط ===== */
+.cm-srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s3);margin-block-start:var(--s2)}
+.cm-sc{display:flex;flex-direction:column;gap:2px;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.cm-sc b{font-size:var(--t-xl);font-variant-numeric:tabular-nums}
+.cm-sc small{color:var(--muted);font-size:var(--t-xs)}
+.cm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--s2);margin-block-end:var(--s4)}
+.cm-tiles .cx-tile:focus-visible{outline:none;box-shadow:var(--ring)}
+.cm-ct tr.cm-on td{background:var(--accent-soft)}
+.cm-act{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:flex-end}
+.cm-txt{width:100%;box-sizing:border-box;font:inherit;line-height:1.7;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--fg);resize:vertical;margin-block-end:var(--s2)}
+.cm-bar{flex-wrap:wrap;gap:var(--s2);margin-block-end:var(--s2)}
+.cm-q{flex:1 1 200px;min-width:0;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--fg);font:inherit}
+.cm-q:focus-visible,.cm-f input:focus-visible,.cm-txt:focus-visible{outline:none;box-shadow:var(--ring);border-color:var(--accent)}
+.cm-fs{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.cm-f{display:flex;flex-direction:column;gap:2px;font-size:var(--t-xs);color:var(--muted);min-width:128px;flex:1 1 128px}
+.cm-f input{font:inherit;font-size:var(--t-sm);padding:6px var(--s2);border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--fg);min-width:0;width:100%;box-sizing:border-box}
+.cm-f input.filled{border-color:var(--accent);background:var(--accent-soft)}
+.cm-t td{vertical-align:top}
+@media (max-width:640px){ .cm-f{flex:1 1 100%} }
+@media print{ .cm-bar,.cm-act{display:none} }
+.cm-t td.ph{white-space:nowrap}
+.cm-ct td{vertical-align:middle}
+.cm-act .abtn{white-space:nowrap}
+.cx-drop.over{border-color:var(--accent);background:var(--accent-soft)}
 
 </style>
 
@@ -3431,104 +3415,6 @@ function ecApplyPatch(q, patch, S) {
     return '<span class="when"><b>'+esc(lab)+'</b> · <span dir="ltr">'+esc(t?h12(s):'')+'</span></span>';
   }
 
-    /* ================= بوابة بيانات المقاول (صفحة مستضافة بالرابط): رفع إكسل / لصق / إدخال يدوي ← فهم ومطابقة ← إرسال للمراجعة ================= */
-  function hashParts(){
-    var h=String(location.hash||'').replace(/^#/,''), o={};
-    if(h&&h.indexOf('=')<0){ o.k=h; return o; }
-    h.split('&').forEach(function(p){ var i=p.indexOf('='); if(i>0){ try{ o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1)); }catch(e){ o[p.slice(0,i)]=p.slice(i+1); } } });
-    return o;
-  }
-  var CPORT=(function(){ if(GAS_NATIVE||!API) return null; var c=hashParts().c||''; var i=c.lastIndexOf('.'); return i>0?{name:c.slice(0,i),token:c.slice(i+1)}:null; })();
-  var CXS={tab:'file',busy:false,msg:'',ok:'',prev:null,src:'',fileName:'',b64:'',text:'',roles:[],batches:[],manual:[],flt:'',off:{},maps:{}};
-  var CX_FIELDS=[['card','كارتة'],['plate','رقم السيارة'],['date','تاريخ التحميل'],['weight','الوزن (طن)'],['loadPlace','من'],['unloadPlace','إلى'],['crop','المحصول'],['driver','السائق']];
-  var CX_TYPES=[['جديدة','🆕','رحلة مش عندنا — هتتضاف بعد اعتماد المنسق','new'],['مطابقة','✅','موجودة عندنا ومتطابقة','ok'],['تكمّل','➕','موجودة وهنكمّل بياناتها الناقصة','fill'],['تعارض','⚠️','في اختلاف عن بياناتنا (بيتسجّل كملاحظة)','conf'],['مكررة','♻️','متكررة — مش هتتحسب','dup']];
-  function cxTy(t){ for(var i=0;i<CX_TYPES.length;i++) if(CX_TYPES[i][0]===t) return CX_TYPES[i]; return CX_TYPES[0]; }
-  function cxRowMsg(r){
-    if(r.type==='مطابقة') return 'موجودة عندنا ومتطابقة'+(r.matchBy&&r.matchBy!=='كارتة'?' (بالسيارة والتاريخ)':'');
-    if(r.type==='تكمّل') return 'هنكمّل: '+Object.keys(r.fills||{}).map(function(k){ return ({cropVar:'المحصول',loadPlace:'مكان التحميل',unloadPlace:'مكان التفريغ',weight:'الوزن'})[k]||k; }).join('، ');
-    if(r.type==='تعارض') return (r.diffs||[]).map(function(d){ return d.f+': عندك '+d.theirs+' وعندنا '+d.ours; }).join(' · ');
-    if(r.type==='مكررة') return (r.issues||[])[0]||'مكررة';
-    return (r.issues&&r.issues.length)?'ناقص: '+r.issues.join('، ')+' (مش هتتعتمد غير بعد استكمالها)':'رحلة جديدة كاملة';
-  }
-  function cxManualRow(){ return {card:'',plate:'',date:'',weight:'',loadPlace:'',unloadPlace:'',crop:'',driver:''}; }
-  function cxPrevHtml(){
-    var P=CXS.prev; if(!P) return '';
-    var cnt={}; P.rows.forEach(function(r){ cnt[r.type]=(cnt[r.type]||0)+1; });
-    var inc=P.rows.filter(function(r,i){ return !CXS.off[i]&&r.type!=='مكررة'; }).length;
-    var h='<div class="trk-card cx-prev"><b>نتيجة الفحص — '+P.rows.length+' صف'+(P.truncated?' (أول '+P.rows.length+' فقط)':'')+'</b>'+
-      '<div class="cx-tiles">'+CX_TYPES.map(function(t){ return '<button class="cx-tile '+t[3]+(CXS.flt===t[0]?' on':'')+'" data-cx="flt" data-v="'+t[0]+'" title="'+esc(t[2])+'"><span>'+t[1]+'</span><b>'+(cnt[t[0]]||0)+'</b><small>'+t[0]+'</small></button>'; }).join('')+'</div>'+
-      '<p class="trk-fine">'+CX_TYPES.map(function(t){ return t[1]+' '+t[0]+': '+t[2]; }).join(' · ')+'</p>';
-    if(P.usedAi) h+='<p class="trk-fine">🤖 الأعمدة اتفهمت بمساعدة الذكاء الاصطناعي — راجعها تحت.</p>';
-    if(P.sheets&&P.sheets.length&&CXS.src!=='manual'){
-      h+='<details class="cx-map"><summary>كيف فهمت الأعمدة؟ (تقدر تصحّحها)</summary>'+P.sheets.map(function(s){ return '<div class="cx-sh"><b>'+esc(s.name)+'</b> — '+(s.status==='ok'?s.rows+' صف':esc(s.reason||'مش مفهوم'))+
-        '<div class="cx-cols">'+(s.roles||[]).map(function(r){ return '<label>'+esc(r.header||('عمود '+(r.col+1)))+' <select data-cx="role" data-sh="'+attr(s.name)+'" data-col="'+r.col+'">'+'<option value="">— تجاهل —</option>'+CXS.roles.map(function(o){ return '<option value="'+o.role+'"'+(o.role===r.role?' selected':'')+'>'+esc(o.label)+'</option>'; }).join('')+'</select></label>'; }).join('')+'</div></div>'; }).join('')+
-        '<button class="btn" data-cx="reanalyze" style="margin-top:8px">أعد التحليل بالتصحيح</button></details>';
-    }
-    h+='<div class="cx-tw"><table class="cp-t"><thead><tr><th></th><th>الحالة</th>'+CX_FIELDS.map(function(f){ return '<th>'+f[1]+'</th>'; }).join('')+'<th>ملاحظة</th></tr></thead><tbody>'+
-      P.rows.map(function(r,i){ if(CXS.flt&&r.type!==CXS.flt) return ''; var t=cxTy(r.type), dis=r.type==='مكررة';
-        return '<tr class="cx-r '+t[3]+'"><td><input type="checkbox" data-cx="inc" data-i="'+i+'"'+(!CXS.off[i]&&!dis?' checked':'')+(dis?' disabled':'')+'></td><td>'+t[1]+' '+esc(r.type)+'</td>'+CX_FIELDS.map(function(f){ return '<td>'+esc(r[f[0]]===0?'':r[f[0]])+'</td>'; }).join('')+'<td class="cx-m">'+esc(cxRowMsg(r))+'</td></tr>'; }).join('')+'</tbody></table></div>'+
-      '<div class="cx-act"><button class="btn" data-cx="submit"'+(CXS.busy||!inc?' disabled':'')+'>'+(CXS.busy?'جارٍ الإرسال…':'إرسال '+inc+' رحلة للمراجعة')+'</button><button class="btn sec" data-cx="clear">إلغاء</button></div>'+
-      '<p class="trk-fine">الإرسال بيروح للمنسق يراجعه ويعتمده. الأوزان الرسمية بتفضل من ميزان JDE، وأي اختلاف بيتسجّل كملاحظة بس.</p></div>';
-    return h;
-  }
-  function cxHtml(){
-    var T=[['file','📎 ملف إكسل'],['paste','📋 لصق من إكسل'],['manual','✍️ إدخال يدوي'],['mine','📨 إرسالاتي']];
-    var h='<div class="trk-top"><span class="trk-logo">DALTEX</span><span class="trk-sub">بوابة بيانات المقاول</span></div><div class="trk-card"><div class="trk-no">'+esc(CPORT.name)+'</div><p class="trk-fine" style="margin:6px 0 0">ارفع ملف رحلاتك أو الصقها أو اكتبها، والنظام يفهمها ويطابقها مع رحلاتنا ويضيف الناقص بعد مراجعة المنسق.</p></div>'+
-      '<div class="cx-tabs">'+T.map(function(x){ return '<button class="cx-tab'+(CXS.tab===x[0]?' on':'')+'" data-cx="tab" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
-    if(CXS.ok) h+='<div class="trk-card cx-okb">'+esc(CXS.ok)+'</div>';
-    if(CXS.msg) h+='<div class="trk-card"><div class="trk-st err">'+esc(CXS.msg)+'</div></div>';
-    if(CXS.tab==='file') h+='<div class="trk-card"><label class="cx-drop" id="cxDrop"><input type="file" id="cxFile" accept=".xlsx,.xls,.csv,.tsv" hidden><span>📎</span><b>'+(CXS.fileName?esc(CXS.fileName):'اضغط لاختيار ملف Excel أو اسحبه هنا')+'</b><small>xlsx · xls · csv — لحد 9 ميجا. النظام يلاقي صف العناوين والأعمدة لوحده.</small></label>'+(CXS.busy?'<div class="trk-st road">جارٍ قراءة الملف وفهمه…</div>':'')+'</div>';
-    if(CXS.tab==='paste') h+='<div class="trk-card"><label class="fld"><span>الصق الجدول من إكسل (بصف العناوين)</span><textarea id="cxPaste" rows="7" placeholder="كارتة&#9;سيارة&#9;تاريخ&#9;وزن…">'+esc(CXS.text)+'</textarea></label><button class="btn" data-cx="paste"'+(CXS.busy?' disabled':'')+'>'+(CXS.busy?'جارٍ الفهم…':'افهم وراجع')+'</button></div>';
-    if(CXS.tab==='manual'){
-      if(!CXS.manual.length) CXS.manual=[cxManualRow(),cxManualRow(),cxManualRow()];
-      h+='<div class="trk-card"><div class="cx-tw"><table class="cp-t"><thead><tr>'+CX_FIELDS.map(function(f){ return '<th>'+f[1]+'</th>'; }).join('')+'<th></th></tr></thead><tbody>'+CXS.manual.map(function(r,i){ return '<tr>'+CX_FIELDS.map(function(f){ return '<td><input class="cx-in" data-cx="mf" data-i="'+i+'" data-f="'+f[0]+'" value="'+attr(r[f[0]])+'" '+(f[0]==='date'?'placeholder="2026-10-09" ':'')+(f[0]==='weight'?'inputmode="decimal" ':'')+'></td>'; }).join('')+'<td><button class="cx-x" data-cx="mdel" data-i="'+i+'" aria-label="حذف">×</button></td></tr>'; }).join('')+'</tbody></table></div><div class="cx-act"><button class="btn sec" data-cx="madd">+ صف</button><button class="btn" data-cx="mprev"'+(CXS.busy?' disabled':'')+'>راجع</button></div></div>';
-    }
-    if(CXS.tab==='mine') h+='<div class="trk-card"><b>إرسالاتي</b>'+(CXS.batches.length?'<div class="cx-tw"><table class="cp-t"><tr><th>رقم</th><th>الوقت</th><th>المصدر</th><th>صفوف</th><th>جديدة</th><th>مطابقة</th><th>تكمّل</th><th>تعارض</th><th>الحالة</th></tr>'+CXS.batches.map(function(b){ return '<tr><td>'+esc(b.batchId)+'</td><td>'+esc(String(b.at).slice(0,16))+'</td><td>'+esc(b.source)+'</td><td>'+b.rows+'</td><td>'+b.nNew+'</td><td>'+b.nMatch+'</td><td>'+b.nFill+'</td><td>'+b.nConf+'</td><td>'+esc(b.status)+'</td></tr>'; }).join('')+'</table></div>':'<p class="trk-fine">لسه ما بعتّش حاجة.</p>')+'</div>';
-    if(CXS.tab!=='mine') h+=cxPrevHtml();
-    return h;
-  }
-  function cxRowsOut(){ return CXS.prev.rows.filter(function(r,i){ return !CXS.off[i]&&r.type!=='مكررة'; }).map(function(r){ return {card:r.card,keys:r.keys,plate:r.plate,date:r.date,recvDate:r.recvDate,driver:r.driver,vehicleType:r.vehicleType,crop:r.crop,loadPlace:r.loadPlace,unloadPlace:r.unloadPlace,weight:r.weight,notes:r.notes}; }); }
-  function portalBoot(){
-    document.body.classList.add('trk'); var box=document.createElement('main'); box.id='trackPage'; box.setAttribute('dir','rtl'); box.setAttribute('lang','ar'); document.body.appendChild(box);
-    function paint(){ var ae=document.activeElement, id=ae&&ae.id, st=window.scrollY; box.innerHTML=cxHtml(); window.scrollTo(0,st); if(id==='cxPaste'){ var e=document.getElementById(id); if(e) e.focus(); } }
-    function fail(m){ CXS.busy=false; CXS.msg=m; CXS.ok=''; paint(); }
-    function gotPreview(r,src){ CXS.busy=false; CXS.msg=''; CXS.ok=''; CXS.prev=r; CXS.src=src; CXS.off={}; CXS.flt=''; paint(); var el=box.querySelector('.cx-prev'); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }
-    function readFile(f){
-      if(!f) return; if(f.size>9*1024*1024){ fail('الملف أكبر من 9 ميجا.'); return; }
-      CXS.fileName=f.name; CXS.busy=true; CXS.msg=''; CXS.maps={}; paint();
-      var rd=new FileReader(); rd.onerror=function(){ fail('تعذّر قراءة الملف.'); };
-      rd.onload=function(){ var u=new Uint8Array(rd.result), s='', k=0x8000; for(var i=0;i<u.length;i+=k) s+=String.fromCharCode.apply(null,u.subarray(i,i+k)); CXS.b64=btoa(s); analyze(); };
-      rd.readAsArrayBuffer(f);
-    }
-    function analyze(){ callServer('api_cxAnalyze',[CPORT.name,CPORT.token,CXS.fileName,CXS.b64,CXS.maps],function(r){ gotPreview(r,'file'); },fail); }
-    function onClick(e){
-      var t=e.target.closest('[data-cx]'); if(!t) return; var a=t.dataset.cx;
-      if(a==='tab'){ CXS.tab=t.dataset.v; CXS.msg=''; CXS.ok=''; if(CXS.tab==='mine') callServer('api_cxBatches',[CPORT.name,CPORT.token],function(r){ CXS.batches=r.batches; paint(); },function(){}); paint(); }
-      else if(a==='flt'){ CXS.flt=CXS.flt===t.dataset.v?'':t.dataset.v; paint(); }
-      else if(a==='clear'){ CXS.prev=null; CXS.b64=''; CXS.fileName=''; CXS.msg=''; paint(); }
-      else if(a==='paste'){ var tx=(document.getElementById('cxPaste')||{}).value||''; CXS.text=tx; if(tx.length<10){ fail('الصق الجدول الأول.'); return; } CXS.busy=true; CXS.msg=''; paint(); callServer('api_cxPasteText',[CPORT.name,CPORT.token,tx],function(r){ gotPreview(r,'paste'); },fail); }
-      else if(a==='madd'){ CXS.manual.push(cxManualRow()); paint(); }
-      else if(a==='mdel'){ CXS.manual.splice(+t.dataset.i,1); paint(); }
-      else if(a==='mprev'){ var rows=CXS.manual.filter(function(r){ return CX_FIELDS.some(function(f){ return String(r[f[0]]).trim(); }); }); if(!rows.length){ fail('اكتب رحلة واحدة على الأقل.'); return; } CXS.busy=true; CXS.msg=''; paint(); callServer('api_cxPreviewRows',[CPORT.name,CPORT.token,rows],function(r){ gotPreview(r,'manual'); },fail); }
-      else if(a==='reanalyze'){ if(CXS.src==='file'){ CXS.busy=true; paint(); analyze(); } else if(CXS.src==='paste'){ CXS.busy=true; paint(); callServer('api_cxPasteText',[CPORT.name,CPORT.token,CXS.text],function(r){ gotPreview(r,'paste'); },fail); } }
-      else if(a==='submit'){ if(CXS.busy) return; CXS.busy=true; paint(); callServer('api_cxSubmit',[CPORT.name,CPORT.token,cxRowsOut(),CXS.fileName,CXS.src==='file'?'excel':CXS.src],function(r){ CXS.busy=false; CXS.prev=null; CXS.b64=''; CXS.fileName=''; CXS.text=''; CXS.manual=[]; CXS.batches=r.batches||[]; CXS.tab='mine'; CXS.ok='✓ تم إرسال '+r.rows+' صف برقم '+r.batchId+' — '+r.counts['new']+' جديدة، '+r.counts.match+' مطابقة، '+r.counts.fill+' تكمّل، '+r.counts.conf+' تعارض. المنسق هيراجعها.'; paint(); },fail); }
-    }
-    function onChange(e){
-      var t=e.target.closest('[data-cx]'), a=t&&t.dataset.cx;
-      if(e.target.id==='cxFile'){ readFile(e.target.files[0]); return; }
-      if(a==='inc'){ if(t.checked) delete CXS.off[+t.dataset.i]; else CXS.off[+t.dataset.i]=1; paint(); }
-      else if(a==='role'){ var sh=t.dataset.sh; CXS.maps[sh]=CXS.maps[sh]||{}; CXS.maps[sh][t.dataset.col]=t.value; }
-      else if(a==='mf'){ CXS.manual[+t.dataset.i][t.dataset.f]=t.value; }
-    }
-    box.addEventListener('click',onClick); box.addEventListener('change',onChange);
-    box.addEventListener('input',function(e){ var t=e.target; if(t.dataset&&t.dataset.cx==='mf') CXS.manual[+t.dataset.i][t.dataset.f]=t.value; else if(t.id==='cxPaste') CXS.text=t.value; });
-    box.addEventListener('dragover',function(e){ if(e.target.closest('#cxDrop')) e.preventDefault(); });
-    box.addEventListener('drop',function(e){ if(e.target.closest('#cxDrop')){ e.preventDefault(); readFile(e.dataTransfer.files[0]); } });
-    box.innerHTML='<div class="trk-card"><div class="trk-st road">جارٍ التحميل…</div></div>';
-    callServer('api_cxMeta',[CPORT.name,CPORT.token],function(r){ CXS.roles=r.roles; CXS.batches=r.batches; paint(); },function(m){ box.innerHTML='<div class="trk-top"><span class="trk-logo">DALTEX</span></div><div class="trk-card"><div class="trk-st err">'+esc(m)+'</div></div>'; });
-  }
-
-
   function load(cb){
     var days=document.getElementById('days');
     if(IN_GAS){ callServer('api_getBootstrap',[],cb,function(m){ days.innerHTML='<div class="empty">تعذر تحميل البيانات: '+esc(m)+'</div>'; }); }
@@ -3953,15 +3839,14 @@ function ecApplyPatch(q, patch, S) {
   /* ================= لوحة التحكم ================= */
   var A={S:null,sec:'ladder',dirty:false,busy:false,msg:'',f:{co:'',pl:'',rej:'',rv:''},res:{},focus:null,sandbox:'',rv:{},rvMode:'review',pv:null,pvBusy:false,sch:null,schMsg:'',learn:true};
   var SECGROUPS=[
-    ['الطلبات والخطة',[['reqs','طلبات النقل'],['plan','خطة التوزيع'],['review','مراجعة يدوية'],['accts','الحسابات والروابط']]],
-    ['المقاولون والمالية',[['cxin','بيانات المقاولين'],['cxup','استيراد ملفات'],['contractors','قائمة المقاولين'],['settle','مستخلص المقاول'],['invoice','مطابقة الفاتورة'],['expenses','مصروفات وغرامات'],['pricing','الأسعار'],['contract','قواعد العقد'],['book','دفتر الأسعار']]],
+    ['المقاولون والمالية',[['cmpl','مركز استكمال البيانات'],['cxin','بيانات المقاولين'],['cxup','استيراد ملفات'],['contractors','قائمة المقاولين'],['settle','مستخلص المقاول'],['invoice','مطابقة الفاتورة'],['expenses','مصروفات وغرامات'],['pricing','الأسعار'],['contract','قواعد العقد'],['book','دفتر الأسعار']]],
     ['التحليل والمتابعة',[['ask','اسأل البيانات'],['alerts','مركز المتابعة'],['perf','لوحة الأداء'],['insights','الرؤى والتنبيهات'],['lanes','مقارنة المسارات'],['wait','الانتظار والازدحام'],['dq','جودة البيانات'],['docs','قراءة المستندات']]],
-    ['قواعد المعالجة',[['rcenter','مركز القواعد'],['ladder','سلم القواعد'],['test','اختبار فوري'],['layers','طبقات الرفض'],['places','الأماكن'],['loading','مكان التحميل'],['live','الرحلات الجارية']]],
+    ['قواعد المعالجة',[['review','مراجعة يدوية'],['rcenter','مركز القواعد'],['ladder','سلم القواعد'],['test','اختبار فوري'],['layers','طبقات الرفض'],['places','الأماكن'],['loading','مكان التحميل'],['live','الرحلات الجارية']]],
     ['الربط الخارجي',[['extlink','ملفات الربط'],['extset','محرك الربط']]],
     ['الإيميل',[['emview','العرض والحسابات'],['emmsg','الرسالة'],['emreply','الردود الجاهزة'],['emact','الإجراءات'],['eminfer','الاستنتاج والاقتراح']]],
     ['النظام',[['schedule','الجدولة'],['drivebk','النسخ والأمان'],['access','الوصول والأمان'],['general','السائق والعام'],['ui','المظهر واللغة']]]
   ];
-  var NAVI={reqs:'clipboard',plan:'map',accts:'user',cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',perf:'chart',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',access:'user',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
+  var NAVI={cxin:'building',cxup:'upload',ask:'search',alerts:'bell',dq:'check',lanes:'shuffle',wait:'clock',insights:'spark',perf:'chart',cmpl:'check',ladder:'list',rcenter:'gear',test:'play',settle:'coins',invoice:'clipboard',docs:'camera',expenses:'coins',extlink:'link',extset:'gear',layers:'layers',contractors:'building',places:'pin',loading:'truck',review:'edit',live:'truck',pricing:'coins',contract:'clipboard',book:'book',schedule:'clock',drivebk:'shield',access:'user',general:'gear',emview:'mail',emmsg:'send',emreply:'chat',emact:'play',eminfer:'spark',ui:'eye'};
   var SECS=[]; SECGROUPS.forEach(function(g){ g[1].forEach(function(x){ SECS.push(x); }); });
   var LAYER_LABEL={cancelled:'ملغاة',blockedContractor:'مقاول خارج التشغيل',container:'حاوية/كونتينر'};
   function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -4359,7 +4244,7 @@ function ecApplyPatch(q, patch, S) {
     var ncol=UI.ncol||[];
     var nav='<input class="nvq" data-a="navq" value="'+attr(A.lad.navq)+'" placeholder="ابحث عن قسم…" aria-label="بحث في الأقسام">'+SECGROUPS.map(function(g,gi){ var items=g[1].filter(function(x){ return !nq||nz(x[1]).indexOf(nq)>=0; }); if(!items.length) return ''; var has=g[1].some(function(x){ return x[0]===A.sec; }), col=!nq&&!has&&ncol.indexOf(gi)>=0; return '<div class="ngrp" role="button" tabindex="0" data-a="ngt" data-g="'+gi+'" aria-expanded="'+(!col)+'"><span>'+g[0]+'</span>'+ico('chev')+'</div><div class="ngi"'+(col?' data-col="1"':'')+'>'+items.map(navBtn).join('')+'</div>'; }).join('');
     document.getElementById('anav').innerHTML=nav;
-    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,perf:rPerf,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,reqs:rPnReqs,plan:rPnPlan,accts:rPnAccts,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,access:rAccess,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
+    fillLists(); var f={review:rReview,extlink:rExtLink,extset:rExtSet,layers:rLayers,contractors:rContractors,places:rPlaces,loading:rLoading,live:rLive,pricing:rPricing,schedule:rSchedule,general:rGeneral,test:rTest,emview:rEmView,emmsg:rEmMsg,emreply:rEmReply,emact:rEmAct,eminfer:rEmInfer,ui:rUiPanel,rcenter:rRulesCenter,ladder:rLadder,insights:rInsights,perf:rPerf,cmpl:rCmpl,alerts:rAlerts,dq:rDq,lanes:rLanes,wait:rWait,cxin:rCxin,cxup:rCxup,drivebk:rDriveBk,access:rAccess,book:rBook,settle:rSettle,invoice:rInvoice,ask:rAsk,contract:rContract,docs:rDocs,expenses:rExpenses}[A.sec];
     document.getElementById('asec').innerHTML=(A.sec==='ladder'?'':ladBanner(A.sec))+f();
     sbRender();
     if(A.focus){ var el=document.querySelector(A.focus.sel); if(el){ el.focus(); try{ var v=el.value; el.setSelectionRange(v.length,v.length);}catch(e){} } A.focus=null; }
@@ -4784,7 +4669,7 @@ function ecApplyPatch(q, patch, S) {
     if(a==='saveRebuild'){ aSave(true); return; }
     if(a==='revert'){ A.S=clone(D.settings); A.dirty=false; A.msg=''; aRender(); return; }
     if(a==='reset'){ if(confirm('استعادة كل الإعدادات والقواميس للقيم الافتراضية؟ (لن تُحفظ إلا بعد الضغط على حفظ)')){ A.S=clone(D.defaults); touch(); aRender(); } return; }
-    if(bookAct(a)||alAct(a,t)||invAct(a,t)||stAct(a,t)||dcAct(a,t)||xpAct(a,t)||askAct(a,t)||pfAct(a,t)) return;
+    if(bookAct(a)||alAct(a,t)||invAct(a,t)||stAct(a,t)||dcAct(a,t)||xpAct(a,t)||askAct(a,t)||pfAct(a,t)||cmAct(a,t)) return;
     if(a==='acc-refresh'){ A.acc.loaded=false; A.acc.msg=''; accLoad(true); return; }
     if(a==='acc-new'){ var lb=(document.getElementById('accLb')||{}).value||''; A.acc.f={lb:lb}; if(!lb.trim()){ A.acc.msg='اكتب اسم صاحب الرابط.'; aRender(); return; } accCall('api_accessCreateToken',[lb,pinVal()],function(r){ A.acc.tok=r; return '✓ تم إصدار الرابط لـ «'+r.label+'». انسخه الآن.'; }); return; }
     if(a==='acc-rev'){ if(confirm('إلغاء رابط «'+t.dataset.n+'»؟ يتوقف فورًا.')) accCall('api_accessRevoke',[t.dataset.id,pinVal()],'✓ تم الإلغاء'); return; }
@@ -4892,6 +4777,7 @@ function ecApplyPatch(q, patch, S) {
     if(t.dataset&&t.dataset.a==='navq'){ A.lad.navq=t.value; A.focus={sel:'[data-a="navq"]'}; aRender(); return; }
     if(t.dataset&&t.dataset.a==='plx-q'){ A.pl.q=t.value; A.pl.page=1; A.focus={sel:'[data-a="plx-q"]'}; aRender(); return; }
     if(t.dataset&&(t.dataset.a==='st-from'||t.dataset.a==='st-to')){ var iso=t.value.trim(); if(iso&&!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return; if(t.dataset.a==='st-from') A.st.from=iso; else A.st.to=iso; if(A.st.arc&&/^\d{4}-\d{2}-\d{2}$|^$/.test(iso)) stLoadArc(); A.focus={sel:'[data-a="'+t.dataset.a+'"]'}; aRender(); return; }
+    if(t.dataset&&t.dataset.a&&t.dataset.a.indexOf('cm-')===0&&cmInputEv(t)) return;
     if(t.dataset&&t.dataset.a==='pf-vq'){ A.pf.vq=t.value; A.pf.vlim=100; A.focus={sel:'[data-a="pf-vq"]'}; aRender(); return; }
     if(t.dataset&&t.dataset.a==='ins-tol'){ var v=Math.max(5,Math.min(90,+t.value||25)); A.ins.tol=v; A.focus={sel:'[data-a="ins-tol"]'}; aRender(); return; }
     if(t.id==='rvName'){ saveName(t.value); return; }
@@ -6675,6 +6561,89 @@ function computePerformance_(trips, rejected, opts) {
   };
 }
 
+  /* =====================================================================
+ * 49_Complete.gs — مركز استكمال البيانات: دوال نقية (بلا Apps Script) تحسب الناقص في الرحلات.
+ * التعريف الأساسي = نفس تعريف لوحة الأداء (perfMissing_: وزن · سيارة · مكان تحميل/تفريغ) فلا يختلف الرقم بين الشاشتين،
+ * وفوقه حقول إضافية (سائق · نوع السيارة · محصول · مقاول). لا يخترع قيمًا: يعدّ الناقص ويدلّ على مصدر ما اتكمّل (JDE / ملف خارجي /
+ * تعديل يدوي / مضافة من المقاول) من العلامات الموجودة فعلًا على الرحلة.
+ * الإكمال نفسه يتم بالتعديل اليدوي (14_Manual) أو باعتماد بيانات المقاول بعد مطابقتها (48_Match) — وهذه الوحدة لا تكتب شيئًا.
+ * ===================================================================== */
+var CMPL_FIELDS_ = [['weight', 'الوزن'], ['plate', 'السيارة'], ['driver', 'السائق'], ['vehicleType', 'نوع السيارة'], ['loadPlace', 'مكان التحميل'], ['unloadPlace', 'مكان التفريغ'], ['cropVar', 'المحصول'], ['contractor', 'المقاول']];
+
+function cmplEmpty_(v, REV) { return v === '' || v === null || v === undefined || v === REV; }
+
+/** الحقول الناقصة في رحلة (معرّفات CMPL_FIELDS_) */
+function cmplMissing_(t, REV, NOCO) {
+  var m = [];
+  if (!(perfNum_(t.weight) > 0)) m.push('weight');
+  if (!String(t.plate || '').replace(/\s+/g, '')) m.push('plate');
+  if (cmplEmpty_(t.driverFull, REV) && cmplEmpty_(t.driver, REV)) m.push('driver');
+  if (cmplEmpty_(String(t.vehicleType || '').trim(), REV)) m.push('vehicleType');
+  if (cmplEmpty_(t.loadPlace, REV)) m.push('loadPlace');
+  if (cmplEmpty_(t.unloadPlace, REV)) m.push('unloadPlace');
+  if (cmplEmpty_(String(t.cropVar || '').trim(), REV)) m.push('cropVar');
+  var c = String(t.contractor || '').trim(); if (NOCO[c]) m.push('contractor');
+  return m;
+}
+
+/** علامات مصدر الرحلة: ما تدخّل فيها غير JDE */
+function cmplSources_(t) {
+  var s = [];
+  if (t.added || t.kind === 'مضافة من المقاول') s.push('contractor');
+  if (t.manual) s.push('manual');
+  if (t.extSrc) s.push('ext');
+  return s;
+}
+
+/**
+ * opts: { review, noContractor:[..], to:'yyyy-MM-dd', days: 30 (0 = كل الفترة) }
+ * يعيد {period, total, complete, incomplete, core:{incomplete, pct}, pct, byField, bySource, byContractor[], rows[]}
+ */
+function computeCompletion_(trips, opts) {
+  opts = opts || {};
+  var REV = opts.review || 'تحتاج مراجعة', NOCO = { '': 1, '—': 1 }; NOCO[REV] = 1; (opts.noContractor || ['بدون مقاول']).forEach(function (x) { NOCO[String(x)] = 1; });
+  var toN = perfDayNum_(opts.to), days = Number(opts.days) > 0 ? Math.floor(Number(opts.days)) : 0, fromN = toN !== null && days ? toN - days + 1 : null;
+  var byField = {}, byCo = {}, rows = [], total = 0, complete = 0, coreBad = 0, src = { contractor: 0, manual: 0, ext: 0, any: 0 };
+  CMPL_FIELDS_.forEach(function (f) { byField[f[0]] = 0; });
+  (trips || []).forEach(function (t) {
+    if (!t || t.live || t.kind === 'ملغاة' || t.kind === 'مرفوضة') return;
+    var day = perfDay_(t), dn = perfDayNum_(day);
+    if (fromN !== null && (dn === null || dn < fromN || dn > toN)) return;
+    total++;
+    var miss = cmplMissing_(t, REV, NOCO), core = perfMissing_(t, REV).length > 0, ss = cmplSources_(t);
+    var name = NOCO[String(t.contractor || '').trim()] ? 'بدون مقاول' : String(t.contractor).trim();
+    var co = byCo[name] = byCo[name] || { name: name, trips: 0, incomplete: 0, coreIncomplete: 0, byField: {} };
+    co.trips++;
+    if (core) { coreBad++; co.coreIncomplete++; }
+    ss.forEach(function (k) { src[k]++; }); if (ss.length) src.any++;
+    if (!miss.length) { complete++; return; }
+    co.incomplete++;
+    miss.forEach(function (k) { byField[k]++; co.byField[k] = (co.byField[k] || 0) + 1; });
+    rows.push({ card: String(t.card), contractor: name, day: day, missing: miss, core: core, kind: String(t.kind || ''), src: ss });
+  });
+  rows.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : (a.card < b.card ? 1 : -1); });
+  var contractors = Object.keys(byCo).map(function (k) { var c = byCo[k]; c.pct = c.trips ? perfR1_(100 * (c.trips - c.incomplete) / c.trips) : null; c.corePct = c.trips ? perfR1_(100 * (c.trips - c.coreIncomplete) / c.trips) : null; return c; })
+    .sort(function (a, b) { return b.incomplete - a.incomplete || (a.name < b.name ? -1 : 1); });
+  return {
+    period: { to: opts.to || '', days: days, from: fromN !== null ? perfDayStr_(fromN) : '' },
+    total: total, complete: complete, incomplete: total - complete,
+    pct: total ? perfR1_(100 * complete / total) : null,
+    core: { incomplete: coreBad, pct: total ? perfR1_(100 * (total - coreBad) / total) : null },
+    byField: byField, bySource: { contractor: src.contractor, manual: src.manual, ext: src.ext, jdeOnly: total - src.any },
+    byContractor: contractors, rows: rows
+  };
+}
+
+/** رسالة جاهزة للنسخ لمقاول بكارتات رحلاته الناقصة (واتساب: نص جاهز + زر نسخ فقط) */
+function cmplRequestText_(name, rows, max) {
+  max = max || 25;
+  var lab = {}; CMPL_FIELDS_.forEach(function (f) { lab[f[0]] = f[1]; });
+  var mine = rows.filter(function (r) { return r.contractor === name; });
+  if (!mine.length) return '';
+  var lines = mine.slice(0, max).map(function (r) { return '• كارتة ' + r.card + (r.day ? ' (' + r.day + ')' : '') + ': ' + r.missing.map(function (k) { return lab[k]; }).join('، '); });
+  return 'السادة / ' + name + '\nتحية طيبة،\nبرجاء موافاتنا بالبيانات الناقصة للرحلات التالية (رقم الكارتة + البيان):\n' + lines.join('\n') + (mine.length > max ? '\n… و' + (mine.length - max) + ' رحلة أخرى' : '') + '\nشاكرين تعاونكم.';
+}
+
   /**
  * 23 · رسالة حالة رحلة جاهزة للنسخ (دالة نقية). لا إرسال ولا ربط واتساب: الموظف ينسخها ويبعتها بنفسه.
  */
@@ -7159,10 +7128,10 @@ function api_expenseDelete(id, pin) {
   function pfData(){
     var f=A.pf, P=pfEnsure(), per=pfPeriod(), sc=((A.S&&A.S.contractors&&A.S.contractors.noContractorLabel)||'بدون مقاول');
     var key=[(D.trips||[]).length,(D.rejected||[]).length,f.per,f.from,f.to,JSON.stringify(P),sc,((D.status&&D.status.lastImport&&D.status.lastImport.at)||''),Math.floor(Date.now()/36e5)].join('|');
-    if(f.key===key&&f.cache) return f.cache;
+    if(f.key===key&&f.cache&&f.src===D.trips) return f.cache;
     var o={now:Date.now(),review:NEEDS_REVIEW_UI,noContractor:[sc],weights:P.weights,minTrips:P.minTrips,idleDays:P.idleDays,lowTrips:P.lowTrips,tolPct:P.tolPct,to:per.to};
     if(per.from) o.from=per.from; else o.days=per.days;
-    f.cache=computePerformance_(D.trips||[],D.rejected||[],o); f.key=key; return f.cache;
+    f.cache=computePerformance_(D.trips||[],D.rejected||[],o); f.key=key; f.src=D.trips; return f.cache;
   }
   function pfStChip(st){ var x=PF_ST[st]||PF_ST.insufficient; return '<span class="chip2 '+x[1]+'">'+x[0]+'</span>'; }
   function pfSpark(vals){
@@ -7422,7 +7391,7 @@ function api_expenseDelete(id, pin) {
     if(a==='pf-vgo'){ f.tab='ve'; f.vst=t.dataset.v; f.vq=''; f.vty=''; f.vco=''; f.vlim=100; aRender(); return true; }
     if(a==='pf-vgo2'){ f.tab='ve'; f.vsel=t.dataset.v; f.vst='all'; f.vq=''; f.vty=''; f.vco=''; aRender(); return true; }
     if(a==='pf-goto'){ var k=t.dataset.k, who=t.dataset.who; if(k==='weights'||k==='idle'&&false){ f.tab='ve'; f.vq=who; f.vst='all'; f.vty=''; f.vco=''; f.vsel=who.replace(/\s+/g,''); } else { f.tab='co'; f.sel=who; } aRender(); return true; }
-    if(a==='pf-open'){ A.sec=pfTarget(); UI.sec=A.sec; uiSave(); if(A.sec==='cmpl'&&A.cm) A.cm.co=t.dataset.co||''; aRender(); return true; }
+    if(a==='pf-open'){ A.sec=pfTarget(); UI.sec=A.sec; uiSave(); if(A.sec==='cmpl'&&A.cm){ A.cm.co=t.dataset.co||''; A.cm.fld=''; A.cm.q=''; A.cm.lim=50; A.cm.per=A.pf.per==='7'?'7':A.pf.per==='30'?'30':'0'; } /* نفس فترة لوحة الأداء تقريبًا (شهر/مخصّص = كل الفترة) حتى يتطابق عدد «الناقصة» */ aRender(); return true; }
     return false;
   }
   function pfChange(t,a){
@@ -7430,6 +7399,145 @@ function api_expenseDelete(id, pin) {
     if(a==='pf-from'||a==='pf-to'){ var v=t.value; if(a==='pf-from') f.from=v; else f.to=v; aRender(); return true; }
     if(a==='pf-vty'){ f.vty=t.value; f.vlim=100; aRender(); return true; }
     if(a==='pf-vco'){ f.vco=t.value; f.vlim=100; aRender(); return true; }
+    return false;
+  }
+
+    /* ================= مركز استكمال البيانات (cmpl): الناقص في الرحلات + تكملة مباشرة + طلب من المقاول + رفع ملفه =================
+     الحساب كله من computeCompletion_ (49_Complete.gs) ويعتمد نفس تعريف لوحة الأداء للناقص الأساسي. التكملة تُحفظ كتعديل يدوي (JDE_Overrides)
+     فتبقى بعد أي استيراد ولا تغيّر ملف JDE. بيانات المقاول نفسها تُرفع من «استيراد ملفات» وتتطابق بالكارتة أولًا (48_Match.gs). */
+  A.cm={per:'30',co:'',q:'',fld:'',lim:50,ed:{},msg:'',ok:'',cache:null,key:'',src:null};
+  var CM_PER=[['7','آخر 7 أيام'],['30','آخر 30 يومًا'],['90','آخر 90 يومًا'],['0','كل الفترة']];
+  var CM_SRC=[['jdeOnly','من JDE بدون تدخّل'],['ext','تكملة من ملف خارجي'],['manual','تعديل يدوي'],['contractor','مضافة من المقاول']];
+  var CM_SRCL={contractor:'من المقاول',manual:'يدوي',ext:'ملف خارجي'};
+  var CM_IN={weight:{t:'number'},plate:{},driver:{},vehicleType:{l:'dlVeh'},loadPlace:{l:'dlPlaces'},unloadPlace:{l:'dlPlaces'},cropVar:{l:'dlCrop'},contractor:{l:'dlCo'}};
+  function cmLab(k){ for(var i=0;i<CMPL_FIELDS_.length;i++) if(CMPL_FIELDS_[i][0]===k) return CMPL_FIELDS_[i][1]; return k; }
+  function cmToday(){ return new Date(Date.now()+2*36e5).toISOString().slice(0,10); }
+  function cmNoCo(){ return (A.S&&A.S.contractors&&A.S.contractors.noContractorLabel)||'بدون مقاول'; }
+  function cmData(){
+    var f=A.cm, key=[f.per,cmNoCo(),(D.trips||[]).length,cmToday()].join('|');
+    if(f.cache&&f.key===key&&f.src===D.trips) return f.cache;      // المرجع يتغيّر بعد كل إعادة تحميل (مثلًا بعد حفظ تعديل)
+    f.cache=computeCompletion_(D.trips||[],{review:NEEDS_REVIEW_UI,noContractor:[cmNoCo()],to:cmToday(),days:+f.per});
+    f.key=key; f.src=D.trips; return f.cache;
+  }
+  function cmRows(P){
+    var f=A.cm, q=nz(f.q||'');
+    return P.rows.filter(function(r){
+      if(f.co&&r.contractor!==f.co) return false;
+      if(f.fld&&r.missing.indexOf(f.fld)<0) return false;
+      if(q&&nz(r.card+' '+r.contractor).indexOf(q)<0) return false;
+      return true;
+    });
+  }
+  function cmTyped(){ return Object.keys(A.cm.ed).filter(function(c){ var o=A.cm.ed[c]; return Object.keys(o).some(function(k){ return String(o[k]||'').trim()!==''; }); }); }
+  function cmHead(P){
+    var f=A.cm, h='<div class="pf-top"><div><h2>مركز استكمال البيانات</h2><p class="lead">الرحلات الناقصة بيانات، وطرق تكمّلها: اكتب القيمة هنا مباشرة، أو ابعت للمقاول رسالة بالكارتات الناقصة، أو ارفع ملفه وهو يتطابق مع رحلاتنا <b>بالكارتة أولًا</b> ثم الوزن والسيارة والسائق ومكان التحميل والتعتيق.</p></div>';
+    h+='<div class="pf-tools"><span class="seg" role="group" aria-label="الفترة">'+CM_PER.map(function(x){ return '<button data-a="cm-per" data-v="'+x[0]+'" aria-pressed="'+(f.per===x[0])+'">'+x[1]+'</button>'; }).join('')+'</span>'+
+      '<button class="abtn sm" data-a="cm-go" data-s="cxup">'+ico('upload')+' ارفع ملف مقاول</button><button class="abtn sm" data-a="cm-go" data-s="cxin">'+ico('building')+' بيانات المقاولين</button></div></div>';
+    h+='<p class="sub pf-range">'+(P.period.from?'الفترة: <b>'+pfDm(P.period.from)+'</b> ← <b>'+pfDm(P.period.to)+'</b> · ':'')+'الرحلات المحسوبة: <b>'+pfN(P.total)+'</b> (بدون الملغاة والجارية)</p>';
+    return h;
+  }
+  function cmKpis(P){
+    var top=null; CMPL_FIELDS_.forEach(function(x){ var n=P.byField[x[0]]; if(n>0&&(!top||n>top[1])) top=[x[1],n]; });
+    return '<div class="pf-kpis">'+
+      pfKpi('اكتمال البيانات الأساسية',pfPct(P.core.pct),'','وزن · سيارة · مكان تحميل وتفريغ — نفس تعريف لوحة الأداء')+
+      pfKpi('رحلات ناقصة',pfN(P.incomplete),'','من '+pfN(P.total)+' رحلة (أي حقل ناقص)')+
+      pfKpi('اكتمال كل الحقول',pfPct(P.pct),'','يشمل السائق ونوع السيارة والمحصول والمقاول')+
+      pfKpi('أكثر حقل ناقص',top?top[0]:'—','',top?pfN(top[1])+' رحلة':'لا يوجد نقص')+'</div>';
+  }
+  function cmSources(P){
+    var S=P.bySource;
+    return '<div class="box cm-src"><h3>مصدر بيانات الرحلات</h3><p class="sub">من علامات الرحلة نفسها: ما تدخّل فيه ملف خارجي أو تعديل يدوي أو المقاول يظهر هنا، وأي رحلة غير ذلك قادمة من JDE كما هي.</p><div class="cm-srcs">'+
+      CM_SRC.map(function(x){ return '<div class="cm-sc"><b>'+pfN(S[x[0]])+'</b><small>'+x[1]+'</small></div>'; }).join('')+'</div></div>';
+  }
+  function cmTiles(P){
+    var f=A.cm;
+    return '<div class="cx-tiles cm-tiles" role="group" aria-label="فلترة بالحقل الناقص">'+CMPL_FIELDS_.map(function(x){ var n=P.byField[x[0]]; return '<button class="cx-tile'+(n?' conf':' ok')+(f.fld===x[0]?' on':'')+'" data-a="cm-fld" data-v="'+x[0]+'" aria-pressed="'+(f.fld===x[0])+'"><span>'+x[1]+'</span><b>'+pfN(n)+'</b><small>ناقص</small></button>'; }).join('')+'</div>';
+  }
+  function cmContractors(P){
+    var f=A.cm, list=P.byContractor.filter(function(c){ return c.incomplete>0; });
+    if(!list.length) return '';
+    return '<div class="box"><h3>المقاولون حسب الناقص</h3><div class="tblwrap"><table class="tbl cm-ct"><thead><tr><th>المقاول</th><th>رحلات</th><th>ناقصة</th><th>اكتمال أساسي</th><th>أكثر حقل ناقص</th><th></th></tr></thead><tbody>'+
+      list.slice(0,15).map(function(c){
+        var tk=null; Object.keys(c.byField).forEach(function(k){ if(!tk||c.byField[k]>c.byField[tk]) tk=k; });
+        return '<tr class="'+(f.co===c.name?'cm-on':'')+'"><td><b>'+esc(c.name)+'</b></td><td>'+pfN(c.trips)+'</td><td>'+pfN(c.incomplete)+'</td><td>'+pfPct(c.corePct)+'</td><td>'+(tk?esc(cmLab(tk))+' ('+pfN(c.byField[tk])+')':'—')+'</td>'+
+          '<td class="cm-act"><button class="abtn sm" data-a="cm-co" data-co="'+attr(c.name)+'" aria-pressed="'+(f.co===c.name)+'">'+(f.co===c.name?'إلغاء الفلتر':'اعرض رحلاته')+'</button>'+(c.name!==cmNoCo()?'<button class="abtn sm" data-a="cm-req" data-co="'+attr(c.name)+'">رسالة للمقاول</button>':'')+'</td></tr>';
+      }).join('')+'</tbody></table></div>'+(list.length>15?'<p class="sub">أعلى 15 مقاولًا بالناقص من '+list.length+'.</p>':'')+'</div>';
+  }
+  function cmRequest(P){
+    var f=A.cm; if(!f.co||f.co===cmNoCo()) return '';
+    var txt=cmplRequestText_(f.co,P.rows,25); if(!txt) return '';
+    return '<div class="box cm-reqbox" id="cmReq"><h3>رسالة جاهزة لـ '+esc(f.co)+'</h3><p class="sub">انسخها وابعتها بنفسك — النظام لا يرسل شيئًا. ولو عايز المقاول يبعت بياناته جاهزة اديله رابط بوابته من «بيانات المقاولين».</p>'+
+      '<textarea class="cm-txt" readonly rows="'+Math.min(12,txt.split('\n').length+1)+'" aria-label="رسالة للمقاول">'+esc(txt)+'</textarea><div class="row"><button class="abtn pri" data-a="cm-copy">نسخ الرسالة</button><button class="abtn" data-a="cm-csv">'+ico('download')+' تنزيل CSV بالناقص</button></div></div>';
+  }
+  function cmInput(c,k){
+    var cfg=CM_IN[k]||{}, val=(A.cm.ed[c]||{})[k]||'';
+    return '<label class="cm-f"><span>'+cmLab(k)+'</span><input data-a="cm-in" data-c="'+attr(c)+'" data-k="'+k+'"'+(cfg.l?' list="'+cfg.l+'"':'')+(cfg.t==='number'?' type="number" min="0" step="any" inputmode="decimal"':'')+' value="'+attr(val)+'" class="'+(String(val).trim()?'filled':'')+'" aria-label="'+cmLab(k)+' للكارتة '+attr(c)+'"></label>';
+  }
+  function cmTable(P){
+    var f=A.cm, rows=cmRows(P), n=cmTyped().length;
+    var h='<div class="box"><div class="row cm-bar"><input class="cm-q" data-a="cm-q" value="'+attr(f.q)+'" placeholder="ابحث بالكارتة أو المقاول" aria-label="بحث">'+
+      (f.fld||f.co||f.q?'<button class="abtn sm" data-a="cm-clear">مسح الفلاتر</button>':'')+
+      '<button class="abtn pri" data-a="cm-save"'+(n&&!A.busy?'':' disabled')+'>حفظ المكتوب وتطبيقه ('+n+')</button></div>'+
+      '<p class="sub">'+(f.co?'مقاول: <b>'+esc(f.co)+'</b> · ':'')+(f.fld?'الناقص: <b>'+cmLab(f.fld)+'</b> · ':'')+'<b>'+pfN(rows.length)+'</b> رحلة'+(rows.length>f.lim?' — يظهر أول '+f.lim:'')+'. اكتب في الحقل الناقص فقط؛ اللي مش مكتوب يفضل زي ما هو.</p>';
+    if(f.msg) h+='<div class="lint warn"><span>⚠</span><span class="grow">'+esc(f.msg)+'</span></div>';
+    if(f.ok) h+='<div class="lint ok"><span>✓</span><span class="grow">'+esc(f.ok)+'</span></div>';
+    if(!rows.length) return h+'<div class="empty">'+(P.incomplete?'مفيش رحلات تطابق الفلتر.':'كل رحلات الفترة مكتملة البيانات.')+'</div></div>';
+    h+='<div class="tblwrap"><table class="tbl cm-t"><thead><tr><th>كارتة</th><th>المقاول</th><th>التاريخ</th><th>الناقص (اكتبه هنا)</th><th>المصدر</th></tr></thead><tbody>'+
+      rows.slice(0,f.lim).map(function(r){
+        return '<tr><td class="ph">'+esc(r.card)+'</td><td>'+esc(r.contractor)+'</td><td class="ph">'+esc(pfDm(r.day))+'</td><td><div class="cm-fs">'+r.missing.map(function(k){ return cmInput(r.card,k); }).join('')+'</div></td>'+
+          '<td>'+(r.src.length?r.src.map(function(s){ return '<span class="chip2 info">'+CM_SRCL[s]+'</span>'; }).join(' '):'<span class="sub">JDE</span>')+'</td></tr>';
+      }).join('')+'</tbody></table></div>'+(rows.length>f.lim?'<button class="abtn" data-a="cm-more">عرض 50 زيادة</button>':'')+'</div>';
+    return h;
+  }
+  function rCmpl(){
+    var P=cmData(), h=cmHead(P)+cmKpis(P);
+    if(!P.total) return '<div class="pf-root">'+h+'<div class="empty">مفيش رحلات في الفترة دي. جرّب فترة أطول.</div></div>';
+    return '<div class="pf-root">'+h+cmSources(P)+cmTiles(P)+cmContractors(P)+cmRequest(P)+cmTable(P)+'</div>';
+  }
+  function cmSave(){
+    var f=A.cm, list=[], bad='';
+    Object.keys(f.ed).forEach(function(c){
+      var p={}, any=false;
+      Object.keys(f.ed[c]).forEach(function(k){
+        var v=String(f.ed[c][k]==null?'':f.ed[c][k]).trim(); if(!v) return;
+        if(k==='weight'){ var n=Number(v.replace(/,/g,'')); if(!(n>0&&n<200)){ bad='الوزن لازم يكون رقم أكبر من صفر وأقل من 200 طن (كارتة '+c+')'; return; } v=n; }
+        p[k]=v; any=true;
+      });
+      if(any){ var o=mergeOv(c,p); o.reason='مركز استكمال البيانات'; list.push(o); }
+    });
+    if(bad){ f.msg=bad; f.ok=''; aRender(); return; }
+    if(!list.length||A.busy) return;
+    f.msg=''; f.ok='';
+    ovSend(list,true,function(ok,m){ if(ok){ f.ed={}; f.ok='✓ اتحفظت تكملة '+list.length+' رحلة وطُبّقت على الرحلات'; } else { f.msg='تعذر الحفظ: '+m; } aRender(); });
+  }
+  function cmExport(P){
+    var rows=[['الكارتة','المقاول','التاريخ','الحقول الناقصة']];
+    cmRows(P).forEach(function(r){ rows.push([r.card,r.contractor,r.day,r.missing.map(cmLab).join(' + ')]); });
+    pfDownload('رحلات-ناقصة-'+(A.cm.co||'كل-المقاولين')+'-'+cmToday()+'.csv',rows);
+  }
+  function cmAct(a,t){
+    if(a.indexOf('cm-')!==0) return false;
+    var f=A.cm;
+    if(a==='cm-per'){ f.per=t.dataset.v; f.lim=50; aRender(); return true; }
+    if(a==='cm-fld'){ f.fld=f.fld===t.dataset.v?'':t.dataset.v; f.lim=50; aRender(); return true; }
+    if(a==='cm-co'){ f.co=f.co===t.dataset.co?'':t.dataset.co; f.lim=50; aRender(); return true; }
+    if(a==='cm-req'){ f.co=t.dataset.co; f.lim=50; aRender(); var el=document.getElementById('cmReq'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'nearest'}); return true; }
+    if(a==='cm-clear'){ f.co=''; f.fld=''; f.q=''; f.lim=50; aRender(); return true; }
+    if(a==='cm-more'){ f.lim+=50; aRender(); return true; }
+    if(a==='cm-go'){ A.sec=t.dataset.s; UI.sec=A.sec; uiSave(); aRender(); return true; }
+    if(a==='cm-save'){ cmSave(); return true; }
+    if(a==='cm-copy'){ copyText(cmplRequestText_(f.co,cmData().rows,25),t); return true; }
+    if(a==='cm-csv'){ cmExport(cmData()); return true; }
+    return false;
+  }
+  function cmInputEv(t){
+    var f=A.cm, a=t.dataset&&t.dataset.a;
+    if(a==='cm-in'){
+      (f.ed[t.dataset.c]=f.ed[t.dataset.c]||{})[t.dataset.k]=t.value; t.classList.toggle('filled',t.value.trim()!==''); f.ok='';
+      var b=document.querySelector('[data-a="cm-save"]'); if(b){ var n=cmTyped().length; b.disabled=!n||A.busy; b.textContent='حفظ المكتوب وتطبيقه ('+n+')'; }
+      return true;
+    }
+    if(a==='cm-q'){ f.q=t.value; f.lim=50; A.focus={sel:'[data-a="cm-q"]'}; aRender(); return true; }
     return false;
   }
 
@@ -8226,8 +8334,26 @@ function ctSummary_(trips, C, R) {
     return false;
   }
 
-    /* ================= بيانات المقاولين (للمنسق): روابط البوابة + مراجعة واعتماد ما أرسله المقاولون ================= */
-  A.cx=A.cx||{list:null,loading:false,msg:'',cur:null,rows:null,sel:{},flt:'',busy:false,link:''};
+    /* ================= بيانات المقاولين (للمنسق): استيراد ملفات المقاولين + مراجعة واعتماد ما طابقه النظام ================= */
+  /* أنواع صفوف المطابقة ورسائلها (مشتركة بين شاشة المراجعة وشاشة الاستيراد) */
+  var CX_TYPES=[['جديدة','🆕','رحلة مش عندنا — هتتضاف بعد اعتماد المنسق','new'],['مطابقة','✅','موجودة عندنا ومتطابقة','ok'],['تكمّل','➕','موجودة وهنكمّل بياناتها الناقصة','fill'],['تعارض','⚠️','في اختلاف عن بياناتنا (بيتسجّل كملاحظة)','conf'],['مكررة','♻️','متكررة — مش هتتحسب','dup']];
+  function cxTy(t){ for(var i=0;i<CX_TYPES.length;i++) if(CX_TYPES[i][0]===t) return CX_TYPES[i]; return CX_TYPES[0]; }
+  var CX_FL={cropVar:'المحصول',loadPlace:'مكان التحميل',unloadPlace:'مكان التفريغ',weight:'الوزن',driver:'السائق',plate:'السيارة',vehicleType:'نوع السيارة'};
+  /* أدلة المطابقة: الكارتة أولًا ثم الوزن/السيارة/السائق/التحميل/التعتيق (✓ يطابق · ✗ يختلف · ~ جزئي · – ناقص) */
+  function cxEv(r){
+    var ev=r.evidence||[]; if(!r.matchCard||!ev.length) return '';
+    var ic={'يطابق':'✓','يختلف':'✗','جزئي':'~','ناقص':'–'}, sh={'مكان التفريغ (التعتيق)':'التعتيق'};
+    return (r.matchBy==='كارتة'?'بالكارتة':'بدون كارتة')+(r.conf?' · ثقة '+r.conf:'')+' — '+ev.map(function(e){ return (sh[e.f]||e.f)+' '+(ic[e.s]||'–'); }).join(' · ');
+  }
+  function cxRowMsg(r){
+    var ev=cxEv(r), tail=ev?' ['+ev+']':'';
+    if(r.type==='مطابقة') return 'موجودة عندنا ومتطابقة'+(r.matchBy&&r.matchBy!=='كارتة'?' (بدون كارتة)':'')+tail;
+    if(r.type==='تكمّل') return 'هنكمّل: '+Object.keys(r.fills||{}).map(function(k){ return CX_FL[k]||k; }).join('، ')+tail;
+    if(r.type==='تعارض') return (r.diffs||[]).map(function(d){ return d.f+': عندك '+d.theirs+' وعندنا '+d.ours; }).join(' · ')+tail;
+    if(r.type==='مكررة') return (r.issues||[])[0]||'مكررة';
+    return (r.issues&&r.issues.length)?'ناقص: '+r.issues.join('، ')+' (مش هتتعتمد غير بعد استكمالها)':'رحلة جديدة كاملة';
+  }
+  A.cx=A.cx||{list:null,loading:false,msg:'',cur:null,rows:null,sel:{},flt:'',busy:false};
   function cxaLoad(force){
     if(A.cx.loading||(A.cx.list&&!force)||!IN_GAS) return;
     A.cx.loading=true;
@@ -8238,13 +8364,11 @@ function ctSummary_(trips, C, R) {
     srv('api_cxAdminRows',[pinVal(),id],function(r){ A.cx.rows=r.rows; if(A.sec==='cxin') aRender(); },function(m){ A.cx.msg=m; aRender(); });
   }
   function rCxin(){
-    var S=A.cx, h='<h2>بيانات المقاولين</h2><p class="lead">كل مقاول بياخد رابط خاص بيه، يرفع منه ملف إكسل رحلاته (أو يلصقها/يكتبها). النظام يفهم الملف ويطابقه مع رحلاتنا ويقولك: إيه موجود، إيه ناقص نكمّله، إيه مختلف، وإيه رحلات جديدة مش عندنا. إنت بتراجع وتعتمد.</p>';
+    var S=A.cx, h='<h2>بيانات المقاولين</h2><p class="lead">راجع واعتمد دفعات ملفات المقاولين اللي رفعتها من «استيراد ملفات». النظام بيفهم الملف ويطابقه مع رحلاتنا (بالكارتة أولًا ثم الوزن والسيارة والسائق ومكاني التحميل والتعتيق) ويقولك: إيه موجود، إيه ناقص نكمّله، إيه مختلف، وإيه رحلات جديدة مش عندنا.</p>';
     if(!IN_GAS) return h+'<div class="box">القسم ده بيشتغل من لوحة التحكم المتصلة بالنظام.</div>';
     cxaLoad();
     if(S.msg) h+='<div class="lint warn"><span>⚠</span><span class="grow">'+esc(S.msg)+'</span></div>';
     var L=S.list;
-    h+='<div class="box"><h3>رابط المقاول</h3><p class="sub">اختار المقاول وابعتله الرابط (واتساب أو نسخ). الرابط خاص بيه ومينفعش يشوف بيانات غيره ولا أي أسعار.</p><div class="row"><select id="cxName" class="grow">'+((L&&L.contractors)||[]).map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select>'+
-      '<button class="abtn pri" data-a="cx-copy">نسخ الرابط</button><button class="abtn" data-a="cx-wa">واتساب</button><button class="abtn bad" data-a="cx-rev" title="يبطّل الرابط القديم لهذا المقاول فقط">إلغاء الرابط وإصدار جديد</button></div>'+(S.link?'<p class="sub">✓ '+esc(S.link)+'</p>':'')+'</div>';
     if(!L) return h+(S.loading?'<p class="sub">جارٍ التحميل…</p>':'');
     h+='<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">الإرساليات'+(L.pending?' <span class="badge" style="background:var(--wait-soft);color:var(--wait)">'+L.pending+' معلّقة</span>':'')+'</h3><button class="abtn" data-a="cx-refresh">تحديث</button></div>'+
       (L.batches.length?'<div class="tblwrap"><table class="tbl cx-t"><thead><tr><th>رقم</th><th>المقاول</th><th>الوقت</th><th>المصدر</th><th>صفوف</th><th>جديدة</th><th>مطابقة</th><th>تكمّل</th><th>تعارض</th><th>الحالة</th><th></th></tr></thead><tbody>'+L.batches.map(function(b){ return '<tr'+(S.cur===b.batchId?' class="sel"':'')+'><td>'+esc(b.batchId)+'</td><td>'+esc(b.contractor)+'</td><td>'+esc(String(b.at).slice(0,16))+'</td><td>'+esc(b.source)+'</td><td>'+b.rows+'</td><td>'+b.nNew+'</td><td>'+b.nMatch+'</td><td>'+b.nFill+'</td><td>'+b.nConf+'</td><td>'+esc(b.status)+'</td><td><button class="abtn sm" data-a="cx-open" data-id="'+attr(b.batchId)+'">'+(String(b.status)==='معلّقة'?'مراجعة':'عرض')+'</button></td></tr>'; }).join('')+'</tbody></table></div>':'<p class="sub">لسه مفيش إرساليات من المقاولين.</p>')+'</div>';
@@ -8271,24 +8395,6 @@ function ctSummary_(trips, C, R) {
     if(a==='cx-open'){ S.msg=''; cxaOpen(t.dataset.id); aRender(); return true; }
     if(a==='cx-flt'){ S.flt=S.flt===t.dataset.v?'':t.dataset.v; aRender(); return true; }
     if(a==='cx-sel'){ S.sel[t.dataset.id]=t.checked; aRender(); return true; }
-    if(a==='cx-copy'||a==='cx-wa'){
-      var el=document.getElementById('cxName'), nm=el&&el.value; if(!nm){ S.msg='اختار المقاول الأول.'; aRender(); return true; }
-      if(needPin(function(m){ S.msg=m; aRender(); })) return true;
-      srv('api_cxLink',[nm,pinVal()],function(r){
-        var id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||'', lk=location.href.split('#')[0]+'#k='+id+'&c='+encodeURIComponent(r.name)+'.'+r.token;
-        if(a==='cx-wa') window.open('https://wa.me/?text='+encodeURIComponent('بوابة بيانات '+r.name+' — ارفع ملف رحلاتك أو اكتبها من هنا:\n'+lk),'_blank','noopener'); else copyText(lk,t);
-        S.link='تم إنشاء رابط '+r.name; S.msg=''; aRender(); },function(m){ S.msg=m; aRender(); });
-      return true;
-    }
-    if(a==='cx-rev'){
-      var el2=document.getElementById('cxName'), nm2=el2&&el2.value; if(!nm2){ S.msg='اختار المقاول الأول.'; aRender(); return true; }
-      if(needPin(function(m){ S.msg=m; aRender(); })) return true;
-      if(!confirm('إلغاء رابط «'+nm2+'»؟ الرابط الحالي هيقف فورًا، وهيتعمل رابط جديد تبعته للمقاول.')) return true;
-      srv('api_cxRevoke',[nm2,pinVal()],function(r){
-        var id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||'', lk=location.href.split('#')[0]+'#k='+id+'&c='+encodeURIComponent(r.name)+'.'+r.token;
-        copyText(lk,t); S.link='أُلغي الرابط القديم لـ '+r.name+' ونُسخ الرابط الجديد (إصدار '+r.version+') — ابعته للمقاول'; S.msg=''; aRender(); },function(m){ S.msg=m; aRender(); });
-      return true;
-    }
     if(a==='cx-do'||a==='cx-rej'){
       if(needPin(function(m){ S.msg=m; aRender(); })) return true;
       var m=t.dataset.m, ids=m==='safe'?'safe':m==='all'?'all':Object.keys(S.sel).filter(function(k){ return S.sel[k]; });
@@ -8362,201 +8468,11 @@ function ctSummary_(trips, C, R) {
     return false;
   }
   document.addEventListener('change',function(e){ var t=e.target; if(t&&t.id==='cxuFile'){ cxuRead(t.files); t.value=''; } });
-
-    /* ===================================================================
-   * الخطة والطلبات — واجهة مشتركة: بوابة الحسابات (#a=) + أقسام المنسق
-   * =================================================================== */
-  var APORT=(function(){ if(GAS_NATIVE||!API) return null; var a=hashParts().a||''; var i=a.lastIndexOf('.'); return i>0?{a:a.slice(0,i),t:a.slice(i+1)}:null; })();
-  var PN={meta:null,reqs:null,pv:null,accts:null,log:null,me:null,today:'',tab:'',f:{},lf:{},sug:null,msg:'',err:'',busy:false,qf:'جديد',loading:{},lineW:null,reqW:null,newAcc:null,rel:{}};
-  function pnToday(){ if(PN.today) return PN.today; var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
-  function pnAddDays(d,n){ return new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10); }
-  function pnAct(){ return APORT?{a:APORT.a,t:APORT.t}:{a:'@admin',t:pinVal()}; }
-  function pnIsAdmin(){ return !APORT; }
-  function pnRole(){ return APORT?(PN.me&&PN.me.role)||'':'admin'; }
-  function pnCall(name,extra,ok,pinFirst){
-    var ac=pnAct(), args=pinFirst?[ac.t].concat(extra||[]):[ac.a,ac.t].concat(extra||[]);
-    if(pnIsAdmin()&&!pinVal()){ PN.err='اكتب الرقم السري للإدارة في أعلى الصفحة الأول.'; pnPaint(); return; }
-    callServer(name,args,function(r){ PN.err=''; ok(r); },function(m){ PN.busy=false; PN.err=m; pnPaint(); });
-  }
-  function pnPaint(){
-    if(APORT){ var b=document.getElementById('trackPage'); if(b){ var st=window.scrollY; b.innerHTML=pnPortal(); window.scrollTo(0,st); } return; }
-    if(A&&(A.sec==='reqs'||A.sec==='plan'||A.sec==='accts')) aRender();
-  }
-  function pnLoad(what,force){
-    if(PN.loading[what]) return; if(!force&&PN[what==='meta'?'meta':what==='reqs'?'reqs':what==='pv'?'pv':what==='accts'?'accts':'log']) return;
-    if(pnIsAdmin()&&!IN_GAS) return; PN.loading[what]=true;
-    var done=function(){ PN.loading[what]=false; pnPaint(); };
-    if(what==='meta') pnCall('api_planMeta',[],function(r){ PN.meta=r.meta; PN.me=r.me; done(); });
-    else if(what==='reqs') pnCall('api_reqList',[60],function(r){ PN.reqs=r.requests; PN.today=r.today; PN.me=r.me; done(); });
-    else if(what==='pv') pnCall('api_planVsActual',[],function(r){ PN.pv=r; PN.today=r.today; PN.meta=r.meta; done(); });
-    else if(what==='accts') pnCall('api_accountList',[],function(r){ PN.accts=r.accounts; done(); },true);
-    else if(what==='log') pnCall('api_planLog',[80],function(r){ PN.log=r.log; done(); },true);
-    setTimeout(function(){ PN.loading[what]=false; },15000);
-  }
-  function pnChip(s){ var c={'جديد':'warn','معتمد':'good','مكلّف':'good','مرفوض':'bad','ملغي':'info','ماشية':'good','مكتملة':'good','متأخرة':'bad','انتهت ناقصة':'bad','لم تبدأ':'info','موقوفة':'info','عاجلة':'bad'}[s]||'info'; return '<span class="chip2 '+c+'">'+esc(s)+'</span>'; }
-  function pnBar(p,cls){ return '<div class="pn-bar"><i class="'+(cls||'')+'" style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'; }
-  function pnWarns(w){ return (w||[]).map(function(x){ return '<div class="mp-ai-i '+(x.lvl==='bad'?'bad':x.lvl==='warn'?'warn':'info')+'" style="margin:6px 0"><i>'+(x.lvl==='bad'?'⛔':x.lvl==='warn'?'⚠':'ℹ')+'</i><span>'+esc(x.t)+'</span></div>'; }).join(''); }
-  function pnOpts(list,cur,ph){ return (ph?'<option value="">'+esc(ph)+'</option>':'')+(list||[]).map(function(x){ return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>'; }).join(''); }
-  function pnList(id,list){ return '<datalist id="'+id+'">'+(list||[]).map(function(x){ return '<option value="'+attr(x)+'">'; }).join('')+'</datalist>'; }
-  function pnFld(label,inner,cls){ return '<label class="fld pn-f '+(cls||'')+'"><span>'+label+'</span>'+inner+'</label>'; }
-
-  /* ---------- نموذج طلب نقل ---------- */
-  function pnReqForm(){
-    var f=PN.f, M=PN.meta||{places:[],crops:[],slots:[],vehicles:[]}; if(!f.date) f.date=pnAddDays(pnToday(),1); if(!f.slot) f.slot=M.slots[0]||'';
-    var h='<div class="pn-card"><h3>طلب نقل جديد</h3>'+pnList('pnPl',M.places)+pnList('pnCr',M.crops)+'<div class="pn-grid">'+
-      pnFld('المحصول / الصنف','<input list="pnCr" data-pf="crop" value="'+attr(f.crop||'')+'" placeholder="مثال: بطاطس" autocomplete="off">')+
-      pnFld('من (مكان التحميل)','<input list="pnPl" data-pf="from" value="'+attr(f.from||'')+'" placeholder="اختار من القائمة" autocomplete="off">')+
-      pnFld('إلى (مكان التفريغ)','<input list="pnPl" data-pf="to" value="'+attr(f.to||'')+'" placeholder="اختار من القائمة" autocomplete="off">')+
-      pnFld('الكمية (طن)','<input type="number" min="0" step="any" inputmode="decimal" data-pf="tons" value="'+attr(f.tons||'')+'">')+
-      pnFld('أو عدد العربيات','<input type="number" min="0" step="1" inputmode="numeric" data-pf="trucks" value="'+attr(f.trucks||'')+'">')+
-      pnFld('تاريخ التحميل','<input type="date" data-pf="date" value="'+attr(f.date)+'">')+
-      pnFld('الموعد','<select data-pf="slot">'+pnOpts(M.slots,f.slot)+'</select>')+
-      pnFld('نوع العربية','<select data-pf="vehicle">'+pnOpts(M.vehicles,f.vehicle,'أي نوع')+'</select>')+
-      '</div>'+pnFld('ملاحظة','<input data-pf="note" maxlength="300" value="'+attr(f.note||'')+'" placeholder="اختياري">','pn-wide')+
-      '<div id="pnSug">'+pnSugHtml()+'</div>'+
-      '<button class="abtn pn-go" data-pn="req-send"'+(PN.busy?' disabled':'')+'>'+(PN.busy?'جارٍ الإرسال…':'إرسال الطلب')+'</button>'+
-      (PN.msg?'<div class="mp-ai-i ok" style="margin-top:8px"><i>✓</i><span>'+esc(PN.msg)+'</span></div>':'')+(PN.reqW?pnWarns(PN.reqW):'')+'</div>';
-    return h;
-  }
-  function pnSugHtml(){
-    var s=PN.sug; if(!s) return '<p class="sub" style="margin:8px 0">اختار من/إلى والكمية وهيظهر لك تقدير ذكي لعدد العربيات والمدة.</p>';
-    var h=''; if(s.info){ h+='<div class="pn-sug"><b>تقدير ذكي:</b> متوسط الحمولة على المسار ده '+esc(s.info.avgTons)+' طن'+(s.trucks?' ← تحتاج حوالي <b>'+s.trucks+' عربية</b>':'')+(s.info.hours?' · مدة الرحلة المعتادة '+esc(s.info.hours)+' ساعة':'')+' <span class="sub">(من '+s.info.n+' رحلة سابقة)</span></div>'; }
-    h+=pnWarns(s.warnings); return h;
-  }
-  var pnSugT=null;
-  function pnSuggest(){
-    clearTimeout(pnSugT); pnSugT=setTimeout(function(){ var f=PN.f; if(!f.from||!f.to) return;
-      pnCall('api_reqSuggest',[f.crop||'',f.from,f.to,f.tons||'',f.date||''],function(r){ PN.sug=r; if(!f.tons&&!f.trucks&&r.last&&false){} var el=document.getElementById('pnSug'); if(el) el.innerHTML=pnSugHtml(); }); },350);
-  }
-
-  /* ---------- بطاقات الطلبات ---------- */
-  function pnReqCard(r,adm){
-    var h='<div class="pn-card pn-req"><div class="pn-hd"><b>'+esc(r.reqId)+'</b> '+pnChip(r.status)+(r.src==='خطة'?' <span class="chip2 info">من الخطة</span>':'')+'<span class="sub">'+esc(r.sector)+' · '+esc(r.requester)+'</span></div>'+
-      '<div class="pn-route">'+esc(r.from)+' <span>←</span> '+esc(r.to)+'</div>'+
-      '<div class="pn-meta">'+(r.crop?esc(r.crop)+' · ':'')+(r.tons?esc(r.tons)+' طن':'')+(r.trucks?' · '+esc(r.trucks)+' عربية':'')+' · '+esc(r.date)+(r.slot&&r.slot!=='أي وقت'?' · '+esc(r.slot):'')+(r.vehicle?' · '+esc(r.vehicle):'')+'</div>'+
-      (r.note?'<div class="sub">'+esc(r.note)+'</div>':'')+
-      (r.contractor?'<div class="pn-meta">المقاول المكلّف: <b>'+esc(r.contractor)+'</b></div>':'')+
-      (r.coordNote?'<div class="mp-ai-i info" style="margin:6px 0"><i>💬</i><span>المنسق: '+esc(r.coordNote)+'</span></div>':'');
-    if(r.actual){ var pct=r.tons?Math.round(Math.min(100,r.actual.tons/r.tons*100)):0; h+='<div class="pn-prog">'+pnBar(pct)+'<span>المنفّذ '+esc(r.actual.tons)+' طن'+(r.tons?' من '+esc(r.tons):'')+' ('+pct+'%) · '+r.actual.trips+' رحلة'+(r.actual.live?' · '+r.actual.live+' جارية':'')+'</span></div>'; }
-    if(adm){
-      var cons=(PN.meta&&PN.meta.contractors)||[];
-      h+='<div class="pn-dec" data-rq="'+attr(r.reqId)+'"><select data-dc="con"><option value="">— مقاول —</option>'+cons.map(function(c){ return '<option'+(c===r.contractor?' selected':'')+'>'+esc(c)+'</option>'; }).join('')+'</select><input data-dc="note" placeholder="ملاحظة للطالب (إجباري عند الرفض)" value="">'+
-        '<div class="pn-acts"><button class="abtn sm" data-pn="dec" data-st="معتمد">اعتماد</button><button class="abtn sm" data-pn="dec" data-st="مكلّف">تكليف المقاول</button><button class="abtn sm" data-pn="dec" data-st="مرفوض">رفض</button></div></div>';
-    } else if(r.status==='جديد'){ h+='<div class="pn-acts"><button class="abtn sm" data-pn="cancel" data-id="'+attr(r.reqId)+'">إلغاء الطلب</button></div>'; }
-    return h+'</div>';
-  }
-  function pnReqList(adm){
-    var R=PN.reqs; if(!R){ pnLoad('reqs'); return '<p class="sub">جارٍ التحميل…</p>'; }
-    var sts=['الكل','جديد','معتمد','مكلّف','مرفوض','ملغي'], flt=adm?R.filter(function(r){ return PN.qf==='الكل'||r.status===PN.qf; }):R;
-    var h='';
-    if(adm){ var cnt={}; R.forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; }); h+='<div class="pn-tabs">'+sts.map(function(s){ return '<button class="abtn sm" data-pn="qf" data-v="'+s+'" aria-pressed="'+(PN.qf===s)+'">'+s+(s!=='الكل'&&cnt[s]?' ('+cnt[s]+')':'')+'</button>'; }).join('')+'</div>'; }
-    h+=flt.length?flt.map(function(r){ return pnReqCard(r,adm); }).join(''):'<div class="pn-card"><p class="sub">مفيش طلبات هنا.</p></div>';
-    return h;
-  }
-
-  /* ---------- خطة التوزيع ---------- */
-  function pnLineForm(){
-    var f=PN.lf, M=PN.meta||{places:[],crops:[],slots:[],prios:[]}; if(!f.dateFrom) f.dateFrom=pnToday(); if(!f.dateTo) f.dateTo=pnAddDays(pnToday(),6); if(!f.slot) f.slot=M.slots[0]||''; if(!f.prio) f.prio=(M.prios||[])[0]||'';
-    return '<div class="pn-card"><h3>'+(f.planId?'تعديل سطر خطة '+esc(f.planId):'سطر خطة توزيع جديد')+'</h3>'+pnList('pnPl',M.places)+pnList('pnCr',M.crops)+'<div class="pn-grid">'+
-      pnFld('المحصول','<input list="pnCr" data-lf="crop" value="'+attr(f.crop||'')+'" autocomplete="off" placeholder="فاضي = أي محصول">')+
-      pnFld('من','<input list="pnPl" data-lf="from" value="'+attr(f.from||'')+'" autocomplete="off">')+
-      pnFld('إلى','<input list="pnPl" data-lf="to" value="'+attr(f.to||'')+'" autocomplete="off">')+
-      pnFld('إجمالي الأطنان','<input type="number" min="1" step="any" inputmode="decimal" data-lf="tons" value="'+attr(f.tons||'')+'">')+
-      pnFld('من تاريخ','<input type="date" data-lf="dateFrom" value="'+attr(f.dateFrom)+'">')+
-      pnFld('إلى تاريخ','<input type="date" data-lf="dateTo" value="'+attr(f.dateTo)+'">')+
-      pnFld('الموعد','<select data-lf="slot">'+pnOpts(M.slots,f.slot)+'</select>')+
-      pnFld('الأولوية','<select data-lf="prio">'+pnOpts(M.prios,f.prio)+'</select>')+'</div>'+
-      pnFld('ملاحظة','<input data-lf="note" maxlength="300" value="'+attr(f.note||'')+'" placeholder="اختياري">','pn-wide')+
-      '<button class="abtn pn-go" data-pn="line-save"'+(PN.busy?' disabled':'')+'>'+(PN.busy?'جارٍ الحفظ…':f.planId?'حفظ التعديل':'حفظ في الخطة')+'</button>'+(f.planId?' <button class="abtn" data-pn="line-new">إلغاء التعديل</button>':'')+
-      (PN.msg?'<div class="mp-ai-i ok" style="margin-top:8px"><i>✓</i><span>'+esc(PN.msg)+'</span></div>':'')+pnWarns(PN.lineW)+'</div>';
-  }
-  function pnPlanView(){
-    var P=PN.pv; if(!P){ pnLoad('pv'); return '<p class="sub">جارٍ التحميل…</p>'; }
-    var S=P.summary, h='<div class="pn-tiles"><div><small>أسطر نشطة</small><b>'+S.lines+'</b></div><div><small>متأخرة</small><b style="color:'+(S.late?'var(--review)':'inherit')+'">'+S.late+'</b></div><div><small>مخطط (طن)</small><b>'+esc(S.planned.toLocaleString('en-US'))+'</b></div><div><small>منفّذ</small><b>'+S.pct+'%</b></div></div>';
-    h+=pnLineForm();
-    h+=P.lines.length?P.lines.map(function(l){
-      var late=l.status==='متأخرة'||l.status==='انتهت ناقصة', rel=PN.rel[l.planId]||pnAddDays(pnToday(),1);
-      return '<div class="pn-card'+(l.active?'':' pn-off')+'"><div class="pn-hd"><b>'+esc(l.planId)+'</b> '+pnChip(l.status)+(l.prio==='عاجلة'?' '+pnChip('عاجلة'):'')+'<span class="sub">'+esc(l.dateFrom)+' ← '+esc(l.dateTo)+(l.slot&&l.slot!=='أي وقت'?' · '+esc(l.slot):'')+'</span></div>'+
-        '<div class="pn-route">'+esc(l.from)+' <span>←</span> '+esc(l.to)+'</div><div class="pn-meta">'+(l.crop?esc(l.crop)+' · ':'')+'مخطط '+esc(l.tons)+' طن</div>'+
-        '<div class="pn-prog">'+pnBar(l.pct,late?'bad':'')+'<span>منفّذ '+esc(l.done)+' طن ('+l.pct+'%) · '+l.trips+' رحلة'+(l.live?' · '+l.live+' جارية (≈'+esc(l.liveEst)+' طن)':'')+'</span></div>'+
-        (l.active&&l.perDayNeeded!=null?'<div class="pn-meta">المتبقي '+esc(l.remaining)+' طن · المطلوب يوميًا <b>'+esc(l.perDayNeeded)+' طن</b>'+(l.trucksPerDay?' ≈ '+l.trucksPerDay+' عربية/يوم':'')+' · المفروض لحد النهارده '+esc(l.expected)+' طن</div>':'')+
-        (late?'<div class="mp-ai-i bad" style="margin:6px 0"><i>🔴</i><span>التنفيذ أقل من المخطط لحد النهارده — راجع التكليفات أو زوّد العربيات.</span></div>':'')+
-        (l.note?'<div class="sub">'+esc(l.note)+'</div>':'')+
-        '<div class="pn-acts"><button class="abtn sm" data-pn="line-edit" data-id="'+attr(l.planId)+'">تعديل</button><button class="abtn sm" data-pn="line-act" data-id="'+attr(l.planId)+'" data-on="'+(l.active?0:1)+'">'+(l.active?'إيقاف':'تفعيل')+'</button>'+
-        (l.active?'<span class="pn-rel"><input type="date" data-rel="'+attr(l.planId)+'" value="'+attr(rel)+'"><button class="abtn sm" data-pn="line-rel" data-id="'+attr(l.planId)+'">إطلاق طلب لليوم ده</button></span>':'')+'</div></div>';
-    }).join(''):'<div class="pn-card"><p class="sub">مفيش خطة لسه. سجّل أول سطر من النموذج فوق.</p></div>';
-    return h;
-  }
-
-  /* ---------- الحسابات والروابط (المنسق) ---------- */
-  function pnLink(a){ var id=(String(API||'').match(/macros\/s\/([\w-]+)/)||[])[1]||''; return location.href.split('#')[0]+'#k='+id+'&a='+encodeURIComponent(a.accId)+'.'+a.token; }
-  var PNROLES={requester:'جهة طالبة',manager:'مدير قطاع',planner:'تخطيط / سبلاي تشين'};
-  function pnAccts(){
-    var L=PN.accts; if(!L){ pnLoad('accts'); } var f=PN.af||(PN.af={role:'requester',name:'',sector:''});
-    var h='<div class="pn-card"><h3>حساب جديد</h3><div class="pn-grid">'+pnFld('الدور','<select data-af="role">'+Object.keys(PNROLES).map(function(k){ return '<option value="'+k+'"'+(f.role===k?' selected':'')+'>'+PNROLES[k]+'</option>'; }).join('')+'</select>')+
-      pnFld('الاسم','<input data-af="name" value="'+attr(f.name)+'" maxlength="60">')+pnFld('القطاع','<input data-af="sector" value="'+attr(f.sector)+'" maxlength="60" placeholder="مش مطلوب للتخطيط">')+'</div><button class="abtn pn-go" data-pn="acc-new">إنشاء الحساب والرابط</button>'+
-      (PN.newAcc?'<div class="mp-ai-i ok" style="margin-top:8px"><i>✓</i><span>اتعمل حساب «'+esc(PN.newAcc.name)+'». الرابط في القائمة تحت — انسخه وابعته له.</span></div>':'')+'</div>';
-    h+='<div class="pn-card"><h3>الحسابات</h3>'+(L?(L.length?L.map(function(a){ return '<div class="pn-acc'+(a.active?'':' pn-off')+'"><div><b>'+esc(a.name)+'</b> <span class="chip2 info">'+esc(PNROLES[a.role]||a.role)+'</span>'+(a.sector?' <span class="sub">'+esc(a.sector)+'</span>':'')+(a.active?'':' '+pnChip('موقوفة'))+'</div><div class="pn-acts"><button class="abtn sm" data-pn="acc-copy" data-id="'+attr(a.accId)+'">نسخ الرابط</button><button class="abtn sm" data-pn="acc-wa" data-id="'+attr(a.accId)+'">واتساب</button><button class="abtn sm" data-pn="acc-set" data-id="'+attr(a.accId)+'" data-on="'+(a.active?0:1)+'">'+(a.active?'إيقاف':'تفعيل')+'</button></div></div>'; }).join(''):'<p class="sub">مفيش حسابات لسه.</p>'):'<p class="sub">جارٍ التحميل…</p>')+
-      '<p class="sub">الرابط بيدخّل صاحبه على بوابته بس، وتقدر توقف أي حساب في أي وقت. الأسعار مش ظاهرة في البوابة.</p></div>';
-    var LG=PN.log; if(!LG) pnLoad('log');
-    h+='<div class="pn-card"><h3>سجل التغييرات</h3>'+(LG?(LG.length?'<div class="pn-log">'+LG.map(function(x){ return '<div><span class="sub">'+esc(x.at.slice(5,16))+'</span> <b>'+esc(x.who)+'</b> — '+esc(x.action)+' <span class="sub">'+esc(x.ref)+' '+esc(x.detail)+'</span></div>'; }).join('')+'</div>':'<p class="sub">فاضي.</p>'):'<p class="sub">جارٍ التحميل…</p>')+'</div>';
-    return h;
-  }
-
-  /* ---------- أقسام المنسق ---------- */
-  function pnAdminGuard(title,lead){ var h='<h2>'+title+'</h2><p class="lead">'+lead+'</p>'; if(!IN_GAS) return h+'<div class="box"><p class="sub">بيشتغل داخل النظام الفعلي فقط.</p></div>'; if(PN.err) h+='<div class="mp-ai-i bad" style="margin-bottom:8px"><i>⚠</i><span>'+esc(PN.err)+'</span></div>'; return h; }
-  function rPnReqs(){ if(IN_GAS&&!PN.meta) pnLoad('meta'); var h=pnAdminGuard('طلبات النقل','الطلبات اللي جاية من القطاعات والتخطيط. اعتمد، كلّف مقاول، أو ارفض بسبب. القرار بيظهر لصاحب الطلب.'); if(!IN_GAS) return h; return h+'<div class="pn-wrap"><div class="row"><button class="abtn sm" data-pn="refresh">تحديث</button></div>'+pnReqList(true)+'</div>'; }
-  function rPnPlan(){ if(IN_GAS&&!PN.meta) pnLoad('meta'); var h=pnAdminGuard('خطة التوزيع','خطة المحاصيل: من/إلى/كمية/تواريخ/مواعيد، ومقارنتها بالفعلي من JDE. التخطيط والمنسق يقدروا يعدّلوا.'); if(!IN_GAS) return h; return h+'<div class="pn-wrap"><div class="row"><button class="abtn sm" data-pn="refresh">تحديث</button></div>'+pnPlanView()+'</div>'; }
-  function rPnAccts(){ var h=pnAdminGuard('الحسابات والروابط','أنشئ حساب لكل جهة طالبة أو مدير قطاع أو التخطيط، وابعت لهم الرابط. كل حساب يشوف نطاقه بس.'); if(!IN_GAS) return h; return h+'<div class="pn-wrap">'+pnAccts()+'</div>'; }
-
-  /* ---------- بوابة الحساب ---------- */
-  function pnPortal(){
-    var role=pnRole(), M=PN.me||{}, tabs=role==='planner'?[['plan','الخطة'],['mine','الطلبات'],['new','طلب جديد']]:[['new','طلب جديد'],['mine',role==='manager'?'طلبات القطاع':'طلباتي']];
-    var h='<div class="trk-top"><span class="trk-logo">DALTEX</span><span class="trk-sub">بوابة الطلبات والخطة</span></div>';
-    if(PN.fatal) return h+'<div class="trk-card"><div class="trk-st err">'+esc(PN.fatal)+'</div></div>';
-    if(!PN.me) return h+'<div class="trk-card"><div class="trk-st road">جارٍ التحميل…</div></div>';
-    if(!PN.tab||!tabs.some(function(t){ return t[0]===PN.tab; })) PN.tab=tabs[0][0];
-    h+='<div class="pn-who">أهلًا <b>'+esc(M.name)+'</b> · '+esc(PNROLES[role]||role)+(M.sector?' · '+esc(M.sector):'')+'</div><div class="pn-tabs">'+tabs.map(function(t){ return '<button class="abtn" data-pn="tab" data-v="'+t[0]+'" aria-pressed="'+(PN.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
-    if(PN.err) h+='<div class="mp-ai-i bad" style="margin-bottom:8px"><i>⚠</i><span>'+esc(PN.err)+'</span></div>';
-    h+='<div class="pn-wrap">'+(PN.tab==='new'?pnReqForm():PN.tab==='plan'?pnPlanView():pnReqList(false))+'</div>';
-    return h+'<p class="trk-fine">الأسعار والمستخلصات مش معروضة هنا. أرقام التنفيذ من الموازين (JDE).</p>';
-  }
-  function planBoot(){
-    document.body.classList.add('trk'); var box=document.createElement('main'); box.id='trackPage'; box.setAttribute('dir','rtl'); box.setAttribute('lang','ar'); document.body.appendChild(box);
-    box.innerHTML=pnPortal();
-    callServer('api_planMeta',[APORT.a,APORT.t],function(r){ PN.me=r.me; PN.meta=r.meta; pnPaint(); pnLoad('reqs',true); if(r.me.role==='planner') pnLoad('pv',true); },function(m){ PN.fatal=m; pnPaint(); });
-    setInterval(function(){ if(PN.me&&!document.hidden&&!PN.busy){ pnLoad('reqs',true); if(PN.me.role==='planner') pnLoad('pv',true); } },120000);
-  }
-
-  /* ---------- الأحداث ---------- */
-  function pnReload(){ PN.reqs=null; PN.pv=null; pnLoad('reqs',true); if(pnRole()==='planner'||pnIsAdmin()) pnLoad('pv',true); }
-  function pnClick(e){
-    var t=e.target.closest&&e.target.closest('[data-pn]'); if(!t) return; var a=t.dataset.pn; e.preventDefault&&e.preventDefault();
-    if(a==='tab'){ PN.tab=t.dataset.v; PN.msg=''; PN.err=''; pnPaint(); }
-    else if(a==='qf'){ PN.qf=t.dataset.v; pnPaint(); }
-    else if(a==='refresh'){ pnReload(); }
-    else if(a==='req-send'){ PN.busy=true; PN.msg=''; PN.reqW=null; pnPaint();
-      pnCall('api_reqCreate',[PN.f],function(r){ PN.busy=false; PN.reqW=r.warnings; PN.msg='اتبعت الطلب '+r.request.reqId+(r.request.trucks?' — تقدير '+r.request.trucks+' عربية':'')+'. المنسق هيراجعه.'; PN.f={}; PN.sug=null; PN.reqs=null; pnLoad('reqs',true); pnPaint(); }); }
-    else if(a==='cancel'){ if(!confirm('تلغي الطلب ده؟')) return; pnCall('api_reqCancel',[t.dataset.id],function(){ pnReload(); }); }
-    else if(a==='dec'){ var box=t.closest('[data-rq]'), con=box.querySelector('[data-dc=con]').value, nt=box.querySelector('[data-dc=note]').value; pnCall('api_reqDecide',[box.dataset.rq,t.dataset.st,con,nt],function(){ PN.reqs=null; pnLoad('reqs',true); },true); }
-    else if(a==='line-save'){ PN.busy=true; PN.msg=''; PN.lineW=null; pnPaint();
-      pnCall('api_planSave',[PN.lf],function(r){ PN.busy=false; PN.lineW=r.warnings; PN.msg='اتحفظ سطر الخطة '+r.line.planId+' — نصيب يومي '+r.perDay+' طن'; PN.lf={}; PN.pv=null; pnLoad('pv',true); pnPaint(); }); }
-    else if(a==='line-new'){ PN.lf={}; PN.msg=''; PN.lineW=null; pnPaint(); }
-    else if(a==='line-edit'){ var l=(PN.pv&&PN.pv.lines||[]).filter(function(x){ return x.planId===t.dataset.id; })[0]; if(l){ PN.lf={planId:l.planId,crop:l.crop,from:l.from,to:l.to,tons:l.tons,dateFrom:l.dateFrom,dateTo:l.dateTo,slot:l.slot,prio:l.prio,note:l.note}; PN.msg=''; pnPaint(); window.scrollTo(0,0); } }
-    else if(a==='line-act'){ pnCall('api_planActive',[t.dataset.id,t.dataset.on==='1'],function(){ PN.pv=null; pnLoad('pv',true); }); }
-    else if(a==='line-rel'){ var d=PN.rel[t.dataset.id]||pnAddDays(pnToday(),1); pnCall('api_planRelease',[t.dataset.id,d,''],function(r){ PN.msg='اتعمل طلب '+r.request.reqId+' من الخطة ليوم '+d+' ('+r.request.tons+' طن). المنسق هيراجعه.'; PN.reqs=null; pnLoad('reqs',true); pnPaint(); }); }
-    else if(a==='acc-new'){ var f=PN.af||{}; pnCall('api_accountCreate',[f.role,f.name,f.sector],function(r){ PN.newAcc=r.account; PN.af={role:f.role,name:'',sector:f.sector}; PN.accts=null; pnLoad('accts',true); pnPaint(); },true); }
-    else if(a==='acc-copy'||a==='acc-wa'){ var ac=(PN.accts||[]).filter(function(x){ return x.accId===t.dataset.id; })[0]; if(!ac) return; var lk=pnLink(ac); if(a==='acc-wa') window.open('https://wa.me/?text='+encodeURIComponent('بوابة الطلبات والخطة — دلتكس ('+ac.name+'):\n'+lk),'_blank','noopener'); else copyText(lk,t); }
-    else if(a==='acc-set'){ pnCall('api_accountSet',[t.dataset.id,t.dataset.on==='1'],function(){ PN.accts=null; pnLoad('accts',true); },true); }
-  }
-  function pnInput(e){
-    var t=e.target; if(!t||!t.dataset) return;
-    if(t.dataset.pf!==undefined){ PN.f[t.dataset.pf]=t.value; if(/^(from|to|tons|date|trucks|crop)$/.test(t.dataset.pf)) pnSuggest(); }
-    else if(t.dataset.lf!==undefined){ PN.lf[t.dataset.lf]=t.value; }
-    else if(t.dataset.af!==undefined){ (PN.af||(PN.af={}))[t.dataset.af]=t.value; }
-    else if(t.dataset.rel!==undefined){ PN.rel[t.dataset.rel]=t.value; }
-  }
-  document.addEventListener('click',pnClick); document.addEventListener('input',pnInput); document.addEventListener('change',pnInput);
+  /* سحب وإفلات الملفات على منطقة الرفع (نفس مسار الاختيار العادي) */
+  function cxDropEl(e){ var t=e.target; return t&&t.closest?t.closest('.cx-drop[for="cxuFile"]'):null; }
+  document.addEventListener('dragover',function(e){ var z=cxDropEl(e); if(!z) return; e.preventDefault(); if(e.dataTransfer) e.dataTransfer.dropEffect='copy'; z.classList.add('over'); });
+  document.addEventListener('dragleave',function(e){ var z=cxDropEl(e); if(z&&!z.contains(e.relatedTarget)) z.classList.remove('over'); });
+  document.addEventListener('drop',function(e){ var z=cxDropEl(e); if(!z) return; e.preventDefault(); z.classList.remove('over'); if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length) cxuRead(e.dataTransfer.files); });
 
   /**
  * ============================================================
@@ -12474,7 +12390,6 @@ var RC = (function () {
 
   function reload(){ load(function(data){ if(data){ NOW=ts(data.nowIso)||NOW; D.trips=data.trips||[]; D.live=data.live||[]; D.status=data.status||D.status; D.counts=data.counts||D.counts; D.rejected=data.rejected||[]; D.unmatched=data.unmatched||[]; if(data.overrides){ D.overrides=data.overrides; buildOvm(); } D.changeLog=data.changeLog||D.changeLog||[]; if(data.schedule){ D.schedule=data.schedule; if(!A.sch||!A.busy) A.sch=clone(data.schedule.schedule); } if(data.settings&&!A.dirty){ D.settings=clone(data.settings); A.S=clone(D.settings); } D.trips.forEach(prep); D.live.forEach(prep); buildIndex(); renderAll(); renderStatus(); renderMeta(); renderRules(); if(curTab==='admin') aRender(); } }); }
   uiStyle();
-  if(APORT){ planBoot(); } else if(CPORT){ portalBoot(); } else
   load(function(data){
     D=data||D; D.trips=D.trips||[]; D.live=D.live||[];
     var isDemo = !IN_GAS;
